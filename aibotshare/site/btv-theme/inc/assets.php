@@ -49,8 +49,16 @@ add_action('wp_enqueue_scripts', function () {
     if (is_front_page() || is_page($restyled) || $docs || is_page($legal)) {
         wp_enqueue_style('btv-base', btv_asset('css/btv-base.css'), ['btv-theme'], btv_asset_version('css/btv-base.css'));
     }
-    if (is_front_page()) {
+    // The front page holds either the main home page (btv-home.css) or the sales page, which is wrapped in .sales
+    // and has its own stylesheet. Which one is chosen by what the Home page content holds, so swapping the page
+    // file with pages/home-001-main-v1.html or pages/home-002-sales-v1.html needs no other change.
+    $front = is_front_page() ? get_queried_object() : null;
+    $sales_home = $front && isset($front->post_content) && strpos((string) $front->post_content, 'class="sales"') !== false;
+    if (is_front_page() && !$sales_home) {
         wp_enqueue_style('btv-home', btv_asset('css/btv-home.css'), ['btv-base'], btv_asset_version('css/btv-home.css'));
+    }
+    if ($sales_home) {
+        wp_enqueue_style('btv-sales', btv_asset('css/btv-sales.css'), ['btv-theme'], btv_asset_version('css/btv-sales.css'));
     }
     if (is_page($restyled) || is_page($legal)) {
         wp_enqueue_style('btv-pages', btv_asset('css/btv-pages.css'), ['btv-base'], btv_asset_version('css/btv-pages.css'));

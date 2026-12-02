@@ -1,0 +1,91 @@
+/* The sales page used as the home page (pages/home-002-sales-v1.html).
+   Every rule starts with .sales so nothing here can touch another page. It is loaded on the front page only when the
+   page content holds a .sales wrapper (see inc/assets.php). The colour and font tokens come from btv-theme.css.
+   One size for all normal text: --base-size. */
+.sales { color: var(--text-2); font-family: var(--font-body); }
+.sales *, .sales *::before, .sales *::after { box-sizing: border-box; }
+.sales img, .sales svg { max-width: 100%; }
+
+/* The live bot slots: the same box as the home page, so the app's embed script works the same way. */
+.sales .hm-slot { background: #fff; border: 2px solid #984f92; border-radius: 28px; width: min(572px, 100%); margin: 1.2rem auto .8rem; padding: 0; overflow: hidden auto; max-height: 600px; }
+.sales .hm-slot iframe { display: block; width: 100%; border: 0; }
+.sales .hm-slot:not(:has(iframe))::after { content: "This bot is not currently available."; display: block; padding: 1.6rem 1.2rem; text-align: center; font-family: var(--font-head); font-weight: 800; font-size: 1.1rem; color: #282637; opacity: 0; animation: btv-slot-msg 0s 4s forwards; }
+@keyframes btv-slot-msg { to { opacity: 1; } }
+.sales .hm-slot-note { margin: .8rem 0 0; color: var(--muted); text-align: center; }
+
+/* Parts of the shared design rules that the page uses */
+.sales a { color: var(--accent-text); text-underline-offset: 3px; }
+.sales a:hover { color: var(--accent-hover); }
+.sales h1, .sales h2, .sales h3, .sales h4 { font-family: var(--font-head); color: var(--text); line-height: 1.12; margin: 0 0 .5em; font-weight: 800; letter-spacing: -.01em; }
+.sales h1 { font-size: clamp(2.3rem, 5.2vw, 3.8rem); }
+.sales h2 { font-size: clamp(1.8rem, 3.6vw, 2.6rem); }
+.sales h3 { font-size: 1.35rem; }
+.sales p { margin: 0 0 1em; }
+.sales .btn { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; font-family: var(--font-head); font-weight: 800; font-size: 1.1rem; line-height: 1; padding: .95rem 1.7rem; border-radius: 999px; border: 2px solid transparent; text-decoration: none; cursor: pointer; transition: transform .15s ease, background .15s ease; }
+.sales .btn-primary { background: var(--accent); color: var(--on-accent); }
+.sales .btn-primary:hover { background: var(--accent-hover); color: var(--on-accent); transform: translateY(-1px); }
+.sales .hero-note { margin-top: .9rem; font-size: .95rem; color: var(--muted); }
+.sales .table-wrap { overflow-x: auto; border-radius: var(--r-card); border: 1px solid var(--border); background: var(--surface); }
+.sales .accordion details { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-ctl); margin-bottom: .7rem; }
+.sales .accordion summary { cursor: pointer; font-family: var(--font-head); font-weight: 800; font-size: 1.15rem; color: var(--text); padding: 1rem 1.3rem; list-style: none; display: flex; justify-content: space-between; gap: 1rem; }
+.sales .accordion summary::-webkit-details-marker { display: none; }
+.sales .accordion summary::after { content: "+"; font-size: 1.5rem; line-height: 1; color: var(--accent-text); }
+.sales .accordion details[open] summary::after { content: "\2212"; }
+.sales .accordion .answer { padding: 0 1.3rem 1.1rem; }
+.sales .ticks { list-style: none; padding: 0; margin: 0 0 1rem; }
+.sales .ticks li { position: relative; padding: .3rem 0 .3rem 1.9rem; }
+.sales .ticks li::before { content: ""; position: absolute; left: 0; top: .6rem; width: 1.1rem; height: 1.1rem; border-radius: 50%; background: var(--accent); }
+.sales .ticks li::after { content: ""; position: absolute; left: .38rem; top: .78rem; width: .3rem; height: .55rem; border: solid var(--on-accent); border-width: 0 2px 2px 0; transform: rotate(45deg); }
+
+/* Sales letter rules */
+.sales { --base-size: 1.125rem; }
+.sales { font-size: var(--base-size); line-height: 1.7; }
+.sales p, .sales li, .sales td, .sales th, .sales dd, .sales dt, .sales details, .sales summary, .sales blockquote, .sales .small, .sales .hero-note { font-size: var(--base-size); }
+.sales .letter { width: min(680px, calc(100% - 32px)); margin-inline: auto; }
+.sales .part { padding: 3.2rem 0 1rem; }
+.sales .part-alt { background: var(--surface-alt); padding: 3.2rem 0 2.4rem; margin-top: 2.2rem; }
+.sales .letter h1 { font-size: clamp(2.1rem, 6.4vw, 3.3rem); line-height: 1.08; margin-bottom: .45em; }
+.sales .letter h2 { font-size: clamp(1.6rem, 4.6vw, 2.25rem); line-height: 1.15; margin-top: 0; }
+.sales .letter h3 { font-size: clamp(1.25rem, 3.4vw, 1.5rem); margin-top: 2rem; }
+.sales .letter p, .sales .letter li { color: var(--text-2); }
+.sales .pre { display: block; font-family: var(--font-head); font-weight: 700; font-size: clamp(1.4rem, 4.2vw, 1.75rem); line-height: 1.25; color: var(--accent-text); margin-bottom: .6rem; }
+.sales .subhead { font-family: var(--font-head); font-weight: 600; font-size: clamp(1.25rem, 3.4vw, 1.5rem); line-height: 1.35; color: var(--text-2); margin: 0 0 1.6rem; letter-spacing: 0; }
+.sales .hero { padding: 3.2rem 0 1rem; }
+.sales .box { background: var(--accent-soft); border-left: 6px solid var(--accent); border-radius: var(--r-ctl); padding: 1.1rem 1.3rem; margin: 1.8rem 0; color: var(--text); font-weight: 700; }
+.sales .box p { color: var(--text); }
+.sales .box p:last-child { margin-bottom: 0; }
+.sales .arrows { list-style: none; padding: 0; margin: 0 0 1.2rem; }
+.sales .arrows li { position: relative; padding: .4rem 0 .4rem 2.2rem; }
+.sales .arrows li::before { content: "\2192"; position: absolute; left: 0; top: .02rem; color: var(--accent-text); font-weight: 900; font-size: 1.5rem; line-height: 1.7; -webkit-text-stroke: 1.5px var(--accent-text); }
+.sales .fasc li strong { color: var(--text); }
+.sales .num { list-style: none; padding: 0; margin: 0 0 1.2rem; counter-reset: n; }
+.sales .num li { position: relative; padding: .55rem 0 .55rem 3.1rem; counter-increment: n; }
+.sales .num li::before { content: counter(n); position: absolute; left: 0; top: .5rem; width: 2.2rem; height: 2.2rem; border-radius: 50%; background: var(--accent-text); color: var(--surface); font-family: var(--font-head); font-weight: 800; font-size: 1.2rem; line-height: 2.2rem; text-align: center; }
+.sales .letter .ticks li { padding: .5rem 0 .5rem 2.8rem; }
+.sales .letter .ticks li::before { top: .5rem; width: 1.9rem; height: 1.9rem; background: var(--accent-text); }
+.sales .letter .ticks li::after { left: .74rem; top: .92rem; width: .45rem; height: .85rem; border-color: var(--surface); border-width: 0 3px 3px 0; }
+.sales .letter strong { color: var(--text); }
+.sales .feature { border-top: 1px solid var(--border); padding-top: .4rem; margin-top: 2rem; }
+.sales .feature h3 { margin-top: 1rem; margin-bottom: .2rem; }
+.sales .feature .plan-tag { display: block; font-weight: 700; color: var(--accent-text); margin-bottom: .6rem; }
+.sales .cta { text-align: center; margin: 2rem 0 1rem; }
+.sales .btn-big { font-size: 1.25rem; padding: 1.15rem 2.2rem; white-space: normal; text-align: center; line-height: 1.2; box-shadow: 0 8px 22px rgba(152, 79, 146, .25); }
+.sales .cta .hero-note { margin-top: .8rem; color: var(--muted); }
+.sales .code { font-weight: 800; letter-spacing: .06em; color: var(--text); border: 2px dashed var(--accent-text); border-radius: 6px; padding: 0 .35rem; white-space: nowrap; }
+.sales .table-wrap { overflow-x: auto; max-width: 100%; margin: 1.4rem 0; }
+.sales table.plans { border-collapse: collapse; width: 100%; }
+.sales table.plans th, .sales table.plans td { padding: .75rem .8rem; text-align: left; vertical-align: top; border-bottom: 1px solid var(--border); color: var(--text-2); }
+.sales table.plans thead th { font-family: var(--font-body); font-weight: 800; color: var(--text); background: var(--surface-alt); }
+.sales table.plans tbody th { font-weight: 800; color: var(--text); white-space: nowrap; }
+.sales table.plans td.price { white-space: nowrap; font-weight: 700; color: var(--text); }
+.sales table.plans tr:last-child th, .sales table.plans tr:last-child td { border-bottom: 0; }
+.sales .accordion summary { font-family: var(--font-body); font-size: var(--base-size); }
+.sales .accordion .answer p { margin-bottom: .7em; }
+.sales .signoff { margin-top: 1.6rem; }
+.sales .ps { border-top: 1px solid var(--border); padding-top: 1.2rem; margin-top: 2rem; }
+.sales .ps-more { border-top: 0; padding-top: 0; margin-top: .7rem; }
+@media (max-width: 520px) {
+.sales .btn-big { display: flex; width: 100%; padding: 1.1rem 1.2rem; }
+.sales table.plans th, .sales table.plans td { padding: .65rem .5rem; }
+.sales table.plans tbody th { white-space: normal; }
+}

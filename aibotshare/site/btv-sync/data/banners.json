@@ -8,7 +8,7 @@
       "title": "Founders offer banner",
       "active": true,
       "pages": "all",
-      "ends": "2026-11-30 23:59:59",
+      "ends": "2026-12-12 04:59:59",
       "html": "<div class=\"band\">Founders offer: 50% off every plan for life with code FOUNDER50. Closes on {{cpn_dateend_founder50}}. <a href=\"/founders/\">See the offer</a></div>"
     }
   ]

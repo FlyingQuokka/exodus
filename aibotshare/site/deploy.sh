@@ -22,7 +22,7 @@
 set -euo pipefail
 
 REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-ALL_PAGES="home pricing how-it-works affiliates faq support feedback founders bot-market"
+ALL_PAGES="home getbotterverse pricing how-it-works affiliates faq support feedback founders bot-market"
 
 WP=""; HOST=""; USER_LOGIN=""; PAGES=""; SYNC=0; PUBLISH=0; BACKED=0; PULL=1; DRY=0
 

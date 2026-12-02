@@ -35,6 +35,7 @@ wp_set_current_user($admins[0]->ID); // so the Custom HTML blocks are saved unfi
 // slug => [title, template]. An empty template means the theme chooses (Home uses front-page).
 $pages = [
     'home'          => ['Home', ''],
+    'getbotterverse' => ['Get Botterverse', 'page-landing'],
     'pricing'       => ['Pricing', 'page-landing'],
     'how-it-works'  => ['How it works', 'page-landing'],
     'affiliates'    => ['Affiliates', 'page-landing'],

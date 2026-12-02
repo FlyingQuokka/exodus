@@ -1,6 +1,6 @@
-# Handover: Botterverse site, session 8 (written 1 December 2026)
+# Handover: Botterverse site, session 8 (written 1 December 2026, updated 2 December)
 
-Read this first. Then read `Handover-session-7.md` for the open items that are still open (its sections 3 and 4 and 5) and `Handover-session-6.md` for the full record of earlier work. Then read `Handover-session-5.md`: the facts that must stay right in copy (section 5) and the writing rules (section 6) and the routes to the live site (section 8). This file records what changed between 25 November and 1 December and what is open now.
+Read this first. Then read `Handover-session-7.md` for the open items that are still open (its sections 3 and 4 and 5) and `Handover-session-6.md` for the full record of earlier work. Then read `Handover-session-5.md`: the facts that must stay right in copy (section 5) and the writing rules (section 6) and the routes to the live site (section 8). This file records what changed between 25 November and 2 December and what is open now. Where sections 2A and 2B differ from section 2 or 4, the later section is right.
 
 ## 1. Where things stand
 
@@ -30,6 +30,42 @@ Work method (unchanged): change everything on local first and then copy it to li
 
 **Member's Guide logo.** Pink version only: `Logos/SVG/btv-members-guide-logo-transparent.svg` and `Logos/PNG/btv-members-guide-logo-transparent.png` and a 600 px version `-600.png`.
 
+## 2A. Done on 2 December 2026
+
+**Sales page as home (done on 1 and 2 December, live).** The sales page was made the home page: `pages/getbottered-001-first-draft.html` (then named `home-002-sales-v1.html`) copied over `pages/home.html`, with `assets/css/btv-sales.css` (everything scoped under `.sales`) and a change to `inc/assets.php`. The previous home page is `pages/home-001-original-layout.html` (then named `home-001-main-v1.html`). Committed to both repositories and deployed. **Live still shows this version.**
+
+**Founders banner.** Its Advanced Ads expiry was still 30 November so it stopped showing on live. The owner fixed the date in Advanced Ads and `btv-sync/data/banners.json` now has `"ends": "2026-12-12 04:59:59"` to match the coupon.
+
+**Bonuses (local and live).** `members-guide.pdf` and `bot-starter-packs-bonus.zip` (in `Bonuses`) are attached to product 45, variations 21 to 30 (Novice Botter and above, monthly and annual), labelled "Bonus 1: Member's Guide" and "Bonus 2: Bot Starter Packs". Apprentice Botter, the Botter Booster Packs and bump products have none. The files are in `wp-content/uploads/fluent-cart/` with a `.htaccess` that denies direct access (direct URL 403, signed buyer link 200, checked on live). No real purchase was made. Existing Novice Botter and above orders will also show them. Live backup before the change: `/home/btrvers/backups/pre-bonus-downloads-20261202.sql`.
+
+**Download order changed on 2 December (local only so far).** The owner wants the starter packs first: on local the labels are now "Bonus 1: Bot Starter Packs" and "Bonus 2: Member's Guide". **Live still has the Member's Guide first.** FluentCart lists downloads by row id, so the two rows of `fct_product_downloads` swap their contents (including `download_identifier`, which is unique, so park both on temporary values first). Take a database backup before doing it on live. The app agent's `wp-agent-bonus-packs.md` still says the guide goes first.
+
+**Pack terms.** Buyers may use and change the bots, sell access and list them with Personal use, Resell rights or Master resell rights. Not PLR. They may not share or sell the pack files.
+
+**Old test product.** "Members Guide" (post 302, slug `test-bump-product`) was removed from local. It never existed on live. Its rows are saved in the local `backups/test-product-302-removed-2dec.json`.
+
+**Two sales pages from here (local only, not committed, not live).**
+- `/getbottered/` (new page, local page 600, title "Get Bottered", template `page-landing`) holds the sales page. Source copy that installs: `pages/getbottered.html`. Current version: `pages/getbottered-002-bonus-section.html`.
+- `/` (home) is back to the original: `pages/home.html` equals `pages/home-001-original-layout.html`.
+- Versioned files are named `{page-name}-nnn-{short-title}.html` (owner's rule of 2 December): page-name is the page (`home` or `getbottered`) and short-title is 2 or 3 words on the main change in that version. Both pages will have many revisions: edit or add a versioned file, then copy it over `home.html` or `getbottered.html`. The `sales-page-vN` design files are no longer maintained.
+- `bin/install-pages.php` has a `getbottered` entry. `inc/assets.php` loads `btv-sales.css` on any page wrapped in `.sales`.
+- getbottered-002 adds the bonus section (starter packs first), full tier names throughout ("Novice Botter" and so on) and names OpenAI once, in the first P.S.
+
+**To take the pages live:** back up the database, copy the files to the `botterversewp` repository (rename its old `home-001-main-v1.html` and `home-002-sales-v1.html` there too), check that `deploy.sh` accepts `getbottered`, then deploy `--pages=home,getbottered` with a dry run first. At the same time swap the live download order (see "Download order changed" above) so that Bot Starter Packs is Bonus 1 on the page and in the downloads: database backup first, then swap the two rows and check that both signed links download the right file.
+
+## 2B. Taken live on 2 December
+
+- **Home** is the original layout again and `/getbottered/` was created (live page 540, content equal to `pages/getbottered.html`). Repository `botterversewp` commit `88d7299`, pushed and deployed with `--pages=home,getbottered`. `deploy.sh` now accepts `getbottered`. Database backup: `/home/btrvers/backups/pre-getbottered-20261202.sql`.
+- **Download order** swapped on live: Bot Starter Packs is Bonus 1 and the Member's Guide is Bonus 2. Both signed links download the right file.
+- **Resolved, see 2C:** a Pretty Link named "Get Bottered" (slug `getbottered`, created 25 November) redirects `botterverse.com/getbottered/` to `lab.botterverse.com/register` before WordPress can serve the page. `tryit` goes to the same place. Waiting for the owner to choose: remove that Pretty Link or give the page another slug.
+- The Exodus repository changes are not committed.
+
+## 2C. Sales page moved to `/getbotterverse/` (2 December, local and live)
+
+The owner chose a new slug so that the `getbottered` Pretty Link can stay. On local the page (600) is now slug `getbotterverse` with title "Get Botterverse". Source files are `pages/getbotterverse.html` (installs), `pages/getbotterverse-001-first-draft.html` and `pages/getbotterverse-002-bonus-section.html` (current). `install-pages.php` and `site/deploy.sh` use the new slug. Sections 2A and 2B use the old name.
+
+**Live (done 2 December).** `botterversewp` commit `557b6ec`, pushed and deployed. Live page 540 was renamed to slug `getbotterverse` and title "Get Botterverse". Database backup: `/home/btrvers/backups/pre-getbotterverse-slug-20261202.sql`. Checked: 200, nine buttons, both bots, Bot Starter Packs as Bonus 1. The Pretty Link "Get Bottered" now points to `https://botterverse.com/getbotterverse` (seen at the check, not changed by Claude), so `/getbottered` lands on the sales page. `tryit` still goes to the Lab register page.
+
 ## 3. Waiting on others
 
 | Item | Who | What I do after |
@@ -42,7 +78,7 @@ Work method (unchanged): change everything on local first and then copy it to li
 ## 4. Open on my side
 
 - Viral campaign: choose the social platforms to set up first (suggested X and YouTube and a Facebook page; the owner enters the passwords and the codes and accepts the terms). Load the broadcast emails BD1 to BD6. Record the Shorts. The kit is `Docos/social-accounts-kit-v1.md` and the memory note `botterverse-viral-campaign.md` has the rules.
-- Sales page v4: check it on a real phone (only headless Chrome and a 390 px frame were used). The demo and FAQ bot boxes show a dashed placeholder in the design file and load on the live site where `{{domain}}` is replaced. Turning v4 into a theme page and a WordPress page is not started.
+- Sales page: check it on a real phone (only headless Chrome and a 390 px frame were used). Local pages need the local bot ids written into the local database after each install (live ids do not work locally).
 - The Google Docs 403 from the dashboard (Genesis runs cannot create a Doc): the Google connection may need re-authorising in the dashboard. Text can be recovered with `npx @aicopycoders/exodus read-doc <runId>`.
 - `tools/publish-to-repo.py --dry-run` wants to update `wp-content/plugins/btv-sync/data/emails.json` in the repository. This was not part of the fee fix. Find out why before running the script.
 - The FOUNDER40 plan and the closed-state days in `Handover-session-7.md` section 4 may need new dates now that FOUNDER50 ends on 11 December. Ask the owner.
@@ -52,9 +88,10 @@ Work method (unchanged): change everything on local first and then copy it to li
 - **Database backups on the live server.** `wp db export` creates no file and prints no error, because `proc_open` is disabled and WP-CLI cannot run there. Use `mysqldump` instead. The working pattern (sent through `tools/live-ssh.sh` on standard input): read `DB_NAME` and `DB_USER` and `DB_HOST` and `DB_PASSWORD` with `grep` and `sed` from `public_html/wp-config.php` into shell variables without printing them and pass the password with `MYSQL_PWD`. Dump with `mysqldump --single-transaction` into `/home/btrvers/backups/<name>.sql` and stop if the file is smaller than 200 KB. `mysqldump` prints a harmless "Deprecated program name" notice.
 - **`deploy.sh` for page text.** Page text lives in the database. Use `bash deploy.sh --wp=$HOME/public_html --host=botterverse.com --pages=home,pricing,faq --backed-up` from `~/botterversewp` and run it with `--dry-run` first. `--backed-up` confirms a database backup was taken.
 - **Help articles route.** Local run: `BTV_WP=D:/Users/Quokka/Desktop/Websites/botterverse/public BTV_HOST=botterverse.debbie BTV_JSON=<json> php -d auto_prepend_file=<prepend file> tools/apply-docs.php` (PHP at `D:/Programs/Web/Wamp/bin/php/active/php.exe`). Live: send the JSON and the script as base64 through `tools/live-ssh.sh` into `~/tmp/<name>`, dry run and apply with `BTV_APPLY=1 BTV_SNAPSHOT=<file>`, then remove the folder.
+- **UpdraftPlus** takes a daily backup of the live database and files. Still take a `mysqldump` just before a change so there is a restore point from that moment.
 - **Boosts and credits.** Boosts are the Botter Booster Packs. Credits are the contents of the packs and what each plan includes (memory note `botterverse-boosts-vs-credits`). The old pricing prototype in `Designs-WP/Pages` still says "boosts each month" for plan allowances. Ignore it.
 - **Dates.** Sales copy for the Lab owners uses the American date format (December 11). Site and email copy use the ordinal format (11th December) because `{{cpn_dateend_founder50}}` prints "11th December".
-- **Never name a competitor or any company** in sales copy. Use "a big AI company" and "Big AI". The model family names Claude and GPT and Gemini and Grok are allowed.
+- **Never name a competitor or any company** in sales copy, with one exception the owner chose on 2 December: the first P.S. of the sales page says "OpenAI, a big AI company". Use "a big AI company" and "Big AI". The model family names Claude and GPT and Gemini and Grok are allowed.
 - **Subagents.** The sales page versions were written by Opus agents given a brief that carries the hard rules. Check their output with your own scripts (dashes and commas before "and" and "or" and "get" and company names and the fee) before reporting.
 
 ## 6. Writing rules

@@ -1,4 +1,4 @@
-/* The sales page used as the home page (pages/home-002-sales-v1.html).
+/* The sales page (pages/getbotterverse.html and its getbotterverse-nnn- versions).
    Every rule starts with .sales so nothing here can touch another page. It is loaded on the front page only when the
    page content holds a .sales wrapper (see inc/assets.php). The colour and font tokens come from btv-theme.css.
    One size for all normal text: --base-size. */

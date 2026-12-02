@@ -42,7 +42,7 @@ Hi [FIRST NAME],
 
 If you built a custom GPT you know the limits. You can't see who used it. You have no way to message them. You can't choose the model. The link your customers use goes when the GPT does.
 
-I've been looking at Botterverse as a place to take a bot across. You paste the GPT's instructions into Import a bot and upload its files. It opens as a bot you can edit. Importing uses no boosts and the last step lists anything that could not move.
+I've been looking at Botterverse as a place to take my bots to. You paste the GPT's instructions into Import a bot and upload its files. It opens as a bot you can edit. Importing uses no boosts and the last step lists anything that could not move.
 
 After that you choose the model for each bot. The choices are Claude, GPT, Gemini and Grok. Some plans have every model and the cheapest has the everyday ones. You can ask visitors to sign up so you know who is chatting.
 
@@ -58,7 +58,7 @@ Affiliate link: I earn a commission if you join through my link.
 
 ### Email 2 - Build, share and sell
 
-**Subject:** Build a bot. Share it. Sell access.
+**Subject:** Build a bot. Share it. Sell it.
 
 **Body:**
 
@@ -174,9 +174,9 @@ Affiliate link: I earn a commission if you join through my link or buy through t
 
 Hi [FIRST NAME],
 
-Botterverse has a Founders offer. It takes 50% off every plan for life. Join while the offer is open and your price stays.
+Botterverse has a Founders offer. It gives you 50% off every plan for life. Join while the offer is open and your price stays.
 
-To use it enter the coupon FOUNDER50 at checkout. The offer closes on 30 November.
+To use it enter the coupon FOUNDER50 at checkout. The offer closes on 11th December.
 
 Botterverse lets you build an AI bot from your own instructions and files. You choose the model. You can share the bot by link or on your own site. On the Novice plan and above you can sell access to it.
 
@@ -232,7 +232,7 @@ Not technical? If you can brief a new assistant you can write a bot's instructio
 Will you be locked in? On Botterverse you can request an export from Settings. Your bots, knowledge and conversations go with you. [YOUR AFFILIATE LINK] Affiliate link. I earn a commission if you join through my link.
 
 **Post 12**
-Botterverse has a Founders offer. It is 50% off every plan for life with the coupon FOUNDER50 entered at checkout. The offer closes on 30 November. [YOUR AFFILIATE LINK] Affiliate link. I earn a commission if you join through my link.
+Botterverse has a Founders offer. It is 50% off every plan for life with the coupon FOUNDER50 entered at checkout. The offer closes on 11th December. [YOUR AFFILIATE LINK] Affiliate link. I earn a commission if you join through my link.
 
 ---
 
@@ -247,7 +247,7 @@ For bios, comments and replies. Each is under 30 words and carries the disclosur
 5. Share a bot by link or paste it into your own site. [YOUR AFFILIATE LINK] Affiliate link. I earn a commission if you join.
 6. Every bot is checked before it goes Public and has its own Certified page. [YOUR AFFILIATE LINK] Affiliate link. I earn a commission if you join.
 7. Your bots, knowledge and conversations can be exported any time. [YOUR AFFILIATE LINK] Affiliate link. I earn a commission if you join.
-8. Founders offer: 50% off every plan for life with FOUNDER50. Closes 30 November. [YOUR AFFILIATE LINK] Affiliate link. I earn a commission if you join.
+8. Founders offer: 50% off every plan for life with FOUNDER50. Closes 11th December. [YOUR AFFILIATE LINK] Affiliate link. I earn a commission if you join.
 9. Bot Market is where Botters buy bots from each other. Members only. [YOUR AFFILIATE LINK] Affiliate link. I earn a commission if you join.
 10. Turn what you know into a bot people pay to use. Plans from $5 a month. [YOUR AFFILIATE LINK] Affiliate link. I earn a commission if you join.
 
@@ -269,6 +269,21 @@ Disclosure line for the ad caption or alt text or the page it sits on: "Affiliat
 | 6 | 1200x628 | Turn your know-how into a bot | Share it by link or on your site. | Take Me To The Botterverse |
 | 7 | 1080x1080 | Custom GPTs are being switched off | Bring yours across with Import a bot. | Take Me To The Botterverse |
 | 8 | 1080x1920 | Your first bot starts here | Write what it should do. Add your files. Choose a model. | Take Me To The Botterverse |
+
+** Banner Titles **
+More Than A Custom GPT 970x250 1
+More Than A Custom GPT 970x250 2
+More Than A Custom GPT 970x250 3
+
+More Than A Custom GPT 160x600
+More Than A Custom GPT 300x250
+More Than A Custom GPT 1080x1080
+More Than A Custom GPT 1080x1920
+
+Custom GPTs Close 11 December 300x250
+Custom GPTs Close 11 December 728x90
+Custom GPTs Close 11 December 160x600
+Custom GPTs Close 11 December 970x250
 
 ---
 

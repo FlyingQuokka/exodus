@@ -1,4 +1,46 @@
 {
+ "BD1": {
+  "title": "You were never a user",
+  "subject": "[Botterverse] You were never a user",
+  "body_html": "<p>Hi {{contact.first_name}},</p>\n<p>You built a bot. You wrote its instructions. You chose what it knows. You fixed it when it got things wrong.</p>\n<p>That is not a user. That is a Botter.</p>\n<p>Botters live in the Botterverse. They have ranks from Apprentice to Master. Their bots sit at a link with their own name in it. And their bots keep working when the platform underneath changes, because a Botter chooses the model and can take the bot along.</p>\n<p>Founding Botters keep 50% off for life. The offer ends December 11. Enter FOUNDER50 at the checkout.</p>\n<p><a href=\"https://{{domain}}/pricing/\">Take Me To The Botterverse</a></p>\n<p>Botterverse</p>",
+  "source": "broadcast-botter-dec11.md"
+ },
+ "BD2": {
+  "title": "What is a Botter",
+  "subject": "[Botterverse] What's a Botter?",
+  "body_html": "<p>Hi {{contact.first_name}},</p>\n<p>What's a Botter? Ask again in a week and you'll already have a rank.</p>\n<p>Apprentice is where you start. Novice and Expert are where most Botters settle in. Pro and Master are where the Bot Market opens up.</p>\n<p>Which one are you?</p>\n<p>Founders pricing runs to December 11. Use FOUNDER50 at the checkout and the 50% stays for life.</p>\n<p><a href=\"https://{{domain}}/pricing/\">Take Me To The Botterverse</a></p>\n<p>Botterverse</p>",
+  "source": "broadcast-botter-dec11.md"
+ },
+ "BD3": {
+  "title": "The Bot Market",
+  "subject": "[Botterverse] You know RR and MRR and PLR",
+  "body_html": "<p>Hi {{contact.first_name}},</p>\n<p>You know RR and MRR and PLR. Now picture them for bots.</p>\n<p>A Botter can sell access to a bot. Sell the rights to resell it. Or sell the whole bot outright. You set the price. You choose who earns a share when they send you buyers.</p>\n<p>The fee on every sale is published, so there is no mystery maths.</p>\n<p>Bot Market selling starts at Pro. Founders pricing on every plan ends December 11 with the code FOUNDER50.</p>\n<p><a href=\"https://{{domain}}/pricing/\">Take Me To The Botterverse</a></p>\n<p>Botterverse</p>",
+  "source": "broadcast-botter-dec11.md"
+ },
+ "BD4": {
+  "title": "Your GPT has a date",
+  "subject": "[Botterverse] Your GPT has a date",
+  "body_html": "<p>Hi {{contact.first_name}},</p>\n<p>Your custom GPT has a date. December 11.</p>\n<p>Your bot does not have to. Paste its instructions. Add its files. Pick the model yourself. The importer does the rest in minutes and the bot gets a link with your name in it.</p>\n<p>Then you rank up.</p>\n<p>Founders pricing ends on the same day. FOUNDER50 at the checkout keeps your plan at 50% off for life.</p>\n<p><a href=\"https://{{domain}}/pricing/\">Take Me To The Botterverse</a></p>\n<p>Botterverse</p>",
+  "source": "broadcast-botter-dec11.md"
+ },
+ "BD5": {
+  "title": "Tomorrow the door closes",
+  "subject": "[Botterverse] Tomorrow the door closes",
+  "body_html": "<p>Hi {{contact.first_name}},</p>\n<p>Tomorrow the Founders door closes.</p>\n<p>Every Founding Botter keeps 50% off for life. After December 11 nobody else can join at that price.</p>\n<p>It takes a few minutes to choose a plan and enter FOUNDER50 at the checkout.</p>\n<p><a href=\"https://{{domain}}/pricing/\">Take Me To The Botterverse</a></p>\n<p>Botterverse</p>",
+  "source": "broadcast-botter-dec11.md"
+ },
+ "BD6": {
+  "title": "Last day",
+  "subject": "[Botterverse] Last day to become a Founding Botter",
+  "body_html": "<p>Hi {{contact.first_name}},</p>\n<p>Today is the last day.</p>\n<p>Choose a plan. Enter FOUNDER50 at the checkout. Keep 50% off for life.</p>\n<p>Tomorrow you can still become a Botter. You just won't be a Founding one.</p>\n<p><a href=\"https://{{domain}}/pricing/\">Take Me To The Botterverse</a></p>\n<p>Botterverse</p>",
+  "source": "broadcast-botter-dec11.md"
+ },
+ "BC1": {
+  "title": "Your Botter card (new members, optional)",
+  "subject": "[Botterverse] Your Botter card is ready",
+  "body_html": "<p>Hi {{contact.first_name}},</p>\n<p>You're a Botter now. Make your card, post it and tag the verse.</p>\n<p><a href=\"https://{{domain}}/botter-card/\">Make My Botter Card</a></p>\n<p>Botterverse</p>",
+  "source": "broadcast-botter-dec11.md"
+ },
  "FB1": {
   "title": "The Founders offer is open (broadcast, Leads)",
   "subject": "[Botterverse] The Founders offer is open",

@@ -346,7 +346,7 @@ Each commission waits for the refund period. After that Botterverse reviews it a
 
 Referring yourself breaks the terms. The programme has a single level, so only people you refer directly count.
 
-If you move to Apprentice Botter or your plan ends, you leave the programme and the commission you've earned stays yours. Moving back to Novice Botter or above restores it.
+If you joined on Novice Botter or above and then move to Apprentice Botter or your plan ends, you leave the programme and the commission you've earned stays yours. Moving back to Novice Botter or above restores it. If the Botter Support Team approved your application to join, your plan doesn't affect your place.
 
 **Task for today**
 

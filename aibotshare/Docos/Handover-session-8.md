@@ -97,3 +97,13 @@ The owner chose a new slug so that the `getbottered` Pretty Link can stay. On lo
 ## 6. Writing rules
 
 British English. No comma before "and" or "or". Hyphens only (no em or en dashes). Avoid the word "get" in prose. No opening platitudes. Be succinct. Put questions inline in the reply and never in a popup. Push back where warranted and ask when unsure. Use "per" for rates.
+
+## 7. Affiliate applications (3 December, local only)
+
+Source: `docs/handoffs/wp-agent-affiliate-application-emails.md` in the app repository (`public/lab` of the local site). Release only after the app's affiliate applications stream is live. On 3 December `lab.botterverse.com/register?affiliate=1` showed no affiliate line, so it was not live.
+
+Done on local: O08-1 and M3-preview (sources and `emails.json` and local sync), eight help articles (snapshot `output/docs-snapshot-local-3dec.json`) and the affiliate page, which keeps both links: the top button goes to `/pricing/` and a line under it ("No plan yet? Create an account and apply to join") goes to `https://lab.{{domain}}/register?affiliate=1`. Committed on the `dev` branch of this workspace repository. Nothing copied to the `botterversewp` repository.
+
+To release: database backup, then the two emails by the sync route, the eight help articles and `--pages=affiliates`, with dry runs first. Do not deploy the affiliates page or sync live before then.
+
+The owner decided on 3 December to leave the affiliate page's wording as it is, including "Choose Novice Botter or above" and the rule about dropping to Apprentice.

@@ -113,3 +113,11 @@ The owner decided on 3 December to leave the affiliate page's wording as it is, 
 New sales page version `site/btv-theme/pages/getbotterverse-003-rug-pull.html`, copied to `getbotterverse.html` and installed on local. Written for the 11 December deadline only; a later page is to replace it after that date. Its extra styles are the `.v3` rules at the end of `assets/css/btv-sales.css`. The previous version stays as `getbotterverse-002-bonus-section.html`. `Designs-WP/Pages/sales-page-v5.html` was the design draft and is no longer maintained. **Live (done 5 December).** Workspace `dev` commit `25fe4ae`; `botterversewp` commit `b5e27f7`, pushed and deployed with `--pages=getbotterverse` (live page 540). Database backup: `/home/btrvers/backups/pre-rugpull-page-20261205.sql`. Checked: 200, seven main buttons, price table stacks on a narrow screen and both bots load. The demo and FAQ bots do not load on local because the page uses the live ids.
 
 **Do not run `tools/publish-to-repo.py` until the affiliate applications release.** On `dev` it would also copy the affiliate page and the two affiliate emails (section 7). The three sales page files were copied into `botterversewp` by hand.
+
+## 9. Affiliate applications released to live (5 December)
+
+Done on live after the app's release showed on the register page. `botterversewp` commit `ac54ad3`, deployed with `--pages=affiliates`. O08-1 and M3-preview were changed directly in `fc_campaigns` (rows 114 and 17) by a one-off script rather than a full sync, so nothing else was touched. Old values: `/home/btrvers/backups/two-emails-before-20261205.json`. Nine help articles republished (the eight in the note plus `settings`), local first then live; live snapshot `/home/btrvers/backups/docs-snapshot-affiliate-20261205.json`. Database backup: `/home/btrvers/backups/pre-affiliate-applications-20261205.sql`.
+
+The warning in section 8 about `publish-to-repo.py` and the affiliate files no longer applies. The script would still add the BD1 to BD6 and BC1 entries to the live repository's `emails.json`.
+
+Open: the terms need a new section 8 (owner, `terms-affiliate-applications.md` in the app repository). Email T1 says "Settings, Support, Feedback, Help and Affiliates sit at the foot" and the release put Affiliates above Settings.

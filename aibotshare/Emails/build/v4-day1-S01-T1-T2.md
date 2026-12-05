@@ -85,7 +85,7 @@ Active bots shows how many bots you have against your plan's limit, for example 
 
 **The menu**
 
-The menu down the left is how you move around. Bots holds [Bot list](https://lab.{{domain}}/bots), [Import a bot](https://lab.{{domain}}/bots/import), Analytics, A/B tests and Bot styles. Bot Market holds Browse, Bots I bought, My listings and My profile.
+The menu down the left is how you move around. My Bots holds [Bot list](https://lab.{{domain}}/bots), [Import a bot](https://lab.{{domain}}/bots/import), Analytics, A/B tests and Bot styles. Bot Market holds Browse, Bots I Have Access To, My listings and My profile.
 
 Earnings holds Sales and Payouts. Account holds [Billing And Credits](https://lab.{{domain}}/billing). Affiliates, Settings, Support, Feedback and Help sit at the foot.
 

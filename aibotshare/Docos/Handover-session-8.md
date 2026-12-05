@@ -120,4 +120,4 @@ Done on live after the app's release showed on the register page. `botterversewp
 
 The warning in section 8 about `publish-to-repo.py` and the affiliate files no longer applies. The script would still add the BD1 to BD6 and BC1 entries to the live repository's `emails.json`.
 
-Open: the terms need a new section 8 (owner, `terms-affiliate-applications.md` in the app repository). Email T1 says "Settings, Support, Feedback, Help and Affiliates sit at the foot" and the release put Affiliates above Settings.
+Open: the terms need a new section 8 (owner, `terms-affiliate-applications.md` in the app repository). The menu order sentence in email T1 was corrected on local and live the same day (live row 2 in `fc_campaigns`, backup `pre-menu-line-20261205.sql`, repository commit `4f75f0a`).

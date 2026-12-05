@@ -107,3 +107,7 @@ Done on local: O08-1 and M3-preview (sources and `emails.json` and local sync), 
 To release: database backup, then the two emails by the sync route, the eight help articles and `--pages=affiliates`, with dry runs first. Do not deploy the affiliates page or sync live before then.
 
 The owner decided on 3 December to leave the affiliate page's wording as it is, including "Choose Novice Botter or above" and the rule about dropping to Apprentice.
+
+## 8. Rug pull sales page (5 December, local only)
+
+New sales page version `site/btv-theme/pages/getbotterverse-003-rug-pull.html`, copied to `getbotterverse.html` and installed on local. Written for the 11 December deadline only; a later page is to replace it after that date. Its extra styles are the `.v3` rules at the end of `assets/css/btv-sales.css`. The previous version stays as `getbotterverse-002-bonus-section.html`. `Designs-WP/Pages/sales-page-v5.html` was the design draft and is no longer maintained. Not committed, not on the `botterversewp` repository and not on live. The demo and FAQ bots do not load on local.

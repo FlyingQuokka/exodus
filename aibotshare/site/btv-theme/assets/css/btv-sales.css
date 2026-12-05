@@ -89,3 +89,16 @@
 .sales table.plans th, .sales table.plans td { padding: .65rem .5rem; }
 .sales table.plans tbody th { white-space: normal; }
 }
+
+/* getbotterverse-003-rug-pull only (the .v3 wrapper): wider column, bigger buttons and a price table that stacks on phones */
+.sales .v3 .letter { width: min(760px, calc(100% - 32px)); }
+.sales .v3 .btn-big { font-size: clamp(1.35rem, 4.4vw, 1.7rem); padding: 1.35rem 2.6rem; box-shadow: 0 10px 28px rgba(152, 79, 146, .35); }
+@media (max-width: 520px) {
+.sales .v3 .btn-big { padding: 1.1rem 1.2rem; }
+.sales .v3 table.plans, .sales .v3 table.plans tbody, .sales .v3 table.plans tr, .sales .v3 table.plans th, .sales .v3 table.plans td { display: block; width: 100%; min-width: 0; }
+.sales .v3 table.plans thead { display: none; }
+.sales .v3 table.plans tr { border-bottom: 1px solid var(--border); padding: .6rem 0; }
+.sales .v3 table.plans tr:last-child { border-bottom: 0; }
+.sales .v3 table.plans tbody th, .sales .v3 table.plans td { border-bottom: 0; padding: .15rem .9rem; }
+.sales .v3 table.plans td.price::after { content: " per month"; }
+}

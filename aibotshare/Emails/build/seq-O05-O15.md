@@ -715,7 +715,7 @@ Your new bot is in [Bot list](https://lab.{{domain}}/bots) marked Purchased. It 
 
 **Before you use it with customers**
 
-Open [Bots I bought](https://lab.{{domain}}/my-bots) and select Licence terms. The licence says what you can do with the bot such as resell it or use it for yourself.
+Open [Bot List](https://lab.{{domain}}/bots) and select Licence terms. The licence says what you can do with the bot such as resell it or use it for yourself.
 
 Integrations arrive switched off and their passwords and keys never move. If the bot uses one, enter your own credentials and switch it on. Then confirm the declarations.
 
@@ -758,7 +758,7 @@ If you've used it for a while, a review now helps the next person decide.
 
 **Leaving a review**
 
-Open [Bots I bought](https://lab.{{domain}}/my-bots) and select Leave a review. Choose Your rating from 1 to 5 and add Your review if you like. The text is optional. Press Publish the review.
+Open [Bot List](https://lab.{{domain}}/bots) and select Leave a review. Choose Your rating from 1 to 5 and add Your review if you like. The text is optional. Press Publish the review.
 
 Your review shows with a Verified purchase mark, so it carries weight. An honest review helps buyers and sellers alike.
 

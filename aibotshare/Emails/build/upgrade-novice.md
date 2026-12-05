@@ -214,7 +214,7 @@ Below it is Show the bot's rating on its paywall page. Buyers can rate a bot fro
 
 **If a buyer makes a claim**
 
-The buyer uses Request a refund on [Bots I bought](https://lab.{{domain}}/my-bots) and gives a reason. You're emailed and [Sales](https://lab.{{domain}}/sales) shows the claim with the reason and the date it will be refunded automatically.
+The buyer uses Request a refund on [Bots I Have Access To](https://lab.{{domain}}/my-bots) and gives a reason. You're emailed and [Sales](https://lab.{{domain}}/sales) shows the claim with the reason and the date it will be refunded automatically.
 
 You can press Refund or Ask the Botter Support Team to review. If you do nothing, the buyer is refunded on that date. A guarantee refund takes the full price from your earnings even when that leaves them below zero.
 

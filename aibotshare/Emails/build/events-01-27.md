@@ -545,7 +545,7 @@ Your access to the bot ends once the refund has settled. If you have a question 
 Your Botter Support Team
 
 **Notes**
-- Facts: the buyer is emailed when the claim is decided (digest 5.5). **Request a refund** on **Bots I bought** asks **Why are you asking for a refund?**.
+- Facts: the buyer is emailed when the claim is decided (digest 5.5). **Request a refund** on **Bots I Have Access To** asks **Why are you asking for a refund?**.
 - Confirmed by the app agent (answer 39): after a paywall refund the access is revoked once the refund has settled. A refunded Bot Market Transfer returns the bot to the seller and a refunded Multi-sell deletes the buyer's copy. This email covers the paywall guarantee only.
 - Automation: none. Sender is App [verify with the app agent].
 
@@ -706,7 +706,7 @@ Hi {{contact.first_name}},
 
 The seller of {{bot_name}} has updated the licence terms for the bot. You can [read them here]({{licence_terms_link}}).
 
-You'll also find the terms under Licence terms on the bot in [Bots I bought](https://lab.{{domain}}/my-bots). If you have questions about the terms, contact the [Botter Support Team](https://{{domain}}/support/).
+You'll also find the terms under Licence terms on the bot in [Bot List](https://lab.{{domain}}/bots). If you have questions about the terms, contact the [Botter Support Team](https://{{domain}}/support/).
 
 Botterverse doesn't give legal advice about licence terms.
 

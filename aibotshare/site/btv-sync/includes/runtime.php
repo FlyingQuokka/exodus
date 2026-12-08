@@ -147,6 +147,55 @@ add_filter('wp_mail', function ($args) {
 });
 
 /**
+ * FluentCRM writes its two subscription link emails (confirm unsubscribe and email preferences) from its own
+ * views with no template. Its action fires just before the send, so the next wp_mail() is that email.
+ */
+function btv_brand_next_subscription_email($subscriber, $subject, array $lines, $button, $url)
+{
+    $brand = function ($args) use (&$brand, $subscriber, $subject, $lines, $button, $url) {
+        remove_filter('wp_mail', $brand, 20);
+        $file = BTV_SYNC_DIR . '/templates/wp-email.html';
+        if (!is_readable($file)) {
+            return $args;
+        }
+        $name = trim((string) $subscriber->first_name);
+        $p = '<p style="margin:0 0 16px;">';
+        $body = $p . 'Hi ' . esc_html($name !== '' ? $name : 'there') . ',</p>'
+            . $p . esc_html($lines[0]) . '</p>'
+            . '<p style="margin:0 0 20px;"><a href="' . esc_url($url) . '" style="display:inline-block;background-color:#8a3f84;color:#ffffff;font-weight:800;text-decoration:none;padding:12px 26px;border-radius:999px;">' . esc_html($button) . '</a></p>'
+            . $p . esc_html($lines[1]) . '</p>'
+            . $p . 'Your Botter Support Team</p>';
+        $logo = wp_get_attachment_url((int) get_option('btv_email_logo_id'));
+        $html = str_replace('{{body}}', $body, file_get_contents($file));
+        $html = str_replace('{{domain}}', btv_base_domain(), $html);
+        $args['message'] = str_replace('{{logo_url}}', $logo ? $logo : 'https://' . btv_base_domain() . '/wp-content/uploads/btv-logo-transparent.png', $html);
+        $args['subject'] = $subject;
+        return $args;
+    };
+    add_filter('wp_mail', $brand, 20);
+}
+
+add_action('fluent_crm/before_unsubscribe_request_email', function ($subscriber, $data) {
+    btv_brand_next_subscription_email(
+        $subscriber,
+        '[Botterverse] Confirm your unsubscribe request',
+        ['We received a request to stop our emails to this address. Press the button to confirm it.', 'If you did not ask for this, ignore this email and nothing changes.'],
+        'Unsubscribe Me',
+        $data['unsubscribe_url']
+    );
+}, 10, 2);
+
+add_action('fluent_crm/before_manage_sub_request_email', function ($subscriber, $data) {
+    btv_brand_next_subscription_email(
+        $subscriber,
+        '[Botterverse] Your email preferences link',
+        ['Here is your link to choose which emails you receive from us.', 'If you did not ask for this, ignore this email and nothing changes.'],
+        'Manage My Emails',
+        $data['manage_subscription_url']
+    );
+}, 10, 2);
+
+/**
  * Brand colours for the inline colours that FluentCart and Fluent Forms write into their emails.
  */
 function btv_brand_email_colours($html)

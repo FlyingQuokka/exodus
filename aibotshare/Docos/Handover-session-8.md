@@ -161,3 +161,8 @@ Links to the two new help entries added to the marketing pages on 9 December 202
 **Notes.** Emails already sent keep their look. The email bodies in `Emails/build` hold no colours, so nothing in the FluentCRM database needs changing. Only the FluentCRM and WordPress layouts follow the reader's dark mode; the FluentCart layout stays light in Pleasant Pink.
 
 **Live.** Not released. The route is a copy of the plugin files (no database change).
+
+## 14. Styles released to live (9 December 2026)
+
+Sections 12 and 13 plus the tagline colours (home tagline and marquee and floating button and footer, footer now "Build it. Share it. Sell it." centred under the logo) are live. Live repo commit `6ecfe16`, deployed with `--pages=home`. Backups: `/home/btrvers/backups/pre-styles-20261209.sql` (database) and `pre-styles-files-20261209.tgz` (the theme and plugin folders as they were). Live uses Pleasant Pink (the option is unset, so the default applies). Checked: home, pricing, FAQ, Bot Market, help, sales page and login load with the style; a test email render on live inlines the style and keeps smart codes. The two local-only tools in `bin/` and `emails.json` were not copied.
+

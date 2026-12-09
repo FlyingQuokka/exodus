@@ -35,7 +35,7 @@ On Botterverse the bot can be shared by link or embedded on your own website. It
 
 **Suggested links**
 - Help centre: from **Import A Bot** and **What Botterverse Is**, and under First Steps in the index.
-- Marketing site: from the FAQ page, as an answer to "Can I move my custom GPT?", and from the How it works page next to the paragraph about the importer.
+- Marketing site: from the FAQ page, as an answer to "Can I move my custom GPT?" and from the How it works page next to the paragraph about the importer.
 
 ---
 
@@ -73,8 +73,8 @@ See [Bots You Bought On The Bot Market](../bot-market/purchased-bots.md).
 ```
 
 **Suggested links**
-- Help centre: from **Personal And Public**, **Embed Widget** and **Bots You Bought On The Bot Market**, and under Publishing and sharing in the index.
-- Marketing site: from the FAQ page, as an answer to "Can people see my instructions?", and from the Bot Market page next to the licence rights.
+- Help centre: from **Personal And Public**, **Embed Widget** and **Bots You Bought On The Bot Market** and under Publishing and sharing in the index.
+- Marketing site: from the FAQ page, as an answer to "Can people see my instructions?" and from the Bot Market page next to the licence rights.
 
 ---
 

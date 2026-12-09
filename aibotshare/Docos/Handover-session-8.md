@@ -121,3 +121,9 @@ Done on live after the app's release showed on the register page. `botterversewp
 The warning in section 8 about `publish-to-repo.py` and the affiliate files no longer applies. The script would still add the BD1 to BD6 and BC1 entries to the live repository's `emails.json`.
 
 Open: the terms need a new section 8 (owner, `terms-affiliate-applications.md` in the app repository). The menu order sentence in email T1 was corrected on local and live the same day (live row 2 in `fc_campaigns`, backup `pre-menu-line-20261205.sql`, repository commit `4f75f0a`).
+
+## 10. Help articles of 9 December and two drafts (9 December)
+
+The five articles in `wp-agent-help-republish-9-december.md` (`data-export`, `email-and-password`, `import-a-bot`, `member-menu`, `signing-up`) were republished on local and then live. Live snapshot `/home/btrvers/backups/docs-snapshot-9dec-20261209.json`; database backup `/home/btrvers/backups/pre-help-9dec-20261209.sql`.
+
+Two new help entries are drafted in `Docos/help-drafts-9-december.md` for the owner to approve: "Moving From A Custom GPT" and "Who Can See And Copy A Bot". Nothing is published. If approved the app agent adds the files in the app repository first.

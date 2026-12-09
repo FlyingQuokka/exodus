@@ -99,6 +99,21 @@ function btv_email_style_file()
     return ($name !== '' && is_readable($dir . $name . '.css')) ? $dir . $name . '.css' : $dir . 'pleasant-pink.css';
 }
 
+/**
+ * The logo for the email header. A style can have its own logo next to its CSS file (for example
+ * nightshift-logo.png, a light logo for a dark header). Otherwise the logo chosen in the media library is used.
+ * PNG only: most email apps do not show SVG.
+ */
+function btv_email_logo_url()
+{
+    $own = substr(btv_email_style_file(), 0, -4) . '-logo.png';
+    if (is_readable($own)) {
+        return set_url_scheme(plugins_url('btv-sync/templates/email-styles/' . basename($own)), 'https');
+    }
+    $logo = wp_get_attachment_url((int) get_option('btv_email_logo_id'));
+    return $logo ? $logo : 'https://' . btv_base_domain() . '/wp-content/uploads/btv-logo-transparent.png';
+}
+
 /** The named colours of the email style (its .bv-c-* rules). */
 function btv_email_palette()
 {
@@ -172,8 +187,7 @@ add_filter('fluent_crm/email-design-template-botterverse', function ($emailBody,
     $html = is_readable($file) ? file_get_contents($file) : '{{crm.email_body}}';
     $html = str_replace('{{crm.email_body}}', $emailBody, $html);
     $html = str_replace('{{domain}}', btv_base_domain(), $html);
-    $logo = wp_get_attachment_url((int) get_option('btv_email_logo_id'));
-    $html = str_replace('{{logo_url}}', $logo ? $logo : 'https://' . btv_base_domain() . '/wp-content/uploads/btv-logo-transparent.png', $html);
+    $html = str_replace('{{logo_url}}', btv_email_logo_url(), $html);
     return btv_email_finish($html);
 }, 10, 4);
 
@@ -216,8 +230,7 @@ add_filter('wp_mail', function ($args) {
     $html = file_get_contents($file);
     $html = str_replace('{{body}}', implode("\n", $paragraphs), $html);
     $html = str_replace('{{domain}}', btv_base_domain(), $html);
-    $logo = wp_get_attachment_url((int) get_option('btv_email_logo_id'));
-    $html = str_replace('{{logo_url}}', $logo ? $logo : 'https://' . btv_base_domain() . '/wp-content/uploads/btv-logo-transparent.png', $html);
+    $html = str_replace('{{logo_url}}', btv_email_logo_url(), $html);
     $args['message'] = btv_email_finish($html);
     $type = 'Content-Type: text/html; charset=UTF-8';
     $args['headers'] = is_array($headers) ? array_merge($headers, [$type]) : trim($joined . "\n" . $type);
@@ -243,10 +256,9 @@ function btv_brand_next_subscription_email($subscriber, $subject, array $lines, 
             . '<p style="margin:0 0 20px;"><a class="bv-btn" href="' . esc_url($url) . '">' . esc_html($button) . '</a></p>'
             . $p . esc_html($lines[1]) . '</p>'
             . $p . 'Your Botter Support Team</p>';
-        $logo = wp_get_attachment_url((int) get_option('btv_email_logo_id'));
         $html = str_replace('{{body}}', $body, file_get_contents($file));
         $html = str_replace('{{domain}}', btv_base_domain(), $html);
-        $args['message'] = btv_email_finish(str_replace('{{logo_url}}', $logo ? $logo : 'https://' . btv_base_domain() . '/wp-content/uploads/btv-logo-transparent.png', $html));
+        $args['message'] = btv_email_finish(str_replace('{{logo_url}}', btv_email_logo_url(), $html));
         $args['subject'] = $subject;
         return $args;
     };
@@ -309,8 +321,7 @@ function btv_wrap_cart_email($body)
     $html = file_get_contents($file);
     $html = str_replace('{{body}}', $body, $html);
     $html = str_replace('{{domain}}', btv_base_domain(), $html);
-    $logo = wp_get_attachment_url((int) get_option('btv_email_logo_id'));
-    return btv_email_finish(str_replace('{{logo_url}}', $logo ? $logo : 'https://' . btv_base_domain() . '/wp-content/uploads/btv-logo-transparent.png', $html));
+    return btv_email_finish(str_replace('{{logo_url}}', btv_email_logo_url(), $html));
 }
 
 /**

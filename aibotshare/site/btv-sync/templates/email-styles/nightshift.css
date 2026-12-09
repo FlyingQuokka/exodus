@@ -3,7 +3,7 @@
 
 .bv-c-page { color: #080d16; }
 .bv-c-card { color: #0f1626; }
-.bv-c-logostrip { color: #ffffff; }
+.bv-c-logostrip { color: #0f1626; }
 .bv-c-text { color: #e2e1f0; }
 .bv-c-heading { color: #f8f7ff; }
 .bv-c-subtle { color: #a2a1b8; }
@@ -18,7 +18,7 @@
 body { background-color: #080d16; }
 .bv-page { background-color: #080d16; }
 .bv-card { background-color: #0f1626; border-radius: 16px; }
-.bv-logostrip { background-color: #ffffff; border-radius: 16px 16px 0 0; }
+.bv-logostrip { background-color: #0f1626; border-radius: 16px 16px 0 0; }
 
 .bv-body { font-family: 'Nunito Sans', 'Trebuchet MS', 'Segoe UI', Verdana, Arial, sans-serif; font-size: 17px; line-height: 1.6; color: #e2e1f0; }
 .bv-body h1 { font-family: 'Baloo 2', 'Trebuchet MS', 'Segoe UI', Verdana, Arial, sans-serif; font-size: 28px; line-height: 1.25; color: #f8f7ff; margin: 0 0 16px; font-weight: 700; }
@@ -35,6 +35,6 @@ body { background-color: #080d16; }
 .bv-cart { font-family: 'Nunito Sans', 'Trebuchet MS', 'Segoe UI', Verdana, Arial, sans-serif; color: #e2e1f0; }
 .bv-cart a { color: #00d1da; }
 
-/* Already dark, so the reader's dark mode needs no changes. The logo strip stays white so the logo stays readable. */
+/* Already dark, so the reader's dark mode needs no changes. The header uses nightshift-logo.png, the light logo. */
 [data-ogsc] .bv-body, [data-ogsc] .bv-body p, [data-ogsc] .bv-body li { color: #e2e1f0 !important; }
 [data-ogsc] .bv-body a { color: #00d1da !important; }

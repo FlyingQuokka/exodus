@@ -87,6 +87,84 @@ add_filter('fluent_crm/email_design_templates', function ($templates) {
 });
 
 /**
+ * Email styles. Each style has one fixed CSS file in templates/email-styles/ named after the site style
+ * (the option btv_style). Email apps do not read CSS variables, so the file holds plain values.
+ * A style with no email file uses pleasant-pink.css. When an email is sent, the file goes into the
+ * layout's {{style_css}} block and its rules are also written inline, so apps that drop <style> keep the look.
+ */
+function btv_email_style_file()
+{
+    $dir = BTV_SYNC_DIR . '/templates/email-styles/';
+    $name = preg_replace('/[^a-z0-9-]/', '', strtolower((string) get_option('btv_style', 'pleasant-pink')));
+    return ($name !== '' && is_readable($dir . $name . '.css')) ? $dir . $name . '.css' : $dir . 'pleasant-pink.css';
+}
+
+/** The named colours of the email style (its .bv-c-* rules). */
+function btv_email_palette()
+{
+    static $palette = null;
+    if ($palette === null) {
+        $palette = [];
+        $css = (string) @file_get_contents(btv_email_style_file());
+        if (preg_match_all('/\.bv-c-([a-z0-9-]+)\s*\{\s*color:\s*(#[0-9a-fA-F]{3,8})\s*;?\s*\}/', $css, $m, PREG_SET_ORDER)) {
+            foreach ($m as $row) {
+                $palette[$row[1]] = $row[2];
+            }
+        }
+    }
+    return $palette;
+}
+
+function btv_email_colour($name)
+{
+    $palette = btv_email_palette();
+    return isset($palette[$name]) ? $palette[$name] : '#000000';
+}
+
+/** Fill the style into a whole email, then write its rules inline on each element. */
+function btv_email_finish($html)
+{
+    // Comments are for people editing the file, so they stay out of the email.
+    $css = preg_replace('~/\*.*?\*/~s', '', (string) @file_get_contents(btv_email_style_file()));
+    $html = str_replace('{{style_css}}', trim($css), $html);
+    $html = preg_replace_callback('/\{\{c\.([a-z0-9-]+)\}\}/', function ($m) {
+        return btv_email_colour($m[1]);
+    }, $html);
+    return btv_email_inline($html);
+}
+
+/**
+ * Write the CSS of the <style> blocks inline, using the inliner FluentCRM ships. The <style> blocks stay for the
+ * apps that read them (dark mode and phone sizes). Without the inliner the email still has its <style> blocks.
+ */
+function btv_email_inline($html)
+{
+    $class = '\FluentEmogrifier\Vendor\TijsVerkoyen\CssToInlineStyles\CssToInlineStyles';
+    if (!class_exists($class)) {
+        $autoload = WP_PLUGIN_DIR . '/fluent-crm/app/Services/Libs/Emogrifier/scoped-vendor/autoload.php';
+        if (is_readable($autoload)) {
+            require_once $autoload;
+        }
+    }
+    if (!class_exists($class) || !preg_match_all('/<style[^>]*>(.*?)<\/style>/si', $html, $m)) {
+        return $html;
+    }
+    // Smart codes such as {{contact.first_name}} and ##crm.unsubscribe_url## must come through untouched.
+    $tokens = [];
+    $html = preg_replace_callback('/\{\{[^{}]*\}\}|##[^#\s"<>]+##/', function ($t) use (&$tokens) {
+        $key = 'btvtoken' . count($tokens) . 'x';
+        $tokens[$key] = $t[0];
+        return $key;
+    }, $html);
+    try {
+        $out = (new $class())->convert($html, implode("\n", $m[1]));
+    } catch (\Throwable $e) {
+        $out = $html;
+    }
+    return strtr($out, $tokens);
+}
+
+/**
  * Wrap the email body in the branded HTML. The filter name ends with the template key.
  */
 add_filter('fluent_crm/email-design-template-botterverse', function ($emailBody, $templateData = [], $campaign = null, $subscriber = null) {
@@ -96,7 +174,7 @@ add_filter('fluent_crm/email-design-template-botterverse', function ($emailBody,
     $html = str_replace('{{domain}}', btv_base_domain(), $html);
     $logo = wp_get_attachment_url((int) get_option('btv_email_logo_id'));
     $html = str_replace('{{logo_url}}', $logo ? $logo : 'https://' . btv_base_domain() . '/wp-content/uploads/btv-logo-transparent.png', $html);
-    return $html;
+    return btv_email_finish($html);
 }, 10, 4);
 
 /**
@@ -129,7 +207,7 @@ add_filter('wp_mail', function ($args) {
     $text = preg_replace_callback('~https?://[^\s<]+~', function ($m) {
         $url = rtrim($m[0], '.,;:)');
         $tail = substr($m[0], strlen($url));
-        return '<a href="' . $url . '" style="color:#8a3f84;text-decoration:underline;">' . $url . '</a>' . $tail;
+        return '<a class="bv-link" href="' . $url . '">' . $url . '</a>' . $tail;
     }, $text);
     $paragraphs = [];
     foreach (preg_split('/\n{2,}/', trim($text)) as $block) {
@@ -140,7 +218,7 @@ add_filter('wp_mail', function ($args) {
     $html = str_replace('{{domain}}', btv_base_domain(), $html);
     $logo = wp_get_attachment_url((int) get_option('btv_email_logo_id'));
     $html = str_replace('{{logo_url}}', $logo ? $logo : 'https://' . btv_base_domain() . '/wp-content/uploads/btv-logo-transparent.png', $html);
-    $args['message'] = $html;
+    $args['message'] = btv_email_finish($html);
     $type = 'Content-Type: text/html; charset=UTF-8';
     $args['headers'] = is_array($headers) ? array_merge($headers, [$type]) : trim($joined . "\n" . $type);
     return $args;
@@ -162,13 +240,13 @@ function btv_brand_next_subscription_email($subscriber, $subject, array $lines, 
         $p = '<p style="margin:0 0 16px;">';
         $body = $p . 'Hi ' . esc_html($name !== '' ? $name : 'there') . ',</p>'
             . $p . esc_html($lines[0]) . '</p>'
-            . '<p style="margin:0 0 20px;"><a href="' . esc_url($url) . '" style="display:inline-block;background-color:#8a3f84;color:#ffffff;font-weight:800;text-decoration:none;padding:12px 26px;border-radius:999px;">' . esc_html($button) . '</a></p>'
+            . '<p style="margin:0 0 20px;"><a class="bv-btn" href="' . esc_url($url) . '">' . esc_html($button) . '</a></p>'
             . $p . esc_html($lines[1]) . '</p>'
             . $p . 'Your Botter Support Team</p>';
         $logo = wp_get_attachment_url((int) get_option('btv_email_logo_id'));
         $html = str_replace('{{body}}', $body, file_get_contents($file));
         $html = str_replace('{{domain}}', btv_base_domain(), $html);
-        $args['message'] = str_replace('{{logo_url}}', $logo ? $logo : 'https://' . btv_base_domain() . '/wp-content/uploads/btv-logo-transparent.png', $html);
+        $args['message'] = btv_email_finish(str_replace('{{logo_url}}', $logo ? $logo : 'https://' . btv_base_domain() . '/wp-content/uploads/btv-logo-transparent.png', $html));
         $args['subject'] = $subject;
         return $args;
     };
@@ -200,20 +278,21 @@ add_action('fluent_crm/before_manage_sub_request_email', function ($subscriber, 
  */
 function btv_brand_email_colours($html)
 {
+    $c = 'btv_email_colour';
     $map = [
-        '17,24,39' => '#391d37', '75,85,99' => '#6b5469', '55,65,81' => '#2b1a2a',
-        '243,244,246' => '#f3eefb', '238,240,243' => '#e6dff2', '229,231,235' => '#e6dff2',
-        '209,213,219' => '#d9cfe8', '241,243,246' => '#f8f7ff', '248,249,250' => '#f8f7ff',
-        '248,250,252' => '#faf8ff', '238,242,255' => '#f3eefb', '224,231,255' => '#ffe0fb',
-        '67,56,202' => '#984f92', '30,58,138' => '#391d37',
+        '17,24,39' => $c('heading'), '75,85,99' => $c('subtle'), '55,65,81' => $c('text'),
+        '243,244,246' => $c('tint'), '238,240,243' => $c('line'), '229,231,235' => $c('line'),
+        '209,213,219' => $c('line-strong'), '241,243,246' => $c('page'), '248,249,250' => $c('page'),
+        '248,250,252' => $c('soft'), '238,242,255' => $c('tint'), '224,231,255' => $c('accent-soft'),
+        '67,56,202' => $c('action'), '30,58,138' => $c('heading'),
     ];
-    $html = preg_replace_callback('~rgb\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)\s*\)~', function ($c) use ($map) {
-        $key = $c[1] . ',' . $c[2] . ',' . $c[3];
-        return isset($map[$key]) ? $map[$key] : $c[0];
+    $html = preg_replace_callback('~rgb\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)\s*\)~', function ($m) use ($map) {
+        $key = $m[1] . ',' . $m[2] . ',' . $m[3];
+        return isset($map[$key]) ? $map[$key] : $m[0];
     }, $html);
     return str_ireplace(
         ['#64748b', '#2F3448', '#eaeaea', '#94a3b8', '#f8f9fa', '#017EF3', '#111827', '#eaf4ff'],
-        ['#6b5469', '#2b1a2a', '#e6dff2', '#6b5469', '#f8f7ff', '#8a3f84', '#391d37', '#f3eefb'],
+        [$c('subtle'), $c('text'), $c('line'), $c('subtle'), $c('page'), $c('link'), $c('heading'), $c('tint')],
         $html
     );
 }
@@ -231,7 +310,7 @@ function btv_wrap_cart_email($body)
     $html = str_replace('{{body}}', $body, $html);
     $html = str_replace('{{domain}}', btv_base_domain(), $html);
     $logo = wp_get_attachment_url((int) get_option('btv_email_logo_id'));
-    return str_replace('{{logo_url}}', $logo ? $logo : 'https://' . btv_base_domain() . '/wp-content/uploads/btv-logo-transparent.png', $html);
+    return btv_email_finish(str_replace('{{logo_url}}', $logo ? $logo : 'https://' . btv_base_domain() . '/wp-content/uploads/btv-logo-transparent.png', $html));
 }
 
 /**
@@ -272,9 +351,9 @@ add_filter('wp_mail', function ($args) {
             }
             $inner = str_replace("'Helvetica Neue',Helvetica,Arial,sans-serif", "'Nunito Sans','Trebuchet MS','Segoe UI',Verdana,Arial,sans-serif", $inner);
             $inner = preg_replace_callback('~<td class="alert alert-warning"[^>]*>~i', function ($t) {
-                return str_ireplace(['#FF9F00', '#673ab7', 'color: #fff'], ['#ffe0fb', '#ffe0fb', 'color: #391d37'], $t[0]);
+                return str_ireplace(['#FF9F00', '#673ab7', 'color: #fff'], [btv_email_colour('accent-soft'), btv_email_colour('accent-soft'), 'color: ' . btv_email_colour('heading')], $t[0]);
             }, $inner);
-            $inner = str_ireplace(['#e9e9e9', '#e0e0e0', '#999'], ['#e6dff2', '#e6dff2', '#6b5469'], $inner);
+            $inner = str_ireplace(['#e9e9e9', '#e0e0e0', '#999'], [btv_email_colour('line'), btv_email_colour('line'), btv_email_colour('subtle')], $inner);
             $body = $inner;
         }
     }

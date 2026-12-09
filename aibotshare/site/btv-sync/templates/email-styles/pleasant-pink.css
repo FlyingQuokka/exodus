@@ -1,0 +1,55 @@
+/* Email style: Pleasant Pink (the default). Fixed values only: email apps do not read CSS variables.
+   The plugin puts this file into each email's style block and also writes its rules inline on each element,
+   so apps that drop the style block still show the colours.
+   Palette: the .bv-c-* rules name the colours the plugin uses when it recolours FluentCart and Fluent Forms emails. */
+
+.bv-c-page { color: #f8f7ff; }
+.bv-c-card { color: #ffffff; }
+.bv-c-logostrip { color: #ffffff; }
+.bv-c-text { color: #2b1a2a; }
+.bv-c-heading { color: #391d37; }
+.bv-c-subtle { color: #6b5469; }
+.bv-c-link { color: #8a3f84; }
+.bv-c-action { color: #984f92; }
+.bv-c-tint { color: #f3eefb; }
+.bv-c-soft { color: #faf8ff; }
+.bv-c-accent-soft { color: #ffe0fb; }
+.bv-c-line { color: #e6dff2; }
+.bv-c-line-strong { color: #d9cfe8; }
+
+body { background-color: #f8f7ff; }
+.bv-page { background-color: #f8f7ff; }
+.bv-card { background-color: #ffffff; border-radius: 16px; }
+.bv-logostrip { background-color: #ffffff; border-radius: 16px 16px 0 0; }
+
+.bv-body { font-family: 'Nunito Sans', 'Trebuchet MS', 'Segoe UI', Verdana, Arial, sans-serif; font-size: 17px; line-height: 1.6; color: #2b1a2a; }
+.bv-body h1 { font-family: 'Baloo 2', 'Trebuchet MS', 'Segoe UI', Verdana, Arial, sans-serif; font-size: 28px; line-height: 1.25; color: #391d37; margin: 0 0 16px; font-weight: 700; }
+.bv-body h2 { font-family: 'Baloo 2', 'Trebuchet MS', 'Segoe UI', Verdana, Arial, sans-serif; font-size: 21px; line-height: 1.3; color: #391d37; margin: 28px 0 8px; font-weight: 700; }
+.bv-body h3 { font-family: 'Baloo 2', 'Trebuchet MS', 'Segoe UI', Verdana, Arial, sans-serif; font-size: 18px; line-height: 1.3; color: #391d37; margin: 22px 0 6px; font-weight: 700; }
+.bv-body a, .bv-link { color: #8a3f84; text-decoration: underline; }
+.bv-body blockquote { background-color: #f3eefb; border-left: 4px solid #dc8fd5; color: #2b1a2a; }
+.bv-body hr { border-top: 1px solid #e6dff2; }
+.bv-body a.bv-btn, .bv-btn { display: inline-block; background-color: #8a3f84; color: #ffffff; font-weight: 800; text-decoration: none; padding: 12px 26px; border-radius: 999px; }
+
+.bv-foot { font-family: 'Nunito Sans', 'Trebuchet MS', 'Segoe UI', Verdana, Arial, sans-serif; font-size: 13px; line-height: 1.6; color: #5d4a5c; }
+.bv-foot a { color: #5d4a5c; text-decoration: underline; }
+
+.bv-cart { font-family: 'Nunito Sans', 'Trebuchet MS', 'Segoe UI', Verdana, Arial, sans-serif; color: #2b1a2a; }
+.bv-cart a { color: #8a3f84; }
+
+/* The reader's device in dark mode. Only layouts whose body has the class bv-dark-ok change. The FluentCart layout stays light
+   because FluentCart writes its own light colours into the email. */
+@media (prefers-color-scheme: dark) {
+  body.bv-dark-ok, .bv-dark-ok .bv-page { background-color: #1a0f1b !important; }
+  .bv-dark-ok .bv-card { background-color: #2a1a2b !important; }
+  .bv-dark-ok .bv-logostrip { background-color: #ffffff !important; }
+  .bv-body, .bv-body p, .bv-body li, .bv-body blockquote { color: #f1e8f0 !important; }
+  .bv-body h1, .bv-body h2, .bv-body h3 { color: #ffffff !important; }
+  .bv-body a { color: #efb4ea !important; }
+  .bv-body a.bv-btn { color: #ffffff !important; }
+  .bv-body blockquote { background-color: #3a2439 !important; border-left-color: #dc8fd5 !important; }
+  .bv-body hr { border-top-color: #4a3349 !important; }
+  .bv-foot, .bv-foot a { color: #cdbfcc !important; }
+}
+[data-ogsc] .bv-body, [data-ogsc] .bv-body p, [data-ogsc] .bv-body li { color: #f1e8f0 !important; }
+[data-ogsc] .bv-body a { color: #efb4ea !important; }

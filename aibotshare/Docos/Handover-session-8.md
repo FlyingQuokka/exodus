@@ -147,3 +147,17 @@ Links to the two new help entries added to the marketing pages on 9 December 202
 **Not covered by a style yet.** The logo and the Certified seals and banner images (colours are in the image files), the illustrations drawn by `btv-pictures.js`, the editor palette in `theme.json`, and the plain error page in `inc/die.php` (inline CSS). In Nightshift the logo wordmark is dark on dark, so it needs a light logo version before that style is used.
 
 **Live.** Not released. The route is a copy of the theme files (CSS and PHP, no database change) through the live repo and `deploy.sh`.
+
+## 13. Email styles (9 December 2026, local only, not live)
+
+**What it is.** Each style has one fixed CSS file for emails in `site/btv-sync/templates/email-styles/`, named like the site style (`pleasant-pink.css`, `nightshift.css`). Fixed values only, because email apps do not read CSS variables. The site's style files keep their variables and are unchanged by this.
+
+**How it works.** The three layouts (`email.html` for FluentCRM, `wp-email.html` for WordPress's own emails and the two subscription link emails, `cart-email.html` for FluentCart and the Fluent Forms summary) hold no colours. Each has its own structural style block and a `{{style_css}}` block. When an email is sent, `btv_email_finish()` in `includes/runtime.php` reads `btv_style` (the same option as the site; a style with no email file uses Pleasant Pink), puts that file into `{{style_css}}`, fills `{{c.name}}` placeholders (Outlook `bgcolor` attributes) and writes every rule inline with the inliner FluentCRM ships. The style blocks stay for phone sizes and dark mode. Smart codes such as `{{contact.first_name}}` and `##crm.unsubscribe_url##` are protected during inlining.
+
+**Palette.** The `.bv-c-*` rules at the top of each email style name the colours. The plugin uses them when it recolours the light colours that FluentCart and Fluent Forms write into their emails.
+
+**Checked.** The four sample emails (FluentCRM, WordPress plain, subscription link, FluentCart) are pixel-identical to before in light and in device dark mode, with one deliberate change: the button text in the subscription emails now stays white in dark mode (it turned pink before). Without the style block (as some apps show it) the emails now keep their colours and fonts. Nightshift renders dark with a white logo strip.
+
+**Notes.** Emails already sent keep their look. The email bodies in `Emails/build` hold no colours, so nothing in the FluentCRM database needs changing. Only the FluentCRM and WordPress layouts follow the reader's dark mode; the FluentCart layout stays light in Pleasant Pink.
+
+**Live.** Not released. The route is a copy of the plugin files (no database change).

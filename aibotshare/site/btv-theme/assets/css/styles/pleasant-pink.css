@@ -20,6 +20,7 @@
   --accent: #dc8fd5; --accent-hover: #c876c1; --accent-soft: #ffe0fb; --accent-text: #984f92; --accent-mid: #b97ab3; --on-accent: #391d37; --on-accent-deep: #1d0f1c;
   --action: #984f92; --on-action: #ffffff;   /* filled buttons and badges */
   --cyan: #00d1da; --cyan-soft: #d4f6f8;
+  --tagline-1: var(--heading); --tagline-2: var(--accent-text); --tagline-3: var(--accent);   /* the three words of the home page tagline */
 
   /* Messages */
   --success: #036639; --warning: #895800; --danger: #ac3031; --danger-soft: #fbe3e3; --danger-text: #7a1f20; --info: #0e5794;

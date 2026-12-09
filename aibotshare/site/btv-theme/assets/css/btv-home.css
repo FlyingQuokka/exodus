@@ -16,7 +16,7 @@
 .hm-top { padding-top: 2.4rem; }
 .hm-display-wrap { container-type: inline-size; margin: 0 0 1.8rem; }
 .hm-display { font-family: var(--font-motto); font-weight: 900; font-size: calc(100cqw / 11.3); letter-spacing: -.02em; line-height: 1; display: flex; justify-content: space-between; gap: 0 .2em; white-space: nowrap; margin: 0; }
-.hm-display span:nth-child(1) { color: var(--heading); } .hm-display span:nth-child(2) { color: var(--accent-text); } .hm-display span:nth-child(3) { color: var(--accent); }
+.hm-display span:nth-child(1) { color: var(--tagline-1); } .hm-display span:nth-child(2) { color: var(--tagline-2); } .hm-display span:nth-child(3) { color: var(--tagline-3); }
 .hm-bento { display: grid; grid-template-columns: repeat(6, 1fr); grid-auto-rows: minmax(170px, auto); gap: 1rem; }
 .hm-tile { border-radius: var(--r-xl); padding: 1.5rem; position: relative; overflow: hidden; }
 .hm-main { grid-column: span 3; grid-row: span 2; background: var(--strong); color: var(--on-strong); display: flex; flex-direction: column; justify-content: center; padding: .9rem 2rem; }

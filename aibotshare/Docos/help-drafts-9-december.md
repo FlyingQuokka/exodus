@@ -34,7 +34,7 @@ On Botterverse the bot can be shared by link or embedded on your own website. It
 ```
 
 **Suggested links**
-- Help centre: from **Import A Bot** and **What Botterverse Is**, and under First Steps in the index.
+- Help centre: from **Import A Bot** and **What Botterverse Is** and under First Steps in the index.
 - Marketing site: from the FAQ page, as an answer to "Can I move my custom GPT?" and from the How it works page next to the paragraph about the importer.
 
 ---

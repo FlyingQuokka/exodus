@@ -21,6 +21,7 @@
   --action: #984f92; --on-action: #ffffff;   /* filled buttons and badges */
   --cyan: #00d1da; --cyan-soft: #d4f6f8;
   --tagline-1: var(--heading); --tagline-2: var(--accent-text); --tagline-3: var(--accent);   /* the three words of the home page tagline */
+  --tagline-strong-1: var(--on-strong); --tagline-strong-2: var(--accent); --tagline-strong-3: var(--cyan);   /* the same words on a dark bar (the floating button) */
 
   /* Messages */
   --success: #036639; --warning: #895800; --danger: #ac3031; --danger-soft: #fbe3e3; --danger-text: #7a1f20; --info: #0e5794;

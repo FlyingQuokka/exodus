@@ -131,3 +131,5 @@ Two new help entries are drafted in `Docos/help-drafts-9-december.md` for the ow
 ## 11. Two help entries published (9 December 2026)
 
 `moving-from-a-custom-gpt` and `who-can-see-and-copy-a-bot` were approved by the owner and added to the app's `docs/help` by the app agent. Applied on local and live with the help route (77 unchanged and 2 new). Live backup `/home/btrvers/backups/pre-help-new2-20261209.sql` (19.3 MB, dump completed) and snapshot `docs-snapshot-new2-20261209.json`. The drafts file `Docos/help-drafts-9-december.md` is now only a record. The suggested links from the marketing site (FAQ and How it works and Bot Market pages) were not added.
+
+Links to the two new help entries added to the marketing pages on 9 December 2026 and live: FAQ (new question "Can people see my instructions?" and a link on "Can I move my custom GPT?"), How it works (Build your bot row) and Bot Market (note under the four licences). Live backup `/home/btrvers/backups/pre-help-links-20261209.sql`. Live repo commit `2c914f2`.

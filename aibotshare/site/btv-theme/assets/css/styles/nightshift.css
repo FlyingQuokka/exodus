@@ -13,7 +13,6 @@ html[data-style="nightshift"] {
   --accent: #00d1da; --accent-hover: #35e0e7; --accent-soft: #0d2b3a; --accent-text: #00d1da; --accent-mid: #35e0e7; --on-accent: #04070f; --on-accent-deep: #04070f;
   --action: #00d1da; --on-action: #04070f;
   --cyan: #00d1da; --cyan-soft: #0d2b3a;
-  --tagline-strong-2: var(--tagline-2); --tagline-strong-3: var(--tagline-3);
   --tagline-3: #984f92;   /* the Pleasant Pink purple, so Sell it differs from the cyan Share it */
 
   --success: #4fd39a; --warning: #f0b24d; --danger: #ff7b7c; --danger-soft: #3a1517; --danger-text: #ffb3b4; --info: #6db6f5;

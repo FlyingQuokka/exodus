@@ -37,7 +37,7 @@
 }
 
 #fluent_support_client_app button.el-button--primary, #fluent_support_client_app .fs_btn_primary, #fluent_support_client_app .el-button--primary {
-  background: var(--accent); border-color: var(--accent); color: var(--on-accent); border-radius: 999px; font-family: var(--font-head); font-weight: 800;
+  background: var(--accent); border-color: var(--accent); color: var(--on-accent); border-radius: var(--r-pill); font-family: var(--font-head); font-weight: 800;
 }
 #fluent_support_client_app button.el-button--primary:hover, #fluent_support_client_app .el-button--primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); color: var(--on-accent); }
 #fluent_support_client_app :focus-visible { outline: 3px solid var(--accent-text); outline-offset: 3px; }
@@ -60,14 +60,14 @@ body .fst_login_form_auth_wrapper input[type=text], body .fst_login_form_auth_wr
 body .fst_login_form_auth_wrapper input:focus { outline: none; border-color: var(--accent-text); box-shadow: 0 0 0 4px var(--accent-soft); }
 body .fst_login_form_auth_wrapper input[type=checkbox] { accent-color: var(--accent-text); width: 1.2rem; height: 1.2rem; }
 body .fst_login_form_auth_wrapper input[type=submit], body .fst_login_form_auth_wrapper button, body .fst_login_form_auth_wrapper .el-button {
-  display: block; width: 100%; background: var(--accent); color: var(--on-accent); border: 2px solid transparent; border-radius: 999px; font-family: var(--font-head); font-weight: 800; font-size: 1.1rem; line-height: 1; padding: .95rem 1.7rem; cursor: pointer; box-shadow: none; height: auto;
+  display: block; width: 100%; background: var(--accent); color: var(--on-accent); border: 2px solid transparent; border-radius: var(--r-pill); font-family: var(--font-head); font-weight: 800; font-size: 1.1rem; line-height: 1; padding: .95rem 1.7rem; cursor: pointer; box-shadow: none; height: auto;
 }
 body .fst_login_form_auth_wrapper input[type=submit]:hover, body .fst_login_form_auth_wrapper button:hover { background: var(--accent-hover); color: var(--on-accent); }
 body .fst_login_form_auth_wrapper a { color: var(--accent-text); }
 body .fst_login_form_auth_wrapper :focus-visible { outline: 3px solid var(--accent-text); outline-offset: 3px; }
 body .fst_login_form_auth_wrapper svg path { fill: var(--on-accent); }
 body .fst_login_form_auth_wrapper #wp-submit, body .fst_login_form_auth_wrapper .button.button-primary {
-  display: block !important; width: 100% !important; background: var(--accent) !important; color: var(--on-accent) !important; border: 2px solid transparent !important; border-radius: 999px !important;
+  display: block !important; width: 100% !important; background: var(--accent) !important; color: var(--on-accent) !important; border: 2px solid transparent !important; border-radius: var(--r-pill) !important;
   font-family: var(--font-head) !important; font-weight: 800 !important; font-size: 1.1rem !important; line-height: 1 !important; padding: .95rem 1.7rem !important; height: auto !important; box-shadow: none !important; text-shadow: none !important;
 }
 body .fst_login_form_auth_wrapper #wp-submit:hover { background: var(--accent-hover) !important; }

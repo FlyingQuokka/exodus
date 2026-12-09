@@ -13,7 +13,7 @@ body .betterdocs-search-field, body [class*="betterdocs-"] input[type=search], b
   font: inherit; color: var(--text); background: var(--surface); border: 2px solid var(--border-strong); border-radius: var(--r-ctl); padding: .8rem 1rem; box-shadow: none;
 }
 body .betterdocs-search-field:focus, body [class*="betterdocs-"] input:focus { outline: none; border-color: var(--accent-text); box-shadow: 0 0 0 4px var(--accent-soft); }
-body .betterdocs-search-submit, body [class*="betterdocs-"] button[type=submit] { background: var(--accent); color: var(--on-accent); border: 2px solid transparent; border-radius: 999px; font-family: var(--font-head); font-weight: 800; }
+body .betterdocs-search-submit, body [class*="betterdocs-"] button[type=submit] { background: var(--accent); color: var(--on-accent); border: 2px solid transparent; border-radius: var(--r-pill); font-family: var(--font-head); font-weight: 800; }
 body .betterdocs-search-submit:hover { background: var(--accent-hover); }
 
 /* Category and article cards */
@@ -39,7 +39,7 @@ body .betterdocs-single-category-wrapper .betterdocs-category-title a {
   font-family: var(--font-head) !important; font-weight: 800 !important; font-size: 1.15rem !important; color: var(--text) !important; text-decoration: none;
 }
 body .betterdocs-single-category-wrapper .betterdocs-category-items-counts {
-  background: var(--accent) !important; color: var(--on-accent) !important; font-family: var(--font-head); font-weight: 800; border-radius: 999px !important;
+  background: var(--accent) !important; color: var(--on-accent) !important; font-family: var(--font-head); font-weight: 800; border-radius: var(--r-pill) !important;
 }
 body .betterdocs-single-category-wrapper .betterdocs-category-items-counts span { color: var(--on-accent) !important; }
 body .betterdocs-single-category-wrapper .betterdocs-category-icon-img { filter: none; max-height: 2rem; width: auto; }
@@ -48,14 +48,14 @@ body .betterdocs-articles-list a { color: var(--text-2) !important; text-decorat
 body .betterdocs-articles-list a:hover { color: var(--accent-text) !important; text-decoration: underline; }
 body .betterdocs-articles-list svg, body .betterdocs-articles-list i { color: var(--accent-text) !important; fill: var(--accent-text) !important; }
 body .betterdocs-footer .docs-cat-link-btn {
-  background: transparent !important; color: var(--accent-text) !important; border: 2px solid var(--accent-text) !important; border-radius: 999px !important;
+  background: transparent !important; color: var(--accent-text) !important; border: 2px solid var(--accent-text) !important; border-radius: var(--r-pill) !important;
   font-family: var(--font-head); font-weight: 800; padding: .35rem 1.1rem !important; text-decoration: none;
 }
 body .betterdocs-footer .docs-cat-link-btn:hover { background: var(--accent-soft) !important; }
 
 /* Search modal and results */
 body .betterdocs-search-modal-layout-1 input, body #betterdocs-search-modal input {
-  background: var(--surface) !important; color: var(--text) !important; border: 2px solid var(--border-strong) !important; border-radius: 999px !important; padding: .85rem 1.2rem .85rem 2.6rem;
+  background: var(--surface) !important; color: var(--text) !important; border: 2px solid var(--border-strong) !important; border-radius: var(--r-pill) !important; padding: .85rem 1.2rem .85rem 2.6rem;
 }
 body .betterdocs-search-result-wrap, body .betterdocs-search-modal-content { background: var(--surface) !important; border: 1px solid var(--border); border-radius: var(--r-card); box-shadow: var(--shadow); color: var(--text-2); }
 

@@ -5,12 +5,10 @@
 @font-face { font-family: 'Nunito Sans'; font-style: normal; font-weight: 200 1000; font-display: swap; src: url('../../fonts/btv-nunito-sans.woff2') format('woff2'); }
 
 body.login {
-  --surface: #ffffff; --panel: #ebedfc; --text: #282637; --text-2: #4f4d5f; --muted: #605e71; --border: #dcdbe6; --border-strong: #a9a8af;
-  --accent: #dc8fd5; --accent-hover: #c876c1; --accent-soft: #ffe0fb; --accent-text: #984f92; --on-accent: #391d37;
-  background: var(--panel); color: var(--text-2); font-family: 'Nunito Sans', system-ui, sans-serif; font-size: 17px; line-height: 1.6;
+  background: var(--panel); color: var(--text-2); font-family: var(--font-body); font-size: 17px; line-height: 1.6;
 }
 /* The card is #login itself so the logo and heading and form and links all sit inside it. */
-body.login #login { position: relative; width: min(440px, calc(100% - 32px)); margin: 6vh auto 2rem; padding: 1.8rem; background: var(--surface); border: 1px solid var(--border); border-radius: 22px; box-shadow: 0 10px 30px rgba(40, 38, 55, .08); box-sizing: border-box; }
+body.login #login { position: relative; width: min(440px, calc(100% - 32px)); margin: 6vh auto 2rem; padding: 1.8rem; background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-card); box-shadow: var(--shadow); box-sizing: border-box; }
 
 /* Logo */
 body.login h1 { margin: 0 0 1.2rem; }
@@ -22,13 +20,13 @@ body.login .btv-login-head p { margin: 0 0 1em; }
 body.login .btv-login-head p:last-child { text-align: center; margin-bottom: 1.2rem; }
 body.login .btv-login-head a { color: var(--accent-text); }
 body.login form { margin: 0; background: none; border: 0; border-radius: 0; padding: 0; box-shadow: none; }
-body.login .message, body.login .success, body.login #login_error { border: 0; background: var(--accent-soft); border-radius: 12px; box-shadow: none; margin: 0 0 1rem; padding: .8rem 1rem; color: var(--text); font-size: 1rem; text-align: center; }
-body.login #login_error { background: #fbe3e3; color: #7a1f20; }
+body.login .message, body.login .success, body.login #login_error { border: 0; background: var(--accent-soft); border-radius: var(--r-ctl); box-shadow: none; margin: 0 0 1rem; padding: .8rem 1rem; color: var(--text); font-size: 1rem; text-align: center; }
+body.login #login_error { background: var(--danger-soft); color: var(--danger-text); }
 
 /* Fields */
 body.login label { font-weight: 800; color: var(--text); font-size: 1rem; }
 body.login input[type=text], body.login input[type=password], body.login input[type=email] {
-  font: inherit; color: var(--text); background: var(--surface); border: 2px solid var(--border-strong); border-radius: 12px; padding: .7rem 1rem; box-shadow: none; min-height: 0; line-height: 1.4;
+  font: inherit; color: var(--text); background: var(--surface); border: 2px solid var(--border-strong); border-radius: var(--r-ctl); padding: .7rem 1rem; box-shadow: none; min-height: 0; line-height: 1.4;
 }
 body.login input[type=text]:focus, body.login input[type=password]:focus, body.login input[type=email]:focus { outline: none; border-color: var(--accent-text); box-shadow: 0 0 0 4px var(--accent-soft); }
 body.login input[type=checkbox] { accent-color: var(--accent-text); width: 1.2rem; height: 1.2rem; }
@@ -43,7 +41,7 @@ body.login .wp-pwd .button.wp-hide-pw .dashicons { position: static; top: auto; 
 
 /* Button */
 body.login .button-primary, body.login.wp-core-ui .button-primary {
-  width: 100%; float: none; display: block; margin-top: 1rem; background: var(--accent); border: 2px solid transparent; color: var(--on-accent); border-radius: 999px;
+  width: 100%; float: none; display: block; margin-top: 1rem; background: var(--accent); border: 2px solid transparent; color: var(--on-accent); border-radius: var(--r-pill);
   font-family: 'Baloo 2', system-ui, sans-serif; font-weight: 800; font-size: 1.1rem; line-height: 1; padding: .95rem 1.7rem; height: auto; text-shadow: none; box-shadow: none;
 }
 body.login .button-primary:hover, body.login .button-primary:focus { background: var(--accent-hover); color: var(--on-accent); }
@@ -60,9 +58,9 @@ body.login a:focus-visible, body.login .button:focus-visible, body.login input:f
 /* Show and hide password button on the billing account pages (the pages the checkout guard plugin builds) */
 .btv-billing__pw { position: relative; display: block; }
 .btv-billing__pw .btv-billing__input { padding-right: 3.2rem; }
-.btv-billing__pw-toggle { position: absolute; top: 50%; right: .6rem; transform: translateY(-50%); display: inline-flex; align-items: center; justify-content: center; width: 2.4rem; height: 2.4rem; padding: 0; margin: 0; border: 0; border-radius: 8px; background: transparent; color: #282637; cursor: pointer; }
-.btv-billing__pw-toggle:hover { background: #ffe0fb; }
-.btv-billing__pw-toggle:focus-visible { outline: 3px solid #984f92; outline-offset: 2px; }
+.btv-billing__pw-toggle { position: absolute; top: 50%; right: .6rem; transform: translateY(-50%); display: inline-flex; align-items: center; justify-content: center; width: 2.4rem; height: 2.4rem; padding: 0; margin: 0; border: 0; border-radius: 8px; background: transparent; color: var(--heading); cursor: pointer; }
+.btv-billing__pw-toggle:hover { background: var(--accent-soft); }
+.btv-billing__pw-toggle:focus-visible { outline: 3px solid var(--action); outline-offset: 2px; }
 
 /* The logo sits inside the card on the billing account pages too, and their messages match the login screens */
 .btv-billing__card::before { content: ''; display: block; height: 56px; margin: 0 0 1rem; background: url('../../img/btv-logo-transparent.svg') center / contain no-repeat; }

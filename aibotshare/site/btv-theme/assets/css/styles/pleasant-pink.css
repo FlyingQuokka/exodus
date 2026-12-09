@@ -1,0 +1,43 @@
+/* Style: Pleasant Pink. The default look and the full list of style variables.
+   Always loaded first. Another style loads after it and only needs the values that differ.
+   A style file may also hold ordinary rules under html[data-style="name"] for anything a variable cannot express. */
+
+:root {
+  /* Surfaces */
+  --bg: #f8f7ff; --surface: #ffffff; --surface-alt: #f1f1f8; --panel: #ebedfc; --pic-bg: var(--panel);
+  --surface-warm: #fffafd; --tint: #f6f1fa; --tint-line: #e8dff0;
+  --strong: #282637;            /* heavy panels: page heads, the home hero, call-to-action bands */
+  --on-strong: #ffffff; --on-strong-soft: #e6e4f2; --accent-on-strong: #c27bbb;
+  --cta-text: #f8f7ff; --cta-text-soft: #d7d6e6;
+
+  /* Text */
+  --heading: #282637; --text: #282637; --text-1: #3d3b4d; --text-2: #4f4d5f; --text-3: #6b6980; --text-4: #8a879e; --muted: #605e71;
+
+  /* Lines */
+  --border: #dcdbe6; --border-strong: #a9a8af; --line: #e3e0ee; --line-soft: #eeeaf5; --line-strong: #d9d4e6; --rule: rgba(40, 38, 55, .15); --faint: #b9b6c9;
+
+  /* Accent and action */
+  --accent: #dc8fd5; --accent-hover: #c876c1; --accent-soft: #ffe0fb; --accent-text: #984f92; --accent-mid: #b97ab3; --on-accent: #391d37; --on-accent-deep: #1d0f1c;
+  --action: #984f92; --on-action: #ffffff;   /* filled buttons and badges */
+  --cyan: #00d1da; --cyan-soft: #d4f6f8;
+
+  /* Messages */
+  --success: #036639; --warning: #895800; --danger: #ac3031; --danger-soft: #fbe3e3; --danger-text: #7a1f20; --info: #0e5794;
+
+  /* Shape */
+  --r-pill: 999px; --r-xxl: 32px; --r-xl: 28px; --r-lg: 24px; --r-card: 22px; --r-md: 18px; --r-nav: 16px; --r-sm: 14px; --r-ctl: 12px;
+
+  /* Depth */
+  --shadow: 0 10px 30px rgba(40, 38, 55, .08);
+  --shadow-lift: 0 14px 34px rgba(40, 38, 55, .08);
+  --shadow-deep: 0 14px 40px rgba(40, 38, 55, .35);
+  --shadow-glow: 0 8px 22px rgba(152, 79, 146, .25);
+  --shadow-glow-2: 0 10px 28px rgba(152, 79, 146, .35);
+  --shadow-pop: 0 18px 44px rgba(152, 79, 146, .16);
+
+  /* Type */
+  --font-head: 'Baloo 2', system-ui, sans-serif;
+  --font-body: 'Nunito Sans', system-ui, sans-serif;
+  --font-display: 'M PLUS Rounded 1c', 'Baloo 2', system-ui, sans-serif;
+  --font-motto: 'Nunito', 'Baloo 2', system-ui, sans-serif;
+}

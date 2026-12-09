@@ -133,3 +133,17 @@ Two new help entries are drafted in `Docos/help-drafts-9-december.md` for the ow
 `moving-from-a-custom-gpt` and `who-can-see-and-copy-a-bot` were approved by the owner and added to the app's `docs/help` by the app agent. Applied on local and live with the help route (77 unchanged and 2 new). Live backup `/home/btrvers/backups/pre-help-new2-20261209.sql` (19.3 MB, dump completed) and snapshot `docs-snapshot-new2-20261209.json`. The drafts file `Docos/help-drafts-9-december.md` is now only a record. The suggested links from the marketing site (FAQ and How it works and Bot Market pages) were not added.
 
 Links to the two new help entries added to the marketing pages on 9 December 2026 and live: FAQ (new question "Can people see my instructions?" and a link on "Can I move my custom GPT?"), How it works (Build your bot row) and Bot Market (note under the four licences). Live backup `/home/btrvers/backups/pre-help-links-20261209.sql`. Live repo commit `2c914f2`.
+
+## 12. Styles (looks) switchable by one setting (9 December 2026, local only, not live)
+
+**What it is.** The look is now held in `site/btv-theme/assets/css/styles/`, one file per style named after the style. `pleasant-pink.css` is the default and lists every style variable (colours, text colours, lines, shapes, shadows, fonts). It always loads first. The chosen style loads last and lists only what differs, plus any ordinary rules it needs under `html[data-style="name"]`. `nightshift.css` is the dark style and includes fixes for the help centre plugin's own light colours.
+
+**How it is chosen.** `inc/style.php` reads the site option `btv_style` (default `pleasant-pink`, an unknown name falls back to it) and prints `data-style` on the `<html>` tag, so there is no flash and no script. The login screens use it too. Visitors cannot change it. To change it, set the option (on local: `update_option('btv_style', 'nightshift')`).
+
+**What changed in the base CSS.** Every raw colour and fixed corner radius and shadow in `btv-theme.css` and `btv-home.css` and `btv-pages.css` and `btv-sales.css` and the login file is now a variable. The second token set (`--bv-*`) is gone, merged into the main one. A new style needs only a new file in `styles/`.
+
+**Checked.** Eight pages (home and pricing and FAQ and Bot Market and How it works and Affiliates and Support and Founders) are pixel-identical before and after on the default style (the only differences are an animated mascot and a random sum question and the FAQ bot frame loading). Nightshift was checked on home and pricing and sales page and docs index and a docs article and support.
+
+**Not covered by a style yet.** The logo and the Certified seals and banner images (colours are in the image files), the illustrations drawn by `btv-pictures.js`, the editor palette in `theme.json`, and the plain error page in `inc/die.php` (inline CSS). In Nightshift the logo wordmark is dark on dark, so it needs a light logo version before that style is used.
+
+**Live.** Not released. The route is a copy of the theme files (CSS and PHP, no database change) through the live repo and `deploy.sh`.

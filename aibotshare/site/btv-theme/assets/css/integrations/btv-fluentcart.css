@@ -68,7 +68,7 @@ body [class*="fct"] input[type=radio], body [class*="fct"] input[type=checkbox] 
 /* Buttons: the same pill as the rest of the site */
 body .fluent-cart-checkout-page-checkout-button, body .fct_checkout_summary .fluent_cart_checkout_button, body [class*="fct"] button.fct_btn,
 body [class*="fct"] .fct_primary_btn, body [class*="fct"] a.fct-customer-login-btn, body .fct-product-card .fct-product-add-to-cart-button, body .fluent-cart-btn-primary {
-  background: var(--accent); color: var(--on-accent); border: 2px solid transparent; border-radius: 999px; font-family: var(--font-head); font-weight: 800; text-decoration: none; cursor: pointer;
+  background: var(--accent); color: var(--on-accent); border: 2px solid transparent; border-radius: var(--r-pill); font-family: var(--font-head); font-weight: 800; text-decoration: none; cursor: pointer;
 }
 body .fluent-cart-checkout-page-checkout-button:hover, body .fct_checkout_summary .fluent_cart_checkout_button:hover, body [class*="fct"] button.fct_btn:hover,
 body [class*="fct"] .fct_primary_btn:hover, body [class*="fct"] a.fct-customer-login-btn:hover, body .fluent-cart-btn-primary:hover { background: var(--accent-hover); color: var(--on-accent); }

@@ -7,9 +7,9 @@
 .sales img, .sales svg { max-width: 100%; }
 
 /* The live bot slots: the same box as the home page, so the app's embed script works the same way. */
-.sales .hm-slot { background: #fff; border: 2px solid #984f92; border-radius: 28px; width: min(572px, 100%); margin: 1.2rem auto .8rem; padding: 0; overflow: hidden auto; max-height: 600px; }
+.sales .hm-slot { background: var(--surface); border: 2px solid var(--action); border-radius: var(--r-xl); width: min(572px, 100%); margin: 1.2rem auto .8rem; padding: 0; overflow: hidden auto; max-height: 600px; }
 .sales .hm-slot iframe { display: block; width: 100%; border: 0; }
-.sales .hm-slot:not(:has(iframe))::after { content: "This bot is not currently available."; display: block; padding: 1.6rem 1.2rem; text-align: center; font-family: var(--font-head); font-weight: 800; font-size: 1.1rem; color: #282637; opacity: 0; animation: btv-slot-msg 0s 4s forwards; }
+.sales .hm-slot:not(:has(iframe))::after { content: "This bot is not currently available."; display: block; padding: 1.6rem 1.2rem; text-align: center; font-family: var(--font-head); font-weight: 800; font-size: 1.1rem; color: var(--heading); opacity: 0; animation: btv-slot-msg 0s 4s forwards; }
 @keyframes btv-slot-msg { to { opacity: 1; } }
 .sales .hm-slot-note { margin: .8rem 0 0; color: var(--muted); text-align: center; }
 
@@ -21,7 +21,7 @@
 .sales h2 { font-size: clamp(1.8rem, 3.6vw, 2.6rem); }
 .sales h3 { font-size: 1.35rem; }
 .sales p { margin: 0 0 1em; }
-.sales .btn { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; font-family: var(--font-head); font-weight: 800; font-size: 1.1rem; line-height: 1; padding: .95rem 1.7rem; border-radius: 999px; border: 2px solid transparent; text-decoration: none; cursor: pointer; transition: transform .15s ease, background .15s ease; }
+.sales .btn { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; font-family: var(--font-head); font-weight: 800; font-size: 1.1rem; line-height: 1; padding: .95rem 1.7rem; border-radius: var(--r-pill); border: 2px solid transparent; text-decoration: none; cursor: pointer; transition: transform .15s ease, background .15s ease; }
 .sales .btn-primary { background: var(--accent); color: var(--on-accent); }
 .sales .btn-primary:hover { background: var(--accent-hover); color: var(--on-accent); transform: translateY(-1px); }
 .sales .hero-note { margin-top: .9rem; font-size: .95rem; color: var(--muted); }
@@ -69,7 +69,7 @@
 .sales .feature h3 { margin-top: 1rem; margin-bottom: .2rem; }
 .sales .feature .plan-tag { display: block; font-weight: 700; color: var(--accent-text); margin-bottom: .6rem; }
 .sales .cta { text-align: center; margin: 2rem 0 1rem; }
-.sales .btn-big { font-size: 1.25rem; padding: 1.15rem 2.2rem; white-space: normal; text-align: center; line-height: 1.2; box-shadow: 0 8px 22px rgba(152, 79, 146, .25); }
+.sales .btn-big { font-size: 1.25rem; padding: 1.15rem 2.2rem; white-space: normal; text-align: center; line-height: 1.2; box-shadow: var(--shadow-glow); }
 .sales .cta .hero-note { margin-top: .8rem; color: var(--muted); }
 .sales .code { font-weight: 800; letter-spacing: .06em; color: var(--text); border: 2px dashed var(--accent-text); border-radius: 6px; padding: 0 .35rem; white-space: nowrap; }
 .sales .table-wrap { overflow-x: auto; max-width: 100%; margin: 1.4rem 0; }
@@ -92,7 +92,7 @@
 
 /* getbotterverse-003-rug-pull only (the .v3 wrapper): wider column, bigger buttons and a price table that stacks on phones */
 .sales .v3 .letter { width: min(760px, calc(100% - 32px)); }
-.sales .v3 .btn-big { font-size: clamp(1.35rem, 4.4vw, 1.7rem); padding: 1.35rem 2.6rem; box-shadow: 0 10px 28px rgba(152, 79, 146, .35); }
+.sales .v3 .btn-big { font-size: clamp(1.35rem, 4.4vw, 1.7rem); padding: 1.35rem 2.6rem; box-shadow: var(--shadow-glow-2); }
 @media (max-width: 520px) {
 .sales .v3 .btn-big { padding: 1.1rem 1.2rem; }
 .sales .v3 table.plans, .sales .v3 table.plans tbody, .sales .v3 table.plans tr, .sales .v3 table.plans th, .sales .v3 table.plans td { display: block; width: 100%; min-width: 0; }

@@ -33,7 +33,7 @@ add_filter('body_class', function ($classes) {
 });
 
 add_action('wp_enqueue_scripts', function () {
-    wp_enqueue_style('btv-theme', btv_asset('css/btv-theme.css'), [], btv_asset_version('css/btv-theme.css'));
+    wp_enqueue_style('btv-theme', btv_asset('css/btv-theme.css'), ['btv-style'], btv_asset_version('css/btv-theme.css'));
 
     $integrations = ['fluentcart', 'fluent-forms', 'fluent-support', 'better-docs'];
     foreach ($integrations as $name) {

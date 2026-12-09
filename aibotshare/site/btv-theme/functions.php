@@ -11,6 +11,7 @@ define('BTV_THEME_VERSION', '0.1.0');
 
 require_once __DIR__ . '/inc/domain.php';
 require_once __DIR__ . '/inc/header-footer.php';
+require_once __DIR__ . '/inc/style.php';
 require_once __DIR__ . '/inc/assets.php';
 require_once __DIR__ . '/inc/login.php';
 require_once __DIR__ . '/inc/die.php';

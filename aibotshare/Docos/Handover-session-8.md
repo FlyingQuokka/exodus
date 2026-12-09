@@ -127,3 +127,7 @@ Open: the terms need a new section 8 (owner, `terms-affiliate-applications.md` i
 The five articles in `wp-agent-help-republish-9-december.md` (`data-export`, `email-and-password`, `import-a-bot`, `member-menu`, `signing-up`) were republished on local and then live. Live snapshot `/home/btrvers/backups/docs-snapshot-9dec-20261209.json`; database backup `/home/btrvers/backups/pre-help-9dec-20261209.sql`.
 
 Two new help entries are drafted in `Docos/help-drafts-9-december.md` for the owner to approve: "Moving From A Custom GPT" and "Who Can See And Copy A Bot". Nothing is published. If approved the app agent adds the files in the app repository first.
+
+## 11. Two help entries published (9 December 2026)
+
+`moving-from-a-custom-gpt` and `who-can-see-and-copy-a-bot` were approved by the owner and added to the app's `docs/help` by the app agent. Applied on local and live with the help route (77 unchanged and 2 new). Live backup `/home/btrvers/backups/pre-help-new2-20261209.sql` (19.3 MB, dump completed) and snapshot `docs-snapshot-new2-20261209.json`. The drafts file `Docos/help-drafts-9-december.md` is now only a record. The suggested links from the marketing site (FAQ and How it works and Bot Market pages) were not added.

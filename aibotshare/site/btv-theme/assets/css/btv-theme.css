@@ -55,6 +55,7 @@ p { margin: 0 0 1em; }
 .footer-grid a { color: var(--text-2); text-decoration: none; }
 .footer-grid a:hover { color: var(--accent-text); text-decoration: underline; }
 .footer-brand img { height: 36px; margin-bottom: .8rem; }
+.footer-tagline span { font-weight: 700; } .footer-tagline span:nth-child(1) { color: var(--tagline-1); } .footer-tagline span:nth-child(2) { color: var(--tagline-2); } .footer-tagline span:nth-child(3) { color: var(--tagline-3); }
 .footer-note { border-top: 1px solid var(--border); margin-top: 2rem; padding-top: 1rem; font-size: .85rem; color: var(--muted); text-align: center; }
 @media (max-width: 760px) { .footer-grid { grid-template-columns: 1fr 1fr; } }
 
@@ -98,7 +99,6 @@ p { margin: 0 0 1em; }
 .cta-band { background: var(--strong); color: var(--cta-text); border-radius: var(--r-xxl); padding: 3.2rem 2rem; text-align: center; }
 .cta-band h2 { color: var(--cta-text); }
 .cta-band p { color: var(--cta-text-soft); }
-[data-theme="nightshift"] .cta-band { background: var(--surface-alt); border: 1px solid var(--border); }
 .notice { border-left: 5px solid var(--accent-text); background: var(--surface); border-radius: var(--r-ctl); padding: 1rem 1.2rem; }
 .notice-info { border-color: var(--accent-text); }
 
@@ -276,4 +276,3 @@ table.compare.u-flat th, table.compare.u-flat td { text-align: left; }
 .hero .lede { margin-inline: auto; }
 
 /* Nightshift uses the light-text logo */
-[data-theme="nightshift"] .site-header .logo img, [data-theme="nightshift"] .footer-brand img { content: url('../img/btv-logo-transparent-light.svg'); }

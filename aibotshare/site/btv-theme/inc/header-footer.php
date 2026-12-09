@@ -130,7 +130,7 @@ function btv_render_footer()
     }
 
     return '<footer class="site-footer"><div class="container"><div class="footer-grid">'
-        . '<div class="footer-brand"><img src="' . $logo . '" alt="Botterverse"><p class="small">Build a bot. Share it. Sell access.</p></div>'
+        . '<div class="footer-brand"><img src="' . $logo . '" alt="Botterverse"><p class="small footer-tagline"><span>Build a bot.</span> <span>Share it.</span> <span>Sell access.</span></p></div>'
         . '<div><h2 class="footer-title">Product</h2><ul>' . $link('Pricing', 'pricing') . $link('How it works', 'how-it-works') . $link('Affiliates', 'affiliates') . $link('FAQ', 'faq') . '</ul></div>'
         . '<div><h2 class="footer-title">Help</h2><ul>' . $link('Support', 'support') . '<li><a href="' . esc_url(btv_path('docs')) . '" target="_blank" rel="noopener">Documentation</a></li>' . $link('Feedback', 'feedback') . $link('Billing and invoices', 'account') . '</ul></div>'
         . '<div><h2 class="footer-title">Legal</h2>' . $legal . '</div>'

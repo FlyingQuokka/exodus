@@ -7,7 +7,7 @@
    2. In Fluent Forms open Global Settings and the default style preset. Choose the plain
       "Default" style and leave the colour and font options empty so this file is not fought.
       The preset only applies to NEW forms. Open each existing form and check its style.
-   3. Test every form in Pleasant Pink and in Nightshift (data-theme="nightshift").
+   3. Test every form in Pleasant Pink and in Nightshift (Appearance > Site Style).
    Every rule is scoped under .fluentform so nothing else on the site changes. */
 
 .fluentform { font-family: var(--font-body); color: var(--text-2); font-size: 1rem; }

@@ -51,3 +51,7 @@ html[data-style="nightshift"] .betterdocs-content p,
 html[data-style="nightshift"] .betterdocs-content li { color: var(--text-2) !important; }
 html[data-style="nightshift"] .docs-navigation a { background-color: var(--surface-alt) !important; color: var(--accent-text) !important; border-color: var(--border) !important; }
 html[data-style="nightshift"] .docs-navigation a svg { fill: currentColor; }
+
+/* Moved from btv-theme.css, where they used the old data-theme name and never applied. */
+html[data-style="nightshift"] .cta-band { background: var(--surface-alt); border: 1px solid var(--border); }
+html[data-style="nightshift"] .site-header .logo img, html[data-style="nightshift"] .footer-brand img { content: url('../../img/btv-logo-transparent-light.svg'); }

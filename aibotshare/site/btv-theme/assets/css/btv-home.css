@@ -140,7 +140,7 @@
 .hm-final h2 { margin: 0 auto 1rem; max-width: 44rem; } .hm-final p { margin: 0 auto 1.6rem; max-width: 34rem; color: var(--text-2); font-size: 1.15rem; } .hm-final small { display: block; margin-top: 1rem; color: var(--text-3); }
 .hm-marq { font-family: var(--font-motto); font-weight: 900; font-size: clamp(1.8rem, 4.2vw, 3.4rem); line-height: 1; margin: 5rem 0 1rem; overflow: hidden; white-space: nowrap; }
 .hm-marq .track { display: inline-block; animation: hm-marq 30s linear infinite; }
-.hm-marq .a { color: var(--heading); } .hm-marq .b { color: var(--accent-text); } .hm-marq .c { color: var(--accent); }
+.hm-marq .a { color: var(--tagline-1); } .hm-marq .b { color: var(--tagline-2); } .hm-marq .c { color: var(--tagline-3); }
 @keyframes hm-marq { to { transform: translateX(-50%); } }
 .hm-disclaimer { text-align: center; font-size: .85rem; color: var(--text-3); padding: 1rem 0 1rem; margin: 0; }
 .hm-sticky { position: fixed; left: 50%; bottom: 16px; transform: translateX(-50%); z-index: 20; background: var(--strong); color: var(--on-strong); border-radius: var(--r-pill); padding: .5rem .5rem .5rem 1.4rem; display: flex; align-items: center; gap: 1.2rem; box-shadow: var(--shadow-deep); font-weight: 700; font-size: 1.05rem; white-space: nowrap; }

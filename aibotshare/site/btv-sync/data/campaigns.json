@@ -21,5 +21,28 @@
    "Upgrade Active",
    "Welcome Active"
   ]
+ },
+ {
+  "title": "FB1 Founders offer is open (free members)",
+  "email": "FB1",
+  "include": "Free Member",
+  "exclude": [
+   "Customer",
+   "Founder",
+   "Upgrade Active",
+   "Welcome Active",
+   "Src Founders Page"
+  ]
+ },
+ {
+  "title": "FB2 Founders offer closes soon (free members)",
+  "email": "FB2",
+  "include": "Free Member",
+  "exclude": [
+   "Customer",
+   "Founder",
+   "Upgrade Active",
+   "Welcome Active"
+  ]
  }
 ]

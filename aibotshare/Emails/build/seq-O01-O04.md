@@ -116,7 +116,7 @@ Last time, we covered bringing a GPT across with [Import a bot](https://lab.{{do
 
 You do. Every message a bot sends uses credits from the owner's balance at its real size. That includes visitors, customers and your own testing. A more expensive model uses more credits per message.
 
-Your plan includes credits each month and they reset at renewal. Credits you buy never expire. The [Pricing](https://{{domain}}/pricing/) page lists the amounts.
+Paid plans include credits each month and they reset at renewal. Credits you buy never expire. The [Pricing](https://{{domain}}/pricing/) page lists the amounts.
 
 **Keeping it predictable**
 
@@ -192,11 +192,11 @@ Last time, we covered what happens when someone pays to use a bot. This email is
 
 **Start with what you need to do**
 
-Each plan includes everything in the one before. Apprentice Botter builds and shares bots with the everyday models. Novice Botter adds every model, the paywall, integrations and the affiliate programme.
+Each plan includes everything in the one before. Apprentice Botter is free and builds and shares one bot with the everyday models. Novice Botter adds every model, the paywall, integrations and the affiliate programme.
 
 Expert Botter adds deeper analytics. Pro Botter adds [Bot styles](https://lab.{{domain}}/bot-styles), selling on Bot Market, the CRM connector and priority support. Master Botter adds [A/B tests](https://lab.{{domain}}/bots/ab-tests) and advanced analytics.
 
-There's no free plan or trial. You can cancel from [Billing And Credits](https://lab.{{domain}}/billing) when you like.
+Apprentice Botter is free and comes with 300 credits. You can cancel from [Billing And Credits](https://lab.{{domain}}/billing) when you like.
 
 Your plan runs to the end of the period you paid for. You can change plan later and remaining credits from any Botter Booster Packs you bought are untouched.
 
@@ -396,7 +396,7 @@ In the last email, we looked at putting a price on a bot. The cost on your side 
 
 You do. Each message a bot sends uses credits from your balance at its real size. That covers visitors, customers and your own testing. A more expensive model uses more credits.
 
-Your plan includes credits each month and they reset at renewal. Credits you buy never expire. There's no free plan or trial.
+Paid plans include credits each month and they reset at renewal. Credits you buy never expire. Apprentice Botter is free and comes with 300 credits.
 
 **Caps**
 
@@ -466,7 +466,7 @@ In the last email, we covered Bot Market and the affiliate programme. Now the qu
 
 **Start with what you need to do**
 
-Each plan includes everything in the one before. Apprentice Botter builds and shares bots with the everyday models. Novice Botter adds every model, the paywall, integrations and the affiliate programme.
+Each plan includes everything in the one before. Apprentice Botter is free and builds and shares one bot with the everyday models. Novice Botter adds every model, the paywall, integrations and the affiliate programme.
 
 Expert Botter adds deeper analytics. Pro Botter adds [Bot styles](https://lab.{{domain}}/bot-styles), selling on Bot Market, the CRM connector and priority support. Master Botter adds [A/B tests](https://lab.{{domain}}/bots/ab-tests) and advanced analytics.
 
@@ -584,11 +584,11 @@ Here are the questions people ask most before they join, in case one of them is 
 
 **Is there a free trial?**
 
-No. There's no free plan or trial. You can cancel from [Billing And Credits](https://lab.{{domain}}/billing) when you like and your plan runs to the end of the period you paid for.
+No. Apprentice Botter is free and comes with 300 credits. You can cancel from [Billing And Credits](https://lab.{{domain}}/billing) when you like and your plan runs to the end of the period you paid for.
 
 **Who pays when people chat with my bot?**
 
-You do. Each message uses credits from your balance and your plan includes credits each month. A Daily credit limit and a Message cap keep a busy day from using up your balance.
+You do. Each message uses credits from your balance and paid plans include credits each month. A Daily credit limit and a Message cap keep a busy day from using up your balance.
 
 **Will I be locked in?**
 

@@ -1,0 +1,72 @@
+{
+  "_note": "Yoast fields for the main pages. Applied by tools/apply-seo.php. Titles end with %%sep%% %%sitename%% (shown as - Botterverse). Images are theme files in assets/img/share. noindex hides a page from search, the sitemap and llms.txt.",
+  "default_image": "btv-share-default.png",
+  "pages": {
+    "home": {
+      "title": "%%sitename%%: build, share and sell AI bots with no code",
+      "desc": "Build an AI bot from your own instructions and files. Choose the model and set the price. Share it by link or sell access to it. Start free, no card needed.",
+      "kw": "build and sell AI bots"
+    },
+    "getbotterverse": {
+      "title": "Custom GPT alternative: keep your bots running %%sep%% %%sitename%%",
+      "desc": "Bring your custom GPTs over to Botterverse. Paste in your instructions, upload your files and give your customers one new link, on the AI model you choose.",
+      "kw": "custom GPT alternative",
+      "image": "btv-share-getbotterverse.png"
+    },
+    "pricing": {
+      "title": "Pricing: a free plan and four paid plans %%sep%% %%sitename%%",
+      "desc": "Start free on Apprentice Botter or pick one of four paid plans up to Master Botter. Pay a paid plan annually and have two months free.",
+      "kw": "AI chatbot builder pricing"
+    },
+    "how-it-works": {
+      "title": "How it works: from plan to live AI bot %%sep%% %%sitename%%",
+      "desc": "Choose a plan, create your Botters Lab account and build your bot in plain language. Preview it, then make it Public. Every bot has a safety scan.",
+      "kw": "how to build an AI chatbot"
+    },
+    "founders": {
+      "title": "Founders offer: a discount for life %%sep%% %%sitename%%",
+      "desc": "Join as a Founder and keep your Founders discount on every paid plan for life. Build AI bots from your own content with no code, on the model you choose.",
+      "kw": "Botterverse Founders offer",
+      "image": "btv-share-founders.png"
+    },
+    "bot-market": {
+      "title": "Bot Market: buy and sell AI bots %%sep%% %%sitename%%",
+      "desc": "Members buy and sell bots to each other, as a transfer or as copies under four licences. Every plan can buy. Selling starts on the Pro Botter plan.",
+      "kw": "sell AI bots"
+    },
+    "affiliates": {
+      "title": "Affiliates: earn 50% then 20% recurring %%sep%% %%sitename%%",
+      "desc": "Recommend Botterverse and earn 50% of a member's first payment and 20% of every payment after. Apply from the Botters Lab with or without a plan.",
+      "kw": "AI affiliate programme"
+    },
+    "faq": {
+      "title": "FAQs: building, sharing and paying for bots %%sep%% %%sitename%%",
+      "desc": "Short answers to the questions people ask most: code, plans, credits, moving a custom GPT, who pays for chats and more."
+    },
+    "support": {
+      "title": "Support %%sep%% %%sitename%%",
+      "desc": "Step-by-step guides in the help centre plus the Botter Support Team for questions, refund decisions and safety reviews."
+    },
+    "custom-gpt-retired": {
+      "image": "btv-share-custom-gpt-retired.png"
+    },
+    "gemini-gems-to-skills": {
+      "image": "btv-share-gemini-gems.png"
+    },
+    "feedback": { "noindex": true },
+    "cart": { "noindex": true },
+    "checkout": { "noindex": true },
+    "order-review": { "noindex": true },
+    "receipt": { "noindex": true },
+    "account": { "noindex": true }
+  },
+  "llms": {
+    "llms_txt_selection_mode": "manual",
+    "about_us_page": "how-it-works",
+    "contact_page": "support",
+    "terms_page": "terms-and-conditions",
+    "privacy_policy_page": "privacy-policy",
+    "shop_page": "pricing",
+    "other_included_pages": ["home", "getbotterverse", "founders", "bot-market", "affiliates", "faq", "custom-gpt-retired", "gemini-gems-to-skills"]
+  }
+}

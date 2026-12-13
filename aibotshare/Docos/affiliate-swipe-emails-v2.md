@@ -16,9 +16,11 @@ How to use them in the app:
 
 **Subject:** They switched off your custom GPT. Here is where it goes next
 
+Hi [FIRST NAME],
+
 If you built a custom GPT and it has stopped working, what you built still has value. It needs a new home.
 
-From 16 August 2026 OpenAI stopped personal accounts from creating or publishing new custom GPTs. The instructions you refined and the files you uploaded and the voice you gave it do not have to disappear with it.
+From 11th December 2026 OpenAI you won't be able to create or publish new custom GPTs. The instructions you refined and the files you uploaded and the voice you gave it do not have to disappear with it.
 
 Botterverse is built for exactly this move. You paste your old instructions into Import a bot and upload your files. It opens as a bot you can edit. Importing uses no credits. At the end it lists anything that could not move across, so nothing is lost without you knowing.
 
@@ -34,6 +36,8 @@ You spent real time on that bot. Bring it across and own it properly this time.
 
 **Subject:** Three steps from an idea to a bot someone else can use
 
+Hi [FIRST NAME],
+
 Most people think a chatbot needs a developer and a budget and weeks of confusion. On Botterverse it is three plain steps.
 
 Build. Write what the bot should do in everyday language, the way you would brief a very attentive assistant. Add your files (PDF and Word and text and Markdown and CSV all work). Choose the model.
@@ -46,13 +50,17 @@ Every bot starts private, so nothing reaches anyone until you are happy with it 
 
 Plans from $5 a month.
 
-{affiliate_link}
+{{affiliate_link}}
+
+[YOUR NAME]
 
 ---
 
 ## Email 3: For coaches and consultants
 
 **Subject:** How many times have you answered that question this month?
+
+Hi [FIRST NAME],
 
 There is a tiredness that does not come from hard work. It comes from repetition. The same three questions arrive on a rotating schedule. Each one deserves a proper answer and each one takes time you would rather spend on the work that moves things forward.
 
@@ -68,13 +76,17 @@ If your time is being eaten by questions you have already answered, this is wort
 
 Plans from $5 a month.
 
-{affiliate_link}
+{{affiliate_link}}
+
+[YOUR NAME]
 
 ---
 
 ## Email 4: For course creators
 
 **Subject:** Your lessons could be answering questions right now
+
+Hi [FIRST NAME],
 
 Every course contains the answer to almost every question a student asks. The trouble is that students do not always know where to look. You are not always there to point.
 
@@ -90,7 +102,9 @@ You spent months building the curriculum. The knowledge inside it can work harde
 
 Plans from $5 a month.
 
-{affiliate_link}
+{{affiliate_link}}
+
+[YOUR NAME]
 
 ---
 
@@ -99,6 +113,8 @@ Plans from $5 a month.
 Use the link from Promote on the listing page for this one. Fill in the two bracketed parts from the listing itself and say nothing the listing does not say.
 
 **Subject:** A bot on Bot Market you might want to see
+
+Hi [FIRST NAME],
 
 There is a bot on Bot Market called [BOT NAME]. The listing describes it like this: [ONE LINE FROM THE LISTING].
 
@@ -112,13 +128,17 @@ If [BOT NAME] sounds useful for what you are working on, the listing has what yo
 
 Plans from $5 a month.
 
-{affiliate_link}
+{{affiliate_link}}
+
+[YOUR NAME]
 
 ---
 
 ## Email 6: Start small and move up when ready
 
 **Subject:** You do not have to commit to something you have not tried yet
+
+Hi [FIRST NAME],
 
 What stops most people signing up for a tool like this is not the price. It is the feeling of locking in before you know it fits.
 
@@ -130,4 +150,6 @@ Charging for access to a bot starts on the Novice plan. Selling on Bot Market st
 
 Every plan also has a 30 day money-back guarantee. That gives you a month to build something real. Test it properly. Decide whether it belongs in your work before the commitment feels permanent.
 
-{affiliate_link}
+{{affiliate_link}}
+
+[YOUR NAME]

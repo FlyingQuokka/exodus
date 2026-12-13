@@ -44,6 +44,8 @@ $pages = [
     'feedback'      => ['Feedback', 'page-landing'],
     'founders'      => ['Founders offer', 'page-landing'],
     'bot-market'    => ['Bot Market', 'page-landing'],
+    'custom-gpt-retired'    => ['Custom GPT retired: what to do now', 'page-landing'],
+    'gemini-gems-to-skills' => ['Gemini Gems to skills: what to check', 'page-landing'],
 ];
 
 if ($only !== null && !isset($pages[$only])) {

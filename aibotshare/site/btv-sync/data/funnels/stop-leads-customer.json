@@ -3,7 +3,8 @@
  "trigger": {
   "type": "tag_applied",
   "tags": [
-   "Customer"
+   "Customer",
+   "Free Member"
   ]
  },
  "run_multiple": true,
@@ -18,7 +19,7 @@
     "O04 Cart abandonment",
     "FND2 Founders page list"
    ],
-   "note": "A buyer leaves the lead sequences."
+   "note": "A buyer or a free member leaves the lead sequences."
   }
  ]
 }

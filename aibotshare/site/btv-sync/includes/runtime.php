@@ -501,3 +501,57 @@ add_filter('fluentcrm_smartcode_fallback', function ($code, $subscriber = null) 
     }
     return $code;
 }, 11, 2);
+
+/**
+ * Free orders (the Apprentice Botter plan and any later free plan) ask for no billing address and name no payment
+ * method. FluentCart asks for the address whatever the price and calls a zero order "Cash".
+ */
+function btv_cart_is_free($cart)
+{
+    // The same test FluentCart uses to leave the payment methods out of the checkout.
+    return $cart && $cart->getEstimatedTotal() <= 0 && (!$cart->hasSubscription() || $cart->getEstimatedRecurringTotal() <= 0);
+}
+
+add_action('fluent_cart/before_checkout_form', function ($data) {
+    if (btv_cart_is_free(isset($data['cart']) ? $data['cart'] : null)) {
+        echo '<style>.fct_checkout_billing_and_shipping{display:none!important}</style>';
+    }
+});
+
+add_filter('fluent_cart/checkout/validate_data', function ($errors, $data = []) {
+    if (btv_cart_is_free(isset($data['cart']) ? $data['cart'] : null)) {
+        foreach (['country', 'address_1', 'address_2', 'city', 'state', 'postcode', 'phone'] as $field) {
+            unset($errors['billing_' . $field], $errors[$field]);
+        }
+    }
+    return $errors;
+}, 10, 2);
+
+// The receipt page of a free order.
+add_action('wp_head', function () {
+    if (empty($_GET['trx_hash']) || !class_exists('FluentCart\App\Models\OrderTransaction')) {
+        return;
+    }
+    $uuid = sanitize_text_field(wp_unslash($_GET['trx_hash']));
+    $transaction = \FluentCart\App\Models\OrderTransaction::query()->where('uuid', $uuid)->first();
+    if ($transaction && $transaction->order && (int) $transaction->order->total_amount === 0) {
+        echo '<style>.fct-thank-you-page-order-items-total-payment-method{display:none!important}</style>';
+    }
+});
+
+// The receipt email of a free order. This runs before the email is put in the Botterverse layout.
+add_filter('wp_mail', function ($args) {
+    $message = isset($args['message']) ? (string) $args['message'] : '';
+    if (strpos($message, '$0.00') === false || !class_exists('FluentCart\App\Services\Payments\PaymentHelper')) {
+        return $args;
+    }
+    $cash = preg_quote(esc_html(\FluentCart\App\Services\Payments\PaymentHelper::getMethodTitle('offline_payment')), '~');
+    $label = preg_quote(esc_html__('Payment Method', 'fluent-cart'), '~');
+    $args['message'] = preg_replace(
+        '~<tr[^>]*>\s*<td[^>]*>\s*<p[^>]*>\s*' . $label . '\s*</p>\s*</td>\s*<td[^>]*>\s*<p[^>]*>\s*<span[^>]*>' . $cash . '</span>\s*</p>\s*</td>\s*</tr>~u',
+        '',
+        $message
+    );
+    return $args;
+}, 10);
+

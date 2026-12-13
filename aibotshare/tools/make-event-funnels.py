@@ -71,6 +71,7 @@ def main():
     # O06. Plan Ended means the member pressed Cancel and the plan has now ended. The app never removes it.
     # The RESET automation below takes it off when the member buys a plan again.
     write('o06-winback.json', 'O06 Win-back after plan end', 'Plan Ended', [
+        skip_if('O06-free', ['Free Member'], 'A cancelled free plan gets no plan ended emails.'),
         wait('O06-w2', 2),
         skip_if('O06-back-2', PLANS, 'A plan tag means the member has come back.'),
         email('O06-2'), wait('O06-w3', 28),
@@ -126,7 +127,8 @@ def main():
     # O15 Plan ending reminders: one funnel per tag, sending at once
     for n, tag in [(1, 'Plan Ending Soon'), (2, 'Plan Ending Tomorrow'), (3, 'Plan Ends Today'), (4, 'Plan Ended')]:
         write('o15-%d-%s.json' % (n, tag.lower().replace(' ', '-')), 'O15-%d %s' % (n, tag), tag,
-              [email('O15-%d' % n)], run_multiple=True)
+              ([skip_if('O15-4-free', ['Free Member'], 'A cancelled free plan gets no plan ended emails.')] if n == 4 else [])
+              + [email('O15-%d' % n)], run_multiple=True)
 
     tags = json.load(io.open(TAGS, encoding='utf-8'))
     added = [t for t in ['Plan Ending Soon', 'Plan Ending Tomorrow', 'Plan Ends Today'] if t not in tags]

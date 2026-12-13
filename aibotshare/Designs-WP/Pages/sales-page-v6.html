@@ -1,0 +1,449 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Botterverse - Bring your custom GPT across before December 11</title>
+<meta name="description" content="On December 11 your custom GPT stops. Bring its instructions and files to Botterverse and give your customers one new link. Founders take 50% off every plan for life until December 11.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito+Sans:wght@400;600;700;800&display=swap">
+<link rel="stylesheet" href="assets/botterverse-pages.css">
+<style>
+  /* Sales letter rules only. One size for all normal text. */
+  :root { --base-size: 1.125rem; }
+  body { font-size: var(--base-size); line-height: 1.7; }
+  p, li, td, th, dd, dt, details, summary, blockquote,
+  .small, .hero-note, .band, .nav a, .footer-note, .footer-grid li, .footer-grid a { font-size: var(--base-size); }
+
+  .letter { width: min(680px, calc(100% - 32px)); margin-inline: auto; }
+  .part { padding: 3.2rem 0 1rem; }
+  .part-alt { background: var(--surface-alt); padding: 3.2rem 0 2.4rem; margin-top: 2.2rem; }
+  .letter h1 { font-size: clamp(2.1rem, 6.4vw, 3.3rem); line-height: 1.08; margin-bottom: .45em; }
+  .letter h2 { font-size: clamp(1.6rem, 4.6vw, 2.25rem); line-height: 1.15; margin-top: 0; }
+  .letter h3 { font-size: clamp(1.25rem, 3.4vw, 1.5rem); margin-top: 2rem; }
+  .letter p, .letter li { color: var(--text-2); }
+  .pre { display: block; font-family: var(--font-head); font-weight: 700; font-size: 1.2rem; color: var(--accent-text); margin-bottom: .6rem; }
+  .subhead { font-family: var(--font-head); font-weight: 600; font-size: clamp(1.25rem, 3.4vw, 1.5rem); line-height: 1.35; color: var(--text-2); margin: 0 0 1.6rem; letter-spacing: 0; }
+  .hero { padding: 3.2rem 0 1rem; }
+
+  .box { background: var(--accent-soft); border-left: 6px solid var(--accent); border-radius: var(--r-ctl); padding: 1.1rem 1.3rem; margin: 1.8rem 0; color: var(--text); font-weight: 700; }
+  .box p { color: var(--text); }
+  .box p:last-child { margin-bottom: 0; }
+
+  /* Icons and numbers: solid circles so they are easy to spot while skimming */
+  .arrows { list-style: none; padding: 0; margin: 0 0 1.2rem; }
+  .arrows li { position: relative; padding: .4rem 0 .4rem 2.2rem; }
+  .arrows li::before { content: "\2192"; position: absolute; left: 0; top: .02rem; color: var(--accent-text); font-weight: 900; font-size: 1.5rem; line-height: 1.7; -webkit-text-stroke: 1.5px var(--accent-text); }
+  .fasc li strong { color: var(--text); }
+  .num { list-style: none; padding: 0; margin: 0 0 1.2rem; counter-reset: n; }
+  .num li { position: relative; padding: .55rem 0 .55rem 3.1rem; counter-increment: n; }
+  .num li::before { content: counter(n); position: absolute; left: 0; top: .5rem; width: 2.2rem; height: 2.2rem; border-radius: 50%; background: var(--accent-text); color: var(--surface); font-family: var(--font-head); font-weight: 800; font-size: 1.2rem; line-height: 2.2rem; text-align: center; }
+  .letter .ticks li { padding: .5rem 0 .5rem 2.8rem; }
+  .letter .ticks li::before { top: .5rem; width: 1.9rem; height: 1.9rem; background: var(--accent-text); }
+  .letter .ticks li::after { left: .74rem; top: .92rem; width: .45rem; height: .85rem; border-color: var(--surface); border-width: 0 3px 3px 0; }
+  .letter strong { color: var(--text); }
+
+  .feature { border-top: 1px solid var(--border); padding-top: .4rem; margin-top: 2rem; }
+  .feature h3 { margin-top: 1rem; margin-bottom: .2rem; }
+  .feature .plan-tag { display: block; font-weight: 700; color: var(--accent-text); margin-bottom: .6rem; }
+
+  .cta { text-align: center; margin: 2rem 0 1rem; }
+  .btn-big { font-size: 1.25rem; padding: 1.15rem 2.2rem; white-space: normal; text-align: center; line-height: 1.2; box-shadow: 0 8px 22px rgba(152, 79, 146, .25); }
+  .cta .hero-note { margin-top: .8rem; color: var(--muted); }
+  .code { font-weight: 800; letter-spacing: .06em; color: var(--text); border: 2px dashed var(--accent-text); border-radius: 6px; padding: 0 .35rem; white-space: nowrap; }
+
+  .table-wrap { overflow-x: auto; max-width: 100%; margin: 1.4rem 0; }
+  table.plans { border-collapse: collapse; width: 100%; }
+  table.plans th, table.plans td { padding: .75rem .8rem; text-align: left; vertical-align: top; border-bottom: 1px solid var(--border); color: var(--text-2); }
+  table.plans thead th { font-family: var(--font-body); font-weight: 800; color: var(--text); background: var(--surface-alt); }
+  table.plans tbody th { font-weight: 800; color: var(--text); white-space: nowrap; }
+  table.plans td.price { white-space: nowrap; font-weight: 700; color: var(--text); }
+  table.plans tr:last-child th, table.plans tr:last-child td { border-bottom: 0; }
+
+  .accordion summary { font-family: var(--font-body); font-size: var(--base-size); }
+  .accordion .answer p { margin-bottom: .7em; }
+  .signoff { margin-top: 1.6rem; }
+  .ps { border-top: 1px solid var(--border); padding-top: 1.2rem; margin-top: 2rem; }
+  .ps-more { border-top: 0; padding-top: 0; margin-top: .7rem; }
+
+  /* v4: the demo and FAQ bot slots. The note inside shows in the static preview only and hides once the widget adds its frame. */
+  #btv-demo, #btv-faqbot { min-height: 140px; max-width: 100%; border: 2px dashed var(--border-strong); border-radius: var(--r-ctl); padding: 1rem 1.2rem; margin: 1.2rem 0 .8rem; background: var(--surface); }
+  #btv-demo::before { content: "The demo bot appears here on the live site"; }
+  #btv-faqbot::before { content: "The FAQ bot appears here on the live site"; }
+  #btv-demo::before, #btv-faqbot::before { display: block; font-size: var(--base-size); color: var(--muted); }
+  #btv-demo:has(iframe)::before, #btv-faqbot:has(iframe)::before { display: none; }
+  #btv-demo iframe, #btv-faqbot iframe { max-width: 100%; }
+  .slot-note { color: var(--muted); }
+
+  @media (max-width: 520px) {
+    .site-header .logo img { height: 40px; }
+    .header-actions { width: 100%; }
+    .header-actions .btn-primary { flex: 1; text-align: center; }
+    .btn-big { display: flex; width: 100%; padding: 1.1rem 1.2rem; }
+    table.plans th, table.plans td { padding: .65rem .5rem; }
+    table.plans tbody th { white-space: normal; }
+  }
+
+  /* v5: wider letter column */
+  .letter { width: min(760px, calc(100% - 32px)); }
+  /* v5: bigger and bolder calls to action and a larger line above the headline */
+  .pre { font-size: clamp(1.4rem, 4.2vw, 1.75rem); line-height: 1.25; }
+  main .btn-big { font-size: clamp(1.35rem, 4.4vw, 1.7rem); padding: 1.35rem 2.6rem; box-shadow: 0 10px 28px rgba(152, 79, 146, .35); }
+
+  /* the price table stacks on phones so nothing is cut off */
+  @media (max-width: 520px) {
+    table.plans, table.plans tbody, table.plans tr, table.plans th, table.plans td { display: block; width: 100%; }
+    table.plans thead { display: none; }
+    table.plans tr { border-bottom: 1px solid var(--border); padding: .6rem 0; }
+    table.plans tr:last-child { border-bottom: 0; }
+    table.plans tbody th, table.plans td { border-bottom: 0; padding: .15rem .9rem; }
+    table.plans td.price::after { content: " per month"; }
+  }
+</style>
+</head>
+<body>
+<body>
+
+<div class="band">Founders offer: 50% off every plan for life. Enter FOUNDER50 at checkout. Closes December 11. <a href="founders.html">See the offer</a></div>
+
+<header class="site-header">
+  <div class="container">
+    <a class="logo" href="home.html" aria-label="Botterverse home"><img src="assets/logo.svg" alt="Botterverse"></a>
+    <nav class="nav" aria-label="Main">
+      <a href="pricing.html">Pricing</a>
+      <a href="how-it-works.html">How it works</a>
+      <a href="affiliates.html">Affiliates</a>
+      <a href="faq.html">FAQ</a>
+    </nav>
+    <div class="header-actions">
+      <a class="btn btn-ghost btn-small" href="https://lab.{{domain}}/login">Log in</a>
+      <a class="btn btn-primary btn-small" href="pricing.html">Take Me To The Botterverse</a>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<!-- 1 Hero. Leads on the customers, not on model choice -->
+<section class="hero" id="headline">
+  <div class="letter">
+    <span class="pre">This is for you, if you built a custom GPT</span>
+    <h1>On December 11 the Great GPT Rug Pull happens, your custom GPTs stop and so does the income they bring in</h1>
+    <h2 class="subhead">Bring them over to Botterverse before then and they will still work. Paste in your instructions, upload your files and give your customers one new link, on the AI model you choose.</h2>
+    <div class="cta">
+      <a class="btn btn-primary btn-big" href="pricing.html">Take Me To The Botterverse</a>
+      <p class="hero-note">Plans from $5 per month, each with a 30-day money-back guarantee.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 2 The pain: the unsent email -->
+<section class="part" id="pain">
+  <div class="letter">
+    <h2>The email you haven't sent yet</h2>
+    <p>A customer asks: "Is the bot still going to work in January?"</p>
+    <p>You open it to check before you reply. It answers. It still works ... for now.</p>
+    <p>You spent weeks on it. You wrote the instructions, picked the files and kept adjusting until it sounded like you on a good day. People pay for it or join your list because of it.</p>
+    <p>The longer that email waits, the harder it is to write. It's much easier to write when it says: here's the new link and nothing changes for you.</p>
+    <div class="box"><p>Your work isn't lost. Your instructions and files are what made the bot and they can run somewhere new.</p></div>
+  </div>
+</section>
+
+<!-- 3 What comes across. Says plainly what cannot move -->
+<section class="part" id="what-moves">
+  <div class="letter">
+    <h2>What comes across and what stays behind</h2>
+    <p><strong>Your instructions and knowledge files come across.</strong> They're the bot. Copy them out today, while your custom GPT still opens.</p>
+    <p><strong>Your old link and your old chats stay behind.</strong> That link belongs to the old platform and stops on December 11. Nobody can bring it back. What you can do is send your customers the new one before then.</p>
+    <div class="box"><p>Built a Gem in Gemini? Personal Gems are being removed on December 17. Copy your instructions and files out before then and the same steps work.</p></div>
+  </div>
+</section>
+
+<!-- 4 How customers reach the bot. Answers "do my customers need an account?" -->
+<section class="part-alt" id="reach">
+  <div class="letter">
+    <h2>Three ways your customers reach their bot</h2>
+    <ol class="num">
+      <li><strong>A link that starts with your username.</strong> Share it in an email, a post or your course. A free bot needs no sign-up. Every plan.</li>
+      <li><strong>Inside your own members' area.</strong> Paste one snippet and switch on the Members-Only Lock. Your members chat right there without a Botterverse account and you keep charging them the way you do now. From Novice Botter.</li>
+      <li><strong>Through Botterverse at your price.</strong> Buyers pay once and chat from their Botterverse account. Already sold access somewhere else? Give those buyers an access code. From Novice Botter.</li>
+    </ol>
+    <div class="box"><p>You choose where your customers chat and how they pay.</p></div>
+    <div class="cta">
+      <a class="btn btn-primary btn-big" href="pricing.html">Take Me To The Botterverse</a>
+    </div>
+  </div>
+</section>
+
+<!-- 5 Moving across. Adds the Preview test -->
+<section class="part" id="setup">
+  <div class="letter">
+    <h2>Four steps and no code</h2>
+    <p>Do the first step today, while your custom GPT still opens.</p>
+    <ol class="num">
+      <li><strong>Paste your instructions.</strong></li>
+      <li><strong>Upload your knowledge files.</strong></li>
+      <li><strong>Choose an AI model</strong> and save.</li>
+      <li><strong>Test it in Preview,</strong> then share your new link.</li>
+    </ol>
+    <p>No code. No password to hand over. No connecting accounts together. An import costs no credits.</p>
+    <p>In Preview, ask it the questions your customers ask. If an answer isn't right, adjust the instructions or try another model, then save.</p>
+    <div class="box"><p>You check it works before a single customer sees it.</p></div>
+  </div>
+</section>
+
+<!-- 6 Model choice. Calmer and points to the Export Promise -->
+<section class="part" id="models">
+  <div class="letter">
+    <h2>You aren't tied to one AI company</h2>
+    <p>Your bots can run on four families of AI models: Claude, GPT, Gemini and Grok, with more to come. You choose a model for each bot from a dropdown list.</p>
+    <p>If a model is retired, you switch to another, save and your bot carries on. There's nothing to move and nothing to rebuild.</p>
+    <p>You aren't tied to us either. The Export Promise means a zip of your bots with their instructions, knowledge files and conversations is yours whenever you ask for it.</p>
+    <div class="box"><p>Your bot business doesn't hang on one company's next announcement.</p></div>
+  </div>
+</section>
+
+<!-- 7 Running costs. The largest refund risk -->
+<section class="part" id="running-costs">
+  <div class="letter">
+    <h2>Who pays for the chats</h2>
+    <p>On ChatGPT, each person's own plan pays for their chats with your GPT. Here, every message your bot sends uses credits from your balance, your visitors' chats included.</p>
+    <p>Each plan includes credits every month. A cheaper model uses fewer credits per message.</p>
+    <ul class="ticks">
+      <li><strong>See what a chat uses.</strong> Test in Preview and watch your credit balance.</li>
+      <li><strong>Let heavy users pay for heavy use.</strong> Set a message cap on a paid bot and sell top-ups. From Novice Botter.</li>
+      <li><strong>Keep a free bot in budget</strong> with a daily credit limit.</li>
+      <li><strong>Add credits when you need them</strong> with Botter Booster Packs. Bought credits never expire.</li>
+    </ul>
+    <div class="box"><p>You have 30 days to see what your bots really use. If Botterverse isn't right for you, the money-back guarantee covers you.</p></div>
+  </div>
+</section>
+
+<!-- 8 Earning -->
+<section class="part" id="monetise">
+  <div class="letter">
+    <h2>Ways to monetise your bots that the big AI platforms don't give you</h2>
+    <ul class="ticks">
+      <li><strong>Charge for access at your own price.</strong> Add a message cap and sell top-ups. From Novice Botter.</li>
+      <li><strong>Let your existing buyers in</strong> with an access code. From Novice Botter.</li>
+      <li><strong>Sell bots with rights</strong> on the Bot Market, where members buy and sell: Personal use, Resell rights, Master resell rights or PLR. From Pro Botter.</li>
+      <li><strong>Add an affiliate share</strong> to a listing so other members promote it. From Pro Botter.</li>
+      <li><strong>Earn as an affiliate.</strong> 50% of a referred member's first payment and 20% of every payment after. From Novice Botter.</li>
+    </ul>
+    <p>The selling fee is published: 5% of a sale on Novice Botter and Expert Botter and 3.5% on Pro Botter and Master Botter plus 30 cents, taken from the price after tax.</p>
+    <div class="box"><p>Your bots can earn in the ways you already know and you set the terms.</p></div>
+    <div class="cta">
+      <a class="btn btn-primary btn-big" href="pricing.html">Claim the Founders price</a>
+    </div>
+  </div>
+</section>
+
+<!-- 9 Features -->
+<section class="part" id="features">
+  <div class="letter">
+    <h2>What each part does for you</h2>
+
+    <div class="feature">
+      <h3>The Paste-Across Importer</h3>
+      <span class="plan-tag">Every plan</span>
+      <p>Sets up your bot from your instructions and files.</p>
+      <p><strong>What it means for you:</strong> the business you built carries on and your hard work still counts.</p>
+    </div>
+    <div class="feature">
+      <h3>The Knowledge Shelf</h3>
+      <span class="plan-tag">Every plan</span>
+      <p>Your bot answers from your own product guide, price list and workbook.</p>
+      <p><strong>What it means for you:</strong> your customers are looked after while you sleep and your reputation stays strong.</p>
+    </div>
+    <div class="feature">
+      <h3>The Engine Swap</h3>
+      <span class="plan-tag">Every plan</span>
+      <p>Switch AI model from a list. Apprentice Botter has the everyday models. Novice Botter and above have every model.</p>
+      <p><strong>What it means for you:</strong> no more dreading the next announcement.</p>
+    </div>
+    <div class="feature">
+      <h3>The One-Snippet Doorway</h3>
+      <span class="plan-tag">Every plan</span>
+      <p>Puts your bot on your own web page with one snippet.</p>
+      <p><strong>What it means for you:</strong> you build your own brand and audience instead of someone else's.</p>
+    </div>
+    <div class="feature">
+      <h3>The Members-Only Lock</h3>
+      <span class="plan-tag">Novice Botter and above</span>
+      <p>Keeps your bot chatting only inside your own sites, where your members use it without a Botterverse account.</p>
+      <p><strong>What it means for you:</strong> your members' area keeps its bot and what you charge for stays worth paying for.</p>
+    </div>
+    <div class="feature">
+      <h3>The Side Door</h3>
+      <span class="plan-tag">Novice Botter and above</span>
+      <p>Lets buyers from elsewhere in with a code.</p>
+      <p><strong>What it means for you:</strong> you keep your promise to the people who paid and keep their trust.</p>
+    </div>
+    <div class="feature">
+      <h3>The Toll Gate</h3>
+      <span class="plan-tag">Novice Botter and above</span>
+      <p>Charges for access at your price.</p>
+      <p><strong>What it means for you:</strong> what you know can pay you without selling more of your hours.</p>
+    </div>
+    <div class="feature">
+      <h3>The Rights Shelf</h3>
+      <span class="plan-tag">Pro Botter and above</span>
+      <p>Sells your bots with PLR or resell rights.</p>
+      <p><strong>What it means for you:</strong> one build can become a product line that sets you apart as a seller.</p>
+    </div>
+
+    <h3>Every plan also includes</h3>
+    <ul class="ticks">
+      <li><strong>The Bot builder.</strong> Plain language and no code.</li>
+      <li><strong>Preview.</strong> Chat with your bot in private before anyone else sees it.</li>
+      <li><strong>A share link</strong> that starts with your username.</li>
+      <li><strong>The Certified by Botterverse seal</strong> on every Public bot.</li>
+      <li><strong>Data Export.</strong> A zip of your bots with their instructions and files, whenever you want one.</li>
+      <li><strong>Credits every month</strong> to pay for the chats.</li>
+    </ul>
+    <div class="box"><p>Everything you need to run your bot business is in one place and your work can leave with you.</p></div>
+  </div>
+</section>
+
+<section class="part" id="demo">
+  <div class="letter">
+    <h2>Try a bot right now</h2>
+    <p>This is an example of an embedded bot, added with the same kind of snippet you'd paste into your own page. Ask it something and see how a bot here answers.</p>
+    <div id="btv-demo"><script src="https://lab.{{domain}}/embed/widget.js?v=08b78a07" data-bot="01a20ec9-ec5a-70ed-8fef-da768e8f3441" async></script></div>
+    <p class="slot-note" style="text-align:center">The demo answers up to 5 messages per visitor.</p>
+    <div class="cta">
+      <a class="btn btn-primary btn-big" href="pricing.html">Take Me To The Botterverse</a>
+    </div>
+  </div>
+</section>
+
+<!-- 10 Bonuses -->
+<section class="part" id="bonuses">
+  <div class="letter">
+    <h2>Two bonuses come with Novice Botter and above</h2>
+    <p>You'll find both with your order after you buy. The $5 Apprentice Botter plan doesn't include them.</p>
+
+    <div class="feature">
+      <h3>Bonus 1: Bot Starter Packs</h3>
+      <span class="plan-tag">Novice Botter and above</span>
+      <p>35 done-for-you starter bots in five packs of seven: Make Money Online, Content Creation And Social Media, Fitness, Self-help and Health And Weight Loss. Each bot comes with its instructions, conversation starters, settings and knowledge files.</p>
+      <ul class="arrows fasc">
+        <li>The Paid Bot Pricing Planner sets the price, the message cap and the top-up for a paid bot from your own figures, with every sum shown.</li>
+        <li>The Product Idea Validator puts a digital product idea through five tests before you build anything.</li>
+        <li>The Affiliate Offer Picker scores two to five offers out of 50 and names the one to promote first.</li>
+        <li>The Affiliate Bonus Designer finds what a product leaves its buyers to work out alone and designs three bonuses to fill the gaps.</li>
+      </ul>
+      <p>Add your own name, voice and know-how. You can sell access from Novice Botter and list them on the Bot Market from Pro Botter under Personal use, Resell rights or Master resell rights.</p>
+      <p><strong>What it means for you:</strong> you have new bots to offer without starting from a blank page.</p>
+    </div>
+
+    <div class="feature">
+      <h3>Bonus 2: Member's Guide</h3>
+      <span class="plan-tag">Novice Botter and above</span>
+      <p>A comprehensive reference showing you how to use every part of Botters Lab, from signing up to withdrawing your hard-earned profits, with examples.</p>
+      <p><strong>What it means for you:</strong> you're never left stuck and guessing.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 11 Offer. FOUNDER50 to December 11 -->
+<section class="part-alt" id="pricing">
+  <div class="letter">
+    <h2>If you miss the December 11 deadline, you lose your custom GPTs and the 50% Founders discount</h2>
+    <p>Until December 11 the code <span class="code">FOUNDER50</span> gives you 50% off every plan for life. "For life" means for as long as your plan runs. Move up a plan later and the checkout automatically applies your Founders discount. 50% won't be offered again.</p>
+
+    <div class="table-wrap">
+      <table class="plans">
+        <thead><tr><th scope="col">Plan</th><th scope="col">Per month</th><th scope="col">Bots and credits</th><th scope="col">Choose it if you want to</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Apprentice Botter</th><td class="price">$5</td><td>1 bot <br>300 credits per month <br>about 44 messages per month*</td><td>Rescue one bot, share it by link and put it on your page.</td></tr>
+          <tr><th scope="row">Novice Botter</th><td class="price">$47</td><td>20 bots <br>2,000 credits per month <br>about 350 messages per month*</td><td>Charge for access. Give buyers a code. Lock a bot to your members' area. Join the affiliate programme. Use every model. Comes with both bonuses.</td></tr>
+          <tr><th scope="row">Expert Botter</th><td class="price">$97</td><td>50 bots <br>5,000 credits per month <br>about 980 messages per month*</td><td>Run more bots with larger included credits and deeper analytics.</td></tr>
+          <tr><th scope="row">Pro Botter</th><td class="price">$197</td><td>Unlimited bots <br>12,000 credits per month <br>about 2,650 messages per month*</td><td>Sell bots on the Bot Market. Pay the lower 3.5% fee. Send leads to your CRM. Have priority support.</td></tr>
+          <tr><th scope="row">Master Botter</th><td class="price">$297</td><td>Unlimited bots <br>20,000 credits per month <br>about 5,050 messages per month*</td><td>Run A/B tests and see views set against purchases.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>*A guide only, based on a typical message on a mid-range model. A dearer model or longer messages use more credits and a cheaper model uses fewer.</p>
+    <p>The prices shown are before the Founders discount. The annual prices give you 2 months for free. Prices are in US dollars. There's no free plan and no free trial.</p>
+    <p><strong>Selling starts on Novice Botter.</strong> The Apprentice Botter plan rescues and shares a bot but can't charge for it.</p>
+    <div class="box"><p>Founders offer: 50% off every plan for life. Enter <span class="code">FOUNDER50</span> at checkout. Closes December 11.</p></div>
+    <div class="cta">
+      <a class="btn btn-primary btn-big" href="pricing.html">Claim the Founders price</a>
+    </div>
+  </div>
+</section>
+
+<section class="part" id="promise">
+  <div class="letter">
+    <h2>Three promises: your money back, your files go with you and you can cancel any time</h2>
+    <p><strong>Our 30-day money-back guarantee.</strong> Every plan has one. If Botterverse isn't right for you, contact the Botter Support Team within 30 days of buying and we'll refund your payment in full.</p>
+    <p><strong>The Export Promise.</strong> Open Settings and press Data Export whenever you like. You receive a zip of the bots you built with their instructions and knowledge files, your conversations, your sales and your earnings history. Nobody has to approve it.</p>
+    <p><strong>Cancel any time.</strong> A monthly plan runs to the end of the period you paid for and nothing more is charged. An annual plan ends at the end of the current month and each whole month left is refunded. Your account stays open and your bots are paused.</p>
+    <div class="box"><p>You can try Botterverse without risking your money or your work.</p></div>
+    <div class="cta">
+      <a class="btn btn-primary btn-big" href="pricing.html">Claim the Founders price</a>
+    </div>
+  </div>
+</section>
+
+<!-- 12 FAQ. Three new questions at the top -->
+<section class="part" id="faq">
+  <div class="letter">
+    <h2>The awkward questions</h2>
+    <div class="accordion">
+      <details><summary>Do my customers need an account?</summary><div class="answer"><p>Not for a free bot. They chat through its link or on your page with no sign-up. Inside your own members' area with the Members-Only Lock, your members chat without a Botterverse account either. To pay for a bot through Botterverse, a buyer opens a free Botterverse account.</p></div></details>
+      <details><summary>Can I keep my old custom GPT link?</summary><div class="answer"><p>No. That link belongs to the old platform and stops on December 11. Nobody can bring it back. Send your customers the new link, which starts with your username.</p></div></details>
+      <details><summary>I built a Gem in Gemini. Does this work for me?</summary><div class="answer"><p>Yes. Copy out your instructions and files, then follow the same steps. Personal Gems are being removed on December 17, so copy them before then.</p></div></details>
+      <details><summary>Is there a free plan or a free trial?</summary><div class="answer"><p>No, neither. The lowest plan is $5 per month and every plan has a 30-day money-back guarantee.</p></div></details>
+      <details><summary>I'm not technical. Can I do this?</summary><div class="answer"><p>Yes. You paste your instructions, upload any files, choose a model, save and share its link. There's no code to write.</p></div></details>
+      <details><summary>Will it sound like my old bot?</summary><div class="answer"><p>We won't promise word for word. It runs on your instructions and your files and you choose the model. Test it in Preview with your customers' usual questions before you share it.</p></div></details>
+      <details><summary>Doesn't Botterverse run on Big AI's models too?</summary><div class="answer"><p>Yes. The difference is that you aren't tied to one of them. If a model is retired, your bot waits until you pick another and then it carries on.</p></div></details>
+      <details><summary>What does it cost me to run a bot?</summary><div class="answer"><p>Every message a bot sends uses your credits, your visitors' chats included. Each plan includes credits every month. If you need more, Botter Booster Packs add them in one payment. A message cap on a paid bot and a daily credit limit on a free one keep the spend in your hands.</p></div></details>
+      <details><summary>Will the bot live on my own domain?</summary><div class="answer"><p>No. It has a share link that starts with your username and it sits on your own web page through the embed snippet.</p></div></details>
+      <details><summary>Can I sell on the $5 plan?</summary><div class="answer"><p>No. The paywall and access codes start at Novice Botter and Bot Market sales start at Pro Botter. Sales and commissions also need you to live in a country our payment processor can pay out to.</p></div></details>
+      <details><summary>Can buyers anywhere pay for my bot?</summary><div class="answer"><p>Not everywhere. Payments aren't taken from some countries, the EU among them. Free Public bots still work for visitors there.</p></div></details>
+      <details><summary>Does anyone buy on the Bot Market?</summary><div class="answer"><p>It's for members only. Members buy and sell bots with each other. It isn't a store for the public and we won't quote you numbers.</p></div></details>
+      <details><summary>Can I sell the bots I build from the starter packs?</summary><div class="answer"><p>Yes. You can sell access from Novice Botter and list them on the Bot Market from Pro Botter under Personal use, Resell rights or Master resell rights. You can't list them with PLR and you can't share the pack files themselves.</p></div></details>
+    </div>
+    <h3>Have more questions? Ask our FAQ bot</h3>
+    <div id="btv-faqbot"><script src="https://lab.{{domain}}/embed/widget.js?v=08b78a07" data-bot="01a20ec8-08ee-70d7-83d1-8a12fa272da3" async></script></div>
+  </div>
+</section>
+
+<section class="part" id="sign-off">
+  <div class="letter">
+    <h2>Where will your bot be on December 12?</h2>
+    <p>Gone, with your customers wondering where it went.</p>
+    <p>Or running in the Botterverse: answering your customers from a link that starts with your username, at a price you set, on whichever AI model you choose.</p>
+    <p class="signoff">Bring your bot to the Botterverse.</p>
+    <div class="cta">
+      <a class="btn btn-primary btn-big" href="pricing.html">Rescue My Custom GPTs</a>
+      <p class="hero-note">Every plan has a 30-day money-back guarantee.</p>
+    </div>
+    <p class="ps"><strong>P.S.</strong> On December 11 OpenAI, a big AI company, withdraws the custom GPTs. Your instructions and files can run here, on a link you control.</p>
+    <p class="ps ps-more"><strong>P.P.S.</strong> Moving takes four steps: paste your instructions, upload your files, choose a model and share the new link. Test it in Preview first so you know it's right.</p>
+    <p class="ps ps-more"><strong>P.P.P.S.</strong> The Founders offer of 50% off every plan for life closes on December 11 too. 50% won't be offered again.</p>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <img src="assets/logo.svg" alt="Botterverse">
+        <p class="small">Build a bot. Share it. Sell access.</p>
+      </div>
+      <div><h4>Product</h4><ul><li><a href="pricing.html">Pricing</a></li><li><a href="how-it-works.html">How it works</a></li><li><a href="affiliates.html">Affiliates</a></li><li><a href="faq.html">FAQ</a></li></ul></div>
+      <div><h4>Help</h4><ul><li><a href="support.html">Support</a></li><li><a href="/docs/">Help centre</a></li><li><a href="feedback.html">Feedback</a></li><li><a href="/my-account/">Billing and invoices</a></li></ul></div>
+      <div><h4>Legal</h4><ul><li><a href="/terms-and-conditions/">Terms And Conditions</a></li><li><a href="/privacy-policy/">Privacy Policy</a></li><li><a href="/legal/">Legal</a></li></ul></div>
+    </div>
+    <div class="footer-note">Botterverse does not promise or guarantee any income. Results depend on your bot and your audience and the work you put in.</div>
+  </div>
+</footer>
+
+<script src="assets/pictures.js"></script>
+</body>
+</html>

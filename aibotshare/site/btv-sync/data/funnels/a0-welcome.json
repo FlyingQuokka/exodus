@@ -10,8 +10,7 @@
    "key": "A0-tags-on",
    "do": "add_tag",
    "tags": [
-    "Welcome Active",
-    "Customer"
+    "Welcome Active"
    ],
    "note": "Start of the welcome track."
   },

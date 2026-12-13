@@ -66,7 +66,7 @@ Founders offer: 50% off every plan for life. Join as a founder and you stay one.
 | Priority support | No | No | No | Yes | Yes |
 | A/B tests | No | No | No | No | Yes |
 | Advanced analytics | No | No | No | No | Yes |
-| Selling fee | Not selling | 5% + 30 cents | 5% + 30 cents | 3% + 30 cents | 3% + 30 cents |
+| Selling fee | Not selling | 5% + 30 cents | 5% + 30 cents | 3.5% + 30 cents | 3.5% + 30 cents |
 
 [Table rows use only facts the guide states. Rows for limits the guide does not give are left out. If you can confirm limits per plan (interest tag rules or knowledge file sizes) they would suit new rows here.]
 

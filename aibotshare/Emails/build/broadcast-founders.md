@@ -21,18 +21,18 @@ Who receives them: contacts on the main list with the tag Leads. Exclude contact
 
 Hi {{contact.first_name}},
 
-The Founders offer is open. Every plan is 50% off for life while the offer runs. Join as a Founder and your subscription stays at 50% off for life.
+The Founders offer is open. Every paid plan is 40% off for life while the offer runs. Join as a Founder and your subscription stays at 40% off for life.
 
-The coupon works on every plan. Enter FOUNDER50 at the checkout when you choose a plan.
+The coupon works on every paid plan. Enter FOUNDER40 at the checkout when you choose a plan.
 
 The [Pricing](https://{{domain}}/pricing/) page lists what each plan includes. Each plan includes everything in the one before and you can change plan later.
 
 Your Botter Support Team
 
 **Notes**
-- Facts: Founders offer is 50% off every plan for life (Home copy section 1 and 8). The coupon works on all tiers and a Founder is a Founder for life (handover decisions). There is no free plan or trial.
+- Facts: Founders offer is 40% off every plan for life (Home copy section 1 and 8). The coupon works on all tiers and a Founder is a Founder for life (handover decisions). There is no free plan or trial.
 - Broadcast style: no recap and no Task for today and no P.S.
-- The coupon code is FOUNDER50. It is given out in outreach posts and ads and sales emails so it is one public code that can be named in the email.
+- The coupon code is FOUNDER40. It is given out in outreach posts and ads and sales emails so it is one public code that can be named in the email.
 - The Founder badge is not mentioned. No price figures. No income claims.
 - Automation: none. Send once as a campaign to the list described above.
 
@@ -40,22 +40,22 @@ Your Botter Support Team
 
 ## FB2 - The Founders offer closes soon (broadcast, Leads)
 
-**Subject:** [Botterverse] The Founders offer closes on {{cpn_dateend_founder50}}
+**Subject:** [Botterverse] The Founders offer closes on {{cpn_dateend_founder40}}
 
 **Body:**
 
 Hi {{contact.first_name}},
 
-The Founders offer closes on {{cpn_dateend_founder50}}. After that, new plans are at the standard price.
+The Founders offer closes on {{cpn_dateend_founder40}}. After that, new plans are at the standard price.
 
-If you join before then, your subscription stays at 50% off for life. The coupon works on every plan, so you can choose the plan that suits you.
+If you join before then, your subscription stays at 40% off for life. The coupon works on every paid plan, so you can choose the plan that suits you.
 
-Enter FOUNDER50 at the checkout. The [Pricing](https://{{domain}}/pricing/) page lists what each plan includes.
+Enter FOUNDER40 at the checkout. The [Pricing](https://{{domain}}/pricing/) page lists what each plan includes.
 
 Your Botter Support Team
 
 **Notes**
 - States the closing date as a fact and nothing more. No countdown and no pressure wording.
-- The closing date is never typed. `{{cpn_dateend_founder50}}` reads the end date of the FOUNDER50 coupon (UTC end date minus five hours, so the US Eastern day) and gives "30 November". It gives "a date to be confirmed" when the coupon has no end date. The same tag format works for any coupon: `{{cpn_dateend_COUPONCODE}}`.
+- The closing date is never typed. `{{cpn_dateend_founder40}}` reads the end date of the FOUNDER40 coupon (UTC end date minus five hours, so the US Eastern day) and gives "30 November". It gives "a date to be confirmed" when the coupon has no end date. The same tag format works for any coupon: `{{cpn_dateend_COUPONCODE}}`.
 - Send once about three days before the close. Do not send a third email. Contacts who join are excluded by the Customer tag. Contacts on the FND2 sequence (tag Src Founders Page) receive FB2 as well and not FB1.
 - Automation: none. Send once as a campaign. When the offer closes stop using both emails and remove the Founders band from the Home page and Pricing page.

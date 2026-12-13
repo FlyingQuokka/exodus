@@ -29,7 +29,7 @@ How to read the tags. **[beta]** means the feature is built during the closed be
 | Complaint about GPTs | What Botterverse offers |
 |---|---|
 | Months of work suddenly blocked | An importer that moves an existing bot's instructions and files in |
-| No ownership | Export of your bots and your data **[beta]** |
+| No ownership | Export of your bots and your data |
 | Dependent on one company | Four AI model families to choose from |
 | No visibility into your users | Analytics on every bot |
 | Carries someone else's branding | Your own bot style and a removable powered-by tag from the Pro plan |
@@ -54,7 +54,7 @@ A small group of internet marketers (IMers). Release 1 is for them to judge whet
 
 | Audience | What they want | Where they enter |
 |---|---|---|
-| Bot builders who lost or fear losing a platform | A safe home they own and can leave with their data | Apprentice at $5 a month or Novice at $47 |
+| Bot builders who lost or fear losing a platform | A safe home they own and can leave with their data | Apprentice at $5 a month or Novice at $37 |
 | Sellers who want to charge for a bot | A one-time paywall and a way to be paid | Novice and above |
 | Creators who trade bots in the PLR style | To flip or resell a bot and build a reputation | Bot Market selling from Pro |
 | Deep-pocketed solo marketers | A/B testing and advanced analytics | Master |
@@ -147,7 +147,7 @@ Each line gives the feature then the benefit to the member.
 - **Promo codes** that add bonus boosts. Benefit: easy to give boosts away.
 - **Monthly or annual billing** with plan changes up or down through a prorated checkout. Benefit: you can move as you grow.
 - **Cancel with one click and keep your plan to the end of the period you paid for.** Benefit: no lock-in.
-- **Data export [beta].** Benefit: your bots and conversations can leave with you. A member requests it on Settings and downloads a zip when it is ready. It holds:
+- **Data export (live, confirmed by the owner on 10 December 2026).** Benefit: your bots and conversations can leave with you. A member requests it on Settings and downloads a zip when it is ready. It holds:
 
 | File | What it holds |
 |---|---|
@@ -186,7 +186,7 @@ All prices are in **US dollars** and are charged monthly or annually. There is *
 | Plan | Monthly | Annual | Bots | Included boosts each month |
 |---|---|---|---|---|
 | Apprentice Botter | $5 | $50 | 1 | 300 |
-| Novice Botter | $47 | $470 | 5 | 2,000 |
+| Novice Botter | $37 | $370 | 5 | 2,000 |
 | Expert Botter | $97 | $970 | 20 | 5,000 |
 | Pro Botter | $197 | $1,970 | Unlimited | 12,000 |
 | Master Botter | $297 | $2,970 | Unlimited | 20,000 |
@@ -284,7 +284,7 @@ Worked on listed monthly prices with no discount (illustration only and not an e
 | Referred member's plan | First payment (50%) | Each later payment (20%) |
 |---|---|---|
 | Apprentice $5 | $2.50 | $1.00 |
-| Novice $47 | $23.50 | $9.40 |
+| Novice $37 | $18.50 | $7.40 |
 | Expert $97 | $48.50 | $19.40 |
 | Pro $197 | $98.50 | $39.40 |
 | Master $297 | $148.50 | $59.40 |
@@ -453,7 +453,6 @@ Both font pairs load from Google Fonts. Pink and cyan are the two brand accents.
 **Being built during the beta [beta]**
 
 - Commission import, review and payment for affiliates
-- Export of a member's data
 - Conversation insights
 - Closing an account (the beta has no closures)
 - Retention clean-ups and some email notices
@@ -495,7 +494,6 @@ Do not promise anything from the last two lists.
 - Say "free trial" or "free plan". There is none.
 - Say "unlimited" except where the plan table says so (bots from Pro).
 - Say commission is being paid until the owner confirms the import is built.
-- Say data export exists until it does.
 - Say "money-back guarantee" about Botterverse plans.
 - Name individual vendors or compare with named competitors.
 - Say Botterverse is affiliated with OpenAI. It is not. Mention custom GPTs only as a plain description of what changed.

@@ -49,9 +49,9 @@ def main():
         wait('O04-w2', 23, 'hours'), email('O04-02'),
         wait('O04-w3', 2, 'days'), email('O04-03'),
     ], run_multiple=True, publish=True)
-    funnel('stop-leads-customer.json', 'STOP Leads - Customer', {'type': 'tag_applied', 'tags': ['Customer']}, [
-        {'key': 'STOP-cancel', 'do': 'cancel', 'automations': ['O01 Pre-launch nurture', 'O03 Public launch', 'O04 Cart abandonment'],
-         'note': 'A buyer leaves the lead sequences.'},
+    funnel('stop-leads-customer.json', 'STOP Leads - Customer', {'type': 'tag_applied', 'tags': ['Customer', 'Free Member']}, [
+        {'key': 'STOP-cancel', 'do': 'cancel', 'automations': ['O01 Pre-launch nurture', 'O03 Public launch', 'O04 Cart abandonment', 'FND2 Founders page list'],
+         'note': 'A buyer or a free member leaves the lead sequences.'},
     ], run_multiple=True)
     funnel('fnd1-founders.json', 'FND1 Founders coupon', {'type': 'tag_applied', 'tags': ['Founder']}, [email('FND1')])
 
@@ -59,6 +59,10 @@ def main():
         {'title': 'FB1 Founders offer is open', 'email': 'FB1', 'include': 'Lead',
          'exclude': ['Customer', 'Founder', 'Upgrade Active', 'Welcome Active']},
         {'title': 'FB2 Founders offer closes soon', 'email': 'FB2', 'include': 'Lead',
+         'exclude': ['Customer', 'Founder', 'Upgrade Active', 'Welcome Active']},
+        {'title': 'FB1 Founders offer is open (free members)', 'email': 'FB1', 'include': 'Free Member',
+         'exclude': ['Customer', 'Founder', 'Upgrade Active', 'Welcome Active']},
+        {'title': 'FB2 Founders offer closes soon (free members)', 'email': 'FB2', 'include': 'Free Member',
          'exclude': ['Customer', 'Founder', 'Upgrade Active', 'Welcome Active']},
     ])
     dump(os.path.join(DATA, 'settings.json'), {'fluentcrm_experimental': {'abandoned_cart': 'yes'}})

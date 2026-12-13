@@ -296,7 +296,7 @@ Your Botter Support Team
 
 Hi {{order.customer.first_name}},
 
-Thanks for your payment. Here's your receipt.
+Thanks for your order. Here's your receipt.
 
 {{order.items_table}}
 

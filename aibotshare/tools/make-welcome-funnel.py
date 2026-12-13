@@ -70,7 +70,7 @@ def wait(day):
 
 def main():
     steps = [
-        {'key': 'A0-tags-on', 'do': 'add_tag', 'tags': ['Welcome Active', 'Customer'], 'note': 'Start of the welcome track.'},
+        {'key': 'A0-tags-on', 'do': 'add_tag', 'tags': ['Welcome Active'], 'note': 'Start of the welcome track.'},
         {'key': 'A0-lead-off', 'do': 'remove_tag', 'tags': ['Lead']},
         {'key': 'S01', 'do': 'email', 'email': 'S01', 'note': 'Day 1. Welcome. Sent at once.'},
         {'key': 'A0-wait-T1', 'do': 'wait', 'amount': 5, 'unit': 'minutes'},

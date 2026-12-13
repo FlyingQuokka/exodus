@@ -45,3 +45,14 @@ add_action('init', function () {
         ]);
     }
 });
+
+/**
+ * llms.txt lists each page with the page excerpt, which these pages do not have. Use the Yoast meta
+ * description instead so AI tools see what each page is for.
+ */
+add_filter('wpseo_llmstxt_link_description', function ($description, $post_id) {
+    if ($description !== '') {
+        return $description;
+    }
+    return (string) get_post_meta((int) $post_id, '_yoast_wpseo_metadesc', true);
+}, 10, 2);

@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Make your Botter card | Botterverse</title>
+<style>
+@font-face{font-family:"Baloo 2";src:url("fonts/btv-baloo-2.woff2") format("woff2");font-weight:400 800;font-display:swap}
+@font-face{font-family:"Nunito Sans";src:url("fonts/btv-nunito-sans.woff2") format("woff2");font-weight:200 900;font-display:swap}
+*{box-sizing:border-box}
+body{margin:0;background:#f8f7ff;color:#282637;font-family:"Nunito Sans",system-ui,sans-serif;line-height:1.5}
+.wrap{max-width:980px;margin:0 auto;padding:32px 20px 56px;display:grid;gap:28px;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}
+@media(max-width:760px){.wrap{grid-template-columns:1fr}}
+h1{font-family:"Baloo 2",sans-serif;font-weight:800;font-size:2rem;line-height:1.1;margin:0 0 8px}
+p.lead{margin:0 0 20px;color:#4f4d5f}
+label{display:block;font-weight:800;margin:14px 0 6px}
+input[type=text],select,input[type=date]{width:100%;font:inherit;padding:12px 14px;border:2px solid #ebedfc;border-radius:14px;background:#fff;color:#282637}
+input:focus,select:focus{outline:3px solid #dc8fd5;border-color:#dc8fd5}
+.row{display:flex;gap:10px;align-items:center;margin-top:14px}
+.row label{margin:0;font-weight:700}
+button{font:inherit;font-weight:800;font-size:1.1rem;color:#fff;background:#984f92;border:0;border-radius:999px;padding:14px 26px;cursor:pointer;margin-top:22px}
+button:hover{background:#7f3f79}
+.note{font-size:.85rem;color:#6a6880;margin-top:14px}
+.preview{background:#fff;border-radius:22px;padding:14px;box-shadow:0 8px 30px rgba(40,38,55,.08);align-self:start}
+canvas{width:100%;height:auto;border-radius:14px;display:block}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div>
+    <h1>Make your Botter card</h1>
+    <p class="lead">Pick your handle and your rank. Download the card. Post it and tag the verse.</p>
+    <label for="handle">Your Botter handle</label>
+    <input type="text" id="handle" maxlength="24" placeholder="yourname" autocomplete="off">
+    <label for="rank">Your rank</label>
+    <select id="rank">
+      <option>Apprentice</option><option>Novice</option><option>Expert</option><option>Pro</option><option>Master</option>
+    </select>
+    <label for="size">Shape</label>
+    <select id="size">
+      <option value="1080x1080">Square for posts</option>
+      <option value="1080x1920">Tall for stories</option>
+    </select>
+    <label for="joined">Date you joined</label>
+    <input type="date" id="joined">
+    <div class="row"><input type="checkbox" id="founding"><label for="founding">Founding Botter (joined during the Founders offer)</label></div>
+    <button id="dl" type="button">Download my card</button>
+    <p class="note">Everything happens in your browser. Nothing is uploaded.</p>
+  </div>
+  <div class="preview"><canvas id="c" width="1080" height="1080"></canvas></div>
+</div>
+<script>
+(function(){
+var ICON='<svg xmlns="http://www.w3.org/2000/svg" viewBox="31.5 10.5 290 290" width="512" height="512" role="img" aria-label="Botterverse bot icon"><title>Botterverse bot icon (Purple Ring, transparent background)</title><defs><mask id="gap" maskUnits="userSpaceOnUse" x="-10" y="-10" width="100" height="100"><rect x="-10" y="-10" width="100" height="100" fill="#fff"/><g transform="rotate(-16 38 41)"><path d="M2 41 A36 11 0 0 0 74 41" fill="none" stroke="#000" stroke-width="9"/></g></mask></defs><g transform="translate(41.5 26.5) scale(3.5526)"><g transform="rotate(-16 38 41)"><ellipse cx="38" cy="41" rx="36" ry="11" fill="none" stroke="#984f92" stroke-width="4"/></g><g mask="url(#gap)"><g transform="translate(8 3)"><line x1="30" y1="12" x2="30" y2="5" stroke="#282637" stroke-width="3" stroke-linecap="round"/><circle cx="30" cy="4.5" r="4" fill="#00d1da"/><rect x="14" y="54" width="10" height="12" rx="5" fill="#984f92"/><rect x="36" y="54" width="10" height="12" rx="5" fill="#984f92"/><rect x="5" y="12" width="50" height="42" rx="17" fill="#dc8fd5"/><circle cx="21" cy="31" r="4.6" fill="#282637"/><circle cx="39" cy="31" r="4.6" fill="#282637"/><path d="M22 41 Q30 47 38 41" stroke="#282637" stroke-width="3" fill="none" stroke-linecap="round"/></g></g><g transform="rotate(-16 38 41)"><path d="M2 41 A36 11 0 0 0 74 41" fill="none" stroke="#984f92" stroke-width="4"/></g><circle cx="6" cy="18" r="2.6" fill="#00d1da"/><circle cx="71" cy="14" r="2" fill="#dc8fd5"/></g></svg>';
+var RANKS={Apprentice:'#dc8fd5',Novice:'#00d1da',Expert:'#a98bff',Pro:'#ffb86b',Master:'#ffd36e'};
+var $=function(i){return document.getElementById(i)};
+var cv=$('c'),ctx=cv.getContext('2d');
+var img=new Image();
+var imgReady=false;
+img.onload=function(){imgReady=true;draw()};
+img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(ICON);
+
+var MONTHS=['January','February','March','April','May','June','July','August','September','October','November','December'];
+function usDate(v){
+  var p=(v||'').split('-');
+  if(p.length!==3)return '';
+  return MONTHS[parseInt(p[1],10)-1]+' '+parseInt(p[2],10)+', '+p[0];
+}
+function today(){
+  var d=new Date();
+  var m=('0'+(d.getMonth()+1)).slice(-2),dd=('0'+d.getDate()).slice(-2);
+  return d.getFullYear()+'-'+m+'-'+dd;
+}
+function sp(px){if('letterSpacing' in ctx){ctx.letterSpacing=px+'px'}}
+function fit(text,maxW,start,weight,family){
+  var s=start;
+  do{ctx.font=weight+' '+s+'px '+family;s-=4}while(ctx.measureText(text).width>maxW&&s>24);
+  return s+4;
+}
+function rr(x,y,w,h,r){
+  ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);
+  ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath();
+}
+function star(cx,cy,r,col){
+  ctx.beginPath();
+  for(var i=0;i<10;i++){var a=-Math.PI/2+i*Math.PI/5,rad=i%2?r*.45:r;ctx.lineTo(cx+Math.cos(a)*rad,cy+Math.sin(a)*rad)}
+  ctx.closePath();ctx.fillStyle=col;ctx.fill();
+}
+function draw(){
+  var sz=$('size').value.split('x'),W=+sz[0],H=+sz[1];
+  cv.width=W;cv.height=H;
+  var handle=($('handle').value||'yourname').replace(/^@+/,'').replace(/\s+/g,'');
+  var rank=$('rank').value,col=RANKS[rank];
+  var founding=$('founding').checked;
+  var cx=W/2,top=(H-1080)/2;
+  // background
+  ctx.fillStyle='#282637';ctx.fillRect(0,0,W,H);
+  var g=ctx.createRadialGradient(cx,top+300,40,cx,top+300,760);
+  g.addColorStop(0,'rgba(220,143,213,.32)');g.addColorStop(1,'rgba(220,143,213,0)');
+  ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+  // rings
+  ctx.save();ctx.translate(cx,top+300);ctx.rotate(-16*Math.PI/180);
+  for(var i=0;i<5;i++){
+    ctx.beginPath();ctx.ellipse(0,0,330+i*120,100+i*36,0,0,Math.PI*2);
+    ctx.strokeStyle='rgba(220,143,213,'+(0.32-i*0.055)+')';ctx.lineWidth=4;ctx.stroke();
+  }
+  ctx.restore();
+  // bot
+  if(imgReady){ctx.drawImage(img,cx-150,top+70,300,300)}
+  // label
+  sp(10);ctx.textAlign='center';ctx.textBaseline='alphabetic';
+  ctx.font='800 34px "Nunito Sans",sans-serif';ctx.fillStyle='#dc8fd5';
+  ctx.fillText('BOTTER CARD',cx+5,top+430);
+  sp(0);
+  // handle
+  var txt='@'+handle;
+  var fs=fit(txt,880,150,800,'"Baloo 2",sans-serif');
+  ctx.font='800 '+fs+'px "Baloo 2",sans-serif';ctx.fillStyle='#ffffff';
+  ctx.fillText(txt,cx,top+430+fs*0.95);
+  var y=top+430+fs*0.95+40;
+  // rank pill
+  var pillTxt=rank.toUpperCase()+' BOTTER';
+  sp(4);ctx.font='800 50px "Baloo 2",sans-serif';
+  var pw=ctx.measureText(pillTxt).width+90;
+  rr(cx-pw/2,y,pw,90,45);ctx.fillStyle=col;ctx.fill();
+  ctx.fillStyle='#282637';ctx.fillText(pillTxt,cx+2,y+62);sp(0);
+  y+=90+55;
+  // sub lines
+  ctx.font='600 40px "Nunito Sans",sans-serif';ctx.fillStyle='#d6d4e6';
+  ctx.fillText('A Botter in the Botterverse',cx,y);
+  var dt=usDate($('joined').value);
+  if(dt){ctx.font='600 32px "Nunito Sans",sans-serif';ctx.fillStyle='#b4b1cc';ctx.fillText('Joined '+dt,cx,y+52)}
+  if(founding){
+    y+=125;
+    var ft='FOUNDING BOTTER';sp(5);ctx.font='800 34px "Baloo 2",sans-serif';
+    var fw=ctx.measureText(ft).width+110;
+    rr(cx-fw/2,y-44,fw,70,35);ctx.strokeStyle='#ffd36e';ctx.lineWidth=3;ctx.stroke();
+    star(cx-fw/2+42,y-9,17,'#ffd36e');
+    ctx.fillStyle='#ffd36e';ctx.fillText(ft,cx+28,y+4);sp(0);
+  }
+  // footer
+  var fy=top+1080-95;
+  ctx.font='800 46px "Baloo 2",sans-serif';ctx.fillStyle='#ffffff';
+  ctx.fillText('Move your bot to the verse.',cx,fy);
+  ctx.font='700 32px "Nunito Sans",sans-serif';ctx.fillStyle='#dc8fd5';
+  ctx.fillText('botterverse.com',cx,fy+50);
+}
+function start(){
+  var q=new URLSearchParams(location.search);
+  $('joined').value=q.get('d')||today();
+  if(q.get('h'))$('handle').value=q.get('h');
+  var r=q.get('r');if(r&&RANKS[r])$('rank').value=r;
+  if(q.get('f')==='1')$('founding').checked=true;
+  draw();
+}
+['handle','rank','size','joined','founding'].forEach(function(id){$(id).addEventListener('input',draw);$(id).addEventListener('change',draw)});
+$('dl').addEventListener('click',function(){
+  draw();
+  var a=document.createElement('a');
+  var h=($('handle').value||'botter').replace(/[^a-z0-9_-]/gi,'');
+  a.download='botter-card-'+h+'.png';a.href=cv.toDataURL('image/png');a.click();
+});
+var loads=['800 60px "Baloo 2"','600 30px "Nunito Sans"','800 30px "Nunito Sans"'].map(function(f){return document.fonts.load(f)});
+Promise.all(loads).then(start,start);
+start();
+})();
+</script>
+</body>
+</html>

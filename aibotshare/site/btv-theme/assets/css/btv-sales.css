@@ -79,6 +79,13 @@
 .sales table.plans tbody th { font-weight: 800; color: var(--text); white-space: nowrap; }
 .sales table.plans td.price { white-space: nowrap; font-weight: 700; color: var(--text); }
 .sales table.plans tr:last-child th, .sales table.plans tr:last-child td { border-bottom: 0; }
+/* comparison tables (getbotterverse v8): keep their columns and scroll sideways on phones */
+.sales table.compare { border-collapse: collapse; width: 100%; min-width: 540px; }
+.sales table.compare th, .sales table.compare td { padding: .7rem .7rem; text-align: left; vertical-align: top; border-bottom: 1px solid var(--border); color: var(--text-2); }
+.sales table.compare thead th { font-weight: 800; color: var(--text); background: var(--surface-alt); }
+.sales table.compare tbody th { font-weight: 800; color: var(--text); }
+.sales table.compare tr:last-child th, .sales table.compare tr:last-child td { border-bottom: 0; }
+.sales table.compare td.us { background: var(--accent-soft); color: var(--text); }
 .sales .accordion summary { font-family: var(--font-body); font-size: var(--base-size); }
 .sales .accordion .answer p { margin-bottom: .7em; }
 .sales .signoff { margin-top: 1.6rem; }
@@ -102,3 +109,17 @@
 .sales .v3 table.plans tbody th, .sales .v3 table.plans td { border-bottom: 0; padding: .15rem .9rem; }
 .sales .v3 table.plans td.price::after { content: " per month"; }
 }
+
+/* sales page v8: column widths (wider screens only, phones keep their own layout) */
+@media (min-width: 521px) {
+.sales #whole-shop table.compare, .sales #pricing table.plans { table-layout: fixed; }
+.sales #whole-shop table.compare thead th { width: 38%; }
+.sales #whole-shop table.compare thead th:first-child { width: 24%; }
+.sales #pricing table.plans thead th:nth-child(1) { width: 22%; }
+.sales #pricing table.plans thead th:nth-child(2) { width: 14%; }
+.sales #pricing table.plans thead th:nth-child(3), .sales #pricing table.plans thead th:nth-child(4) { width: 32%; }
+.sales #pricing table.plans tbody th { white-space: normal; }
+}
+
+/* the free plan has no "per month" after its price on phones */
+.sales .v3 table.plans td.price.free::after { content: none; }

@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Botterverse - You wrote every word of that bot. Now own it.</title>
+<meta name="description" content="Carry your custom GPT across before December 11. Keep your knowledge files. Share it, embed it and sell it. Founders pay 50% less for life.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito+Sans:wght@400;600;700;800&display=swap">
+<link rel="stylesheet" href="assets/botterverse-pages.css">
+<style>
+  /* Sales page rules only. */
+  .story p { font-size: 1.2rem; line-height: 1.7; color: var(--text-2); }
+  .story .line { font-family: var(--font-head); font-weight: 800; font-size: clamp(1.5rem, 3vw, 2rem); line-height: 1.2; color: var(--text); margin: 1.4rem 0; }
+  .story .quiet { font-size: 1.05rem; color: var(--muted); }
+  .question { font-family: var(--font-head); font-weight: 800; font-size: clamp(1.7rem, 4vw, 2.5rem); line-height: 1.15; color: var(--text); background: var(--accent-soft); border-radius: var(--r-card); padding: 1.6rem 1.8rem; margin: 1.8rem 0; }
+  .hero h1 { max-width: 14em; }
+  .hero-sub { font-size: 1.25rem; max-width: 36em; margin-bottom: 1.8rem; }
+  .test-card .num { display: inline-grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; background: var(--accent); color: var(--on-accent); font-family: var(--font-head); font-weight: 800; font-size: 1.3rem; margin-bottom: .8rem; }
+  .turn { font-family: var(--font-head); font-weight: 700; font-size: clamp(1.35rem, 2.6vw, 1.8rem); line-height: 1.3; color: var(--text); border-left: 6px solid var(--accent); padding: .4rem 0 .4rem 1.4rem; margin: 0 0 1.6rem; }
+  .botlist { list-style: none; counter-reset: bot; padding: 0; margin: 0 0 1.5rem; display: grid; gap: .9rem; }
+  .botlist li { counter-increment: bot; position: relative; background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-ctl); padding: 1rem 1.2rem 1rem 3.6rem; }
+  .botlist li::before { content: counter(bot); position: absolute; left: 1rem; top: .95rem; width: 1.9rem; height: 1.9rem; border-radius: 50%; display: grid; place-items: center; background: var(--panel); color: var(--accent-text); font-family: var(--font-head); font-weight: 800; }
+  .botlist strong { color: var(--text); font-family: var(--font-head); font-size: 1.1rem; }
+  .botlist li.big { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+  .botlist li.big::before { background: var(--accent); color: var(--on-accent); }
+  .botlist-lead { font-family: var(--font-head); font-weight: 800; font-size: 1.3rem; color: var(--text); margin: 2rem 0 .8rem; }
+  .callout { background: var(--ink); color: #f8f7ff; border-radius: var(--r-card); padding: 1.4rem 1.6rem; margin: 1.6rem 0; font-weight: 700; }
+  .callout strong { color: #fff; }
+  [data-theme="nightshift"] .callout { background: var(--surface-alt); border: 1px solid var(--border); }
+  .promise { font-family: var(--font-head); font-weight: 800; font-size: 1.5rem; line-height: 1.25; color: var(--text); margin: 1.2rem 0; }
+  .answer .pic { max-width: 380px; margin-top: .8rem; }
+  .earn-row { display: grid; gap: 1.2rem; }
+  .coupon { display: inline-block; font-family: var(--font-head); font-weight: 800; font-size: 1.4rem; letter-spacing: .08em; color: var(--text); background: var(--accent-soft); border: 2px dashed var(--accent-text); border-radius: var(--r-ctl); padding: .3rem .9rem; }
+  .table-wrap { overflow-x: auto; max-width: 100%; }
+  table.plans { min-width: 480px; }
+  table.plans td:last-child, table.plans th:last-child { text-align: left; }
+  .ps { font-size: 1.05rem; }
+</style>
+</head>
+<body>
+
+<div class="band">Founders offer: 50% off every plan for life. Enter FOUNDER50 at checkout. Closes December 11. <a href="founders.html">See the offer</a></div>
+
+<header class="site-header">
+  <div class="container">
+    <a class="logo" href="home.html" aria-label="Botterverse home"><img src="assets/logo.svg" alt="Botterverse"></a>
+    <nav class="nav" aria-label="Main">
+      <a href="pricing.html">Pricing</a>
+      <a href="how-it-works.html">How it works</a>
+      <a href="affiliates.html">Affiliates</a>
+      <a href="faq.html">FAQ</a>
+    </nav>
+    <div class="header-actions">
+      <a class="btn btn-ghost btn-small" href="https://lab.{{domain}}/login">Log in</a>
+      <a class="btn btn-primary btn-small" href="pricing.html">Take Me To The Botterverse</a>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container split">
+      <div>
+        <span class="eyebrow">For everyone who built a custom GPT</span>
+        <h1>You wrote every word of that bot. So why did it never feel like yours?</h1>
+        <p class="hero-sub">You built the bot. You only rented the ground. Carry it across to a place where you can take it with you and put it where you like and sell it. Custom GPTs are withdrawn on December 11. The Founders price closes the same day.</p>
+        <div class="btn-row"><a class="btn btn-primary" href="pricing.html">Take Me To The Botterverse</a></div>
+        <p class="hero-note">Plans from $5 per month. Half that for life with FOUNDER50 until December 11. No free plan.</p>
+      </div>
+      <div><div class="pic" data-pic="6" role="img" aria-label="A grey unplugged bot beside the slot where an old bot is imported"></div></div>
+    </div>
+  </section>
+
+  <!-- 1. The question -->
+  <section class="section section-alt">
+    <div class="narrow story">
+      <p>It is late and you have the bot open again.</p>
+      <p>Not to use it. To check it still answers.</p>
+      <p>It does. For now.</p>
+      <p>You wrote every instruction in it. You chose which files went in and which stayed out. You tested it until it sounded like you. You know its voice because it is your voice.</p>
+      <p class="line">On December 11 it is withdrawn.</p>
+      <p>That is the word that stings. Nobody can withdraw a thing you own.</p>
+      <p>So the question that turns up at 2am is not "where do I host it now". That is the forum question. The private one is this:</p>
+      <div class="question">Was any of it real? Did I build something or was I renting?</div>
+      <p>You went into this business so that what you made would be yours. A list. A product. A funnel that pays you and not a boss. Then the cleverest thing you made in years turned out to have a landlord.</p>
+      <p class="quiet">And if a small part of you felt relief when the date was announced you are not odd. You tested that bot before every send and held your breath. It always felt a bit rented. Now you know why.</p>
+    </div>
+  </section>
+
+  <!-- 2. You were right about bots -->
+  <section class="section">
+    <div class="narrow story">
+      <span class="eyebrow">You were right about bots</span>
+      <h2>The idea was never the problem. The ground was.</h2>
+      <p>The next thought is the cruel one. "I built on someone else's land again. I never learn."</p>
+      <p>Slow down and look at what is being withdrawn.</p>
+      <p>Think of a flat you rented and furnished. When the lease ends you lose the flat. You do not lose the furniture.</p>
+      <p>A bot is two things: the instructions and the files. You wrote the first. You made the second. The files are on your machine. The instructions are a copy and paste away for as long as you can still open the old bot.</p>
+      <p class="line">What goes on December 11 is the flat.</p>
+      <p>So you did build something. You built the bot. You rented the ground. Those were two separate decisions and only the second was the mistake.</p>
+      <p>You were right about bots. Right that a bot which knows your material beats a PDF. Right that people would rather ask than read. Right early.</p>
+    </div>
+  </section>
+
+  <!-- 3. The test for owning -->
+  <section class="section section-alt">
+    <div class="container">
+      <div class="section-head center">
+        <span class="eyebrow">A test for owning</span>
+        <h2>You already run this test on everything you buy rights to.</h2>
+      </div>
+      <div class="grid grid-3">
+        <div class="card test-card"><span class="num">1</span><h3>Can I take it with me?</h3></div>
+        <div class="card test-card"><span class="num">2</span><h3>Can I put it where I like?</h3></div>
+        <div class="card test-card"><span class="num">3</span><h3>Can I sell it?</h3></div>
+      </div>
+      <div class="narrow center" style="margin-top:2rem">
+        <p>A PLR pack passes all three. So does a domain. A rented flat fails all three however nicely you decorate it.</p>
+        <p>Run the test on the bot you have now. You do not need us to tell you the answer.</p>
+        <p class="promise">Then run it on this.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. The turn -->
+  <section class="section">
+    <div class="container">
+      <div class="narrow">
+        <p class="turn">Botterverse bots go further than normal prompts, because they can hold knowledge files and be shared, embedded or sold. That makes the support and coaching bots near the end of this list possible.</p>
+        <p>Read that sentence again with the test in mind.</p>
+        <p><strong>Hold knowledge files.</strong> The bot answers from your material. Your product guide. Your price list. Your workbook. PDF, Word, text, Markdown or CSV.</p>
+        <p><strong>Shared and embedded.</strong> It has a link. It sits on your own web page. You put it where you like.</p>
+        <p><strong>Sold.</strong> Access to it behind a paywall. Or the bot itself with rights.</p>
+        <p>A prompt is a paragraph. It holds nothing of yours and it has nowhere to stand. Put your files in it and a link on the front and it stops being a prompt. It is a product.</p>
+      </div>
+      <div class="grid grid-2" style="margin-top:2rem">
+        <div class="pic" data-pic="2" role="img" aria-label="A bot reading its brief"></div>
+        <div class="pic" data-pic="3" role="img" aria-label="File tiles feeding a bot"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. What a bot like that can be -->
+  <section class="section section-alt">
+    <div class="narrow">
+      <div class="section-head">
+        <span class="eyebrow">What a bot like that can be</span>
+        <h2>The list starts small on purpose.</h2>
+      </div>
+      <ol class="botlist">
+        <li><strong>The FAQ bot.</strong> Your sales page has an FAQ section nobody reads. Load a bot with the offer details and paste it into the page. The prospect asks the one question that was about to send them away.</li>
+        <li><strong>The lead bot.</strong> Give away a small useful bot and leave <em>Require visitors to sign up</em> switched on. Now you know who is chatting. On Pro the CRM connector passes those who agree to share their details to your CRM.</li>
+        <li><strong>The affiliate's product bot.</strong> You promote an offer. A free bot that answers questions about it does the pre-selling a bridge page cannot.</li>
+        <li><strong>The bonus bot.</strong> Your next launch needs a bonus. A PDF waits to be read. A bot loaded with the method does something the moment the buyer opens it.</li>
+        <li><strong>The paid companion.</strong> Your course has a workbook. Put it in a bot and sell access once with a message cap and a top-up for the keen ones. That starts at Novice.</li>
+        <li><strong>The PLR bot.</strong> Build it once and list it by Multi-sell with PLR. The buyer can rename it and rewrite it and sell it on under their own name. You know this deal. It is the one you already do with info products. That starts at Pro.</li>
+      </ol>
+      <p class="botlist-lead">Now the two a prompt can never be.</p>
+      <ol class="botlist" start="7" style="counter-reset: bot 6">
+        <li class="big"><strong>The support bot.</strong> It is 2am where your customer is. They cannot find the download link. They want to know whether the upgrade includes the templates. Your support bot holds the product guide and the price list so it answers from your own words. Tell it in the instructions what to say when it does not know and it says that.</li>
+        <li class="big"><strong>The coaching bot.</strong> Your client is stuck on a Tuesday night four days from the next call. The coaching bot holds your workbook and your method. It asks what they have done so far and gives one clear next step in your tone. When the question is beyond it the bot tells them to book the call.</li>
+      </ol>
+      <p>Those two are only possible because the bot holds your files and stands where your customers already are. A prompt holds nothing and stands nowhere.</p>
+    </div>
+  </section>
+
+  <!-- 6. Carrying it across -->
+  <section class="section">
+    <div class="container">
+      <div class="section-head center">
+        <span class="eyebrow">Carrying it across</span>
+        <h2>You do not rebuild a bookshelf when you move house. You carry the books.</h2>
+      </div>
+      <div class="narrow">
+        <ol class="steps">
+          <li><strong>Paste.</strong> Open Import A Bot and paste the instructions from the old bot.</li>
+          <li><strong>Add the files.</strong> Drop in the same knowledge files. Several at once is fine.</li>
+          <li><strong>Check and create.</strong> The importer suggests a name and a description and a category and conversation starters from your instructions. Edit any of them and press Create Bot.</li>
+        </ol>
+        <p style="margin-top:1.4rem">That is the move. And because you have been burned:</p>
+        <ul class="ticks">
+          <li>The importer does not connect to any other account. You paste. It reads.</li>
+          <li>Importing uses no credits. Nothing is saved until the last step.</li>
+          <li>Anything that could not be carried across is listed under Not Carried Across. No silent gaps.</li>
+        </ul>
+        <p>The new bot opens as Personal, which means private. Chat with it in Preview. When it sounds right make it Public. Every bot is checked before it goes Public. Then copy the link.</p>
+        <div class="callout">One thing has a clock on it. Copy your instructions out while the old bot is still there to open.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. Run the test here -->
+  <section class="section section-alt">
+    <div class="container">
+      <div class="section-head center">
+        <span class="eyebrow">Now run the test here</span>
+        <h2>Take it. Place it. Sell it.</h2>
+      </div>
+      <div class="grid grid-3">
+        <article class="card">
+          <h3>Can I take it with me?</h3>
+          <p>A door that opens from the inside is a room. A door that only opens from the outside is a cell.</p>
+          <p><strong>Data Export</strong> is the handle on the inside. It is in Settings. Press it at any time and you receive a zip of the bots you built with their instructions and their knowledge files plus your conversations and your sales and earnings history. Nobody has to approve it.</p>
+        </article>
+        <article class="card">
+          <h3>Can I put it where I like?</h3>
+          <p>The bot does not live on your domain and we will not pretend it does. It has a share link that starts with your username. One snippet puts it on your own web page.</p>
+          <p>A free bot can chat right there in the page. A paid bot shows a button that opens the bot's own page where the buyer pays and chats.</p>
+          <div class="pic" data-pic="4" role="img" aria-label="Pasting a snippet into a web page"></div>
+        </article>
+        <article class="card">
+          <h3>Can I sell it?</h3>
+          <p>Yes. The next section shows how.</p>
+          <p>First the other things an owner expects.</p>
+        </article>
+      </div>
+      <div class="grid grid-3" style="margin-top:1.4rem">
+        <article class="card card-flat">
+          <h3>You hold the remote</h3>
+          <p>Pause it. Make it Personal or Public. Change the price. Your call when you like.</p>
+          <div class="pic" data-pic="1" role="img" aria-label="A remote control for your bots"></div>
+        </article>
+        <article class="card card-flat">
+          <h3>You choose the engine</h3>
+          <p>Each bot runs on a model you pick from four families: Claude and GPT and Gemini and Grok. Change it when you like.</p>
+          <div class="pic" data-pic="7" role="img" aria-label="A dial for choosing the model"></div>
+        </article>
+        <article class="card card-flat">
+          <h3>You can stop paying</h3>
+          <p>Cancel any time. A monthly plan runs to the end of the period you paid for and nothing more is charged. An annual plan ends at the end of the current month and each whole month left after it is refunded. Your account stays open and your bots are paused with their data kept.</p>
+        </article>
+      </div>
+      <div class="narrow" style="margin-top:2rem">
+        <p>Here is what we will not say. We will not say Botterverse never changes or that nothing can go wrong. You have heard that before.</p>
+        <p class="promise">The promise is smaller and you can check it on your first day: you can always leave with your work.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. How a bot earns -->
+  <section class="section">
+    <div class="container">
+      <div class="split">
+        <div>
+          <span class="eyebrow">How a bot earns</span>
+          <h2>First the honest part.</h2>
+          <p>A bot nobody wants earns nothing here too. We promise no income. What we can show you is the machinery.</p>
+          <div class="earn-row">
+            <div class="notice"><strong>Sell access (from Novice).</strong> Put a paywall on the bot. The buyer pays once. You set the price. You can add a message cap and top-up packs for more messages and a money-back guarantee of 7 or 14 days.</div>
+            <div class="notice"><strong>Sell the bot (from Pro).</strong> List it on the Bot Market where members buy and sell bots with each other.<br><strong>Transfer:</strong> ownership moves to the buyer and it sells once.<br><strong>Multi-sell:</strong> each buyer receives a copy under the licence you choose: Personal use or Resell rights or Master resell rights or PLR.<br>You can put an affiliate share on a listing so other members promote it for you.</div>
+            <div class="notice"><strong>Refer (from Novice).</strong> The affiliate programme pays 50% of a referred member's first payment and 20% of every payment after.</div>
+          </div>
+          <p class="small" style="margin-top:1rem">Selling and commissions need you to live in a country Stripe can pay.</p>
+          <p><strong>The fee.</strong> 5% on Apprentice to Expert. 3.5% on Pro and Master. Of the price after tax plus 30 cents. That is the whole formula. The listing form shows you the fee and what you receive before you press Submit.</p>
+        </div>
+        <div><div class="pic" data-pic="5" role="img" aria-label="A price ticket and a message meter with a guarantee"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. If people are still using the old bot -->
+  <section class="section section-alt">
+    <div class="narrow story">
+      <span class="eyebrow">If people are still using the old bot</span>
+      <h2>The hard email was always the one with no link in it.</h2>
+      <p class="quiet">This part is only for you if someone paid for your bot or leans on it.</p>
+      <p>There may be an email you keep not writing. You have not written it because until now it had no second paragraph.</p>
+      <p>Here is the second paragraph. Import the bot. Test it. Make it Public. Copy the share link.</p>
+      <p>Then the email is three lines. The bot has moved. Here is the new link. It runs on the same instructions and the same material.</p>
+      <p>Two practical points. Switch off Require visitors to sign up and the link opens straight into the chat. Their chats use your credits so set the daily credit limit on that bot.</p>
+    </div>
+  </section>
+
+  <!-- 10. The worries -->
+  <section class="section">
+    <div class="container">
+      <div class="section-head center">
+        <span class="eyebrow">The worries said out loud</span>
+        <h2>Ask the awkward questions now.</h2>
+      </div>
+      <div class="narrow accordion">
+        <details open><summary>What if you change the rules on me too?</summary><div class="answer"><p>We might change things. Every platform does. So do not take a promise. Take the exits: a data export of your bots with their instructions and files at any time and a choice of four model families and a plan you can cancel.</p></div></details>
+        <details><summary>I do not have time to rebuild.</summary><div class="answer"><p>You are not rebuilding. Paste the instructions. Add the files. The importer lists anything it could not carry across.</p></div></details>
+        <details><summary>Will it answer the same as my old one?</summary><div class="answer"><p>We will not promise word for word. It runs on your instructions and your files and you choose the model. Chat with it in Preview before anyone else sees it.</p></div></details>
+        <details><summary>Is there a free plan or a trial?</summary><div class="answer"><p>No. Neither. The lowest plan is $5 per month and you can cancel it.</p></div></details>
+        <details><summary>What does it cost me to run?</summary><div class="answer"><p>Every message a bot sends uses your credits. That includes your visitors' chats. Each plan includes credits every month. If you need more you buy boosts: a Botter Booster Pack is a set number of credits in one payment. A message cap on a paid bot and a daily credit limit on a free one keep the spend in your hands.</p><div class="pic" data-pic="10" role="img" aria-label="A boost tank and tap"></div></div></details>
+        <details><summary>Will the bot live on my domain?</summary><div class="answer"><p>No. It has a share link and it embeds on your page with one snippet.</p></div></details>
+        <details><summary>Can I sell on the $5 plan?</summary><div class="answer"><p>No. The paywall starts at Novice. Selling on the Bot Market starts at Pro.</p></div></details>
+        <details><summary>Is anyone buying on the Bot Market?</summary><div class="answer"><p>It is for members only. Members buy and sell bots with each other. It is not a store for the public and we will not quote you numbers. The route that depends on nobody else is the one you already know: your list and your page and your link and a paywall.</p></div></details>
+        <details><summary>What is the Certified seal?</summary><div class="answer"><p>Every Public bot carries a Certified by Botterverse seal. It opens a page that shows where the bot comes from and what its owner declared. It does not claim the bot is accurate.</p><div class="pic" data-pic="9" role="img" aria-label="The Certified by Botterverse card"></div></div></details>
+      </div>
+    </div>
+  </section>
+
+  <!-- 11. December 11 -->
+  <section class="section section-alt" id="december-11">
+    <div class="container">
+      <div class="section-head center">
+        <span class="eyebrow">December 11</span>
+        <h2>Two things happen on December 11. Neither is a marketing date.</h2>
+      </div>
+      <div class="grid grid-2">
+        <div class="card"><span class="icon-dot">1</span><h3>Custom GPTs are withdrawn.</h3><p>The bot you built stops answering where it lives now.</p></div>
+        <div class="card"><span class="icon-dot">2</span><h3>The Founders offer closes.</h3><p>Until then the code <span class="coupon">FOUNDER50</span> takes 50% off every plan for life.</p></div>
+      </div>
+      <div class="narrow" style="margin-top:2rem">
+        <p>For life means for as long as your plan runs. If the plan ends after December 11 the code is no longer there to bring the price back.</p>
+        <p>Someone in your group has already moved. You saw the post. You do not need to be first. You need to be across.</p>
+      </div>
+      <h3 class="center" style="margin-top:2rem">Which plan does what</h3>
+      <div class="table-wrap">
+        <table class="compare plans">
+          <thead><tr><th scope="col">Plan</th><th scope="col">Per month</th><th scope="col">Choose it to</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Apprentice</th><td>$5</td><td>Carry the bot across. Share it by link. Embed it on your page.</td></tr>
+            <tr><th scope="row">Novice</th><td>$47</td><td>Sell access with the paywall. Join the affiliate programme. Use every model.</td></tr>
+            <tr><th scope="row">Expert</th><td>$97</td><td>Run more bots with larger included credits and deeper analytics.</td></tr>
+            <tr><th scope="row">Pro</th><td>$197</td><td>Sell bots on the Bot Market. Pay the lower 3.5% fee. Add the CRM connector and priority support.</td></tr>
+            <tr><th scope="row">Master</th><td>$297</td><td>Add A/B tests and advanced analytics.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="small center" style="margin-top:1rem">A year costs ten months' price. Founders take 50% off every plan for life. Prices are in US dollars. There is no free plan and no free trial.</p>
+      <div class="btn-row" style="justify-content:center;margin-top:1.4rem"><a class="btn btn-primary" href="pricing.html">Claim the Founders price</a></div>
+    </div>
+  </section>
+
+  <!-- 12. The answer -->
+  <section class="section">
+    <div class="container">
+      <div class="cta-band">
+        <h2>Now put your name on the door.</h2>
+        <div class="narrow" style="text-align:left">
+          <p>On December 12 one of two things is true.</p>
+          <p>The bot you wrote is at a link that starts with your username. You can take it with you. It sits where you put it. You can sell it.</p>
+          <p>Or it is a text file you keep meaning to do something with.</p>
+          <p>You were never a tenant by nature. You make things and you sell them. That was true before any platform and it is true now.</p>
+          <p>So here is the answer to the 2am question. Yes. It was real. You wrote it.</p>
+        </div>
+        <div class="btn-row" style="justify-content:center"><a class="btn btn-primary" href="pricing.html">Take Me To The Botterverse</a></div>
+      </div>
+      <div class="narrow ps" style="margin-top:2rem">
+        <p><strong>P.S.</strong> If you want to see it work before you move everything, move one. Take the bot that matters most and paste its instructions and add its files and chat with it in Preview. If it is not right press Data Export and cancel. You can only do the pasting while the old bot is still there to open.</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <img src="assets/logo.svg" alt="Botterverse">
+        <p class="small">Build a bot. Share it. Sell access.</p>
+      </div>
+      <div><h4>Product</h4><ul><li><a href="pricing.html">Pricing</a></li><li><a href="how-it-works.html">How it works</a></li><li><a href="affiliates.html">Affiliates</a></li><li><a href="faq.html">FAQ</a></li></ul></div>
+      <div><h4>Help</h4><ul><li><a href="support.html">Support</a></li><li><a href="/docs/">Help centre</a></li><li><a href="feedback.html">Feedback</a></li><li><a href="/my-account/">Billing and invoices</a></li></ul></div>
+      <div><h4>Legal</h4><ul><li><a href="/terms-and-conditions/">Terms And Conditions</a></li><li><a href="/privacy-policy/">Privacy Policy</a></li><li><a href="/legal/">Legal</a></li></ul></div>
+    </div>
+    <div class="footer-note">Botterverse does not promise or guarantee any income. Results depend on your bot, your audience and your effort.</div>
+  </div>
+</footer>
+
+<script src="assets/pictures.js"></script>
+</body>
+</html>

@@ -1,15 +1,23 @@
 {
   "slots": [
-    {"key": "top-of-page", "title": "Top of page", "banner": "founders-offer"}
+    {"key": "top-of-page", "title": "Top of page", "banner": "founders-offer-40"}
   ],
   "banners": [
     {
       "key": "founders-offer",
       "title": "Founders offer banner",
-      "active": true,
+      "active": false,
       "pages": "all",
       "ends": "2026-12-12 04:59:59",
       "html": "<div class=\"band\">Founders offer: 50% off every plan for life with code FOUNDER50. Closes on {{cpn_dateend_founder50}}. <a href=\"/founders/\">See the offer</a></div>"
+    },
+    {
+      "key": "founders-offer-40",
+      "title": "Founders offer banner (FOUNDER40)",
+      "active": true,
+      "pages": "all",
+      "ends": "2027-01-02 04:59:59",
+      "html": "<div class=\"band\">Founders offer: 40% off every paid plan for life with code FOUNDER40. Closes on {{cpn_dateend_founder40}}. <a href=\"/founders/\">See the offer</a></div>"
     }
   ]
 }

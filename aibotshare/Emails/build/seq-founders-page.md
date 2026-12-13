@@ -6,8 +6,8 @@ One combined track for people who join the list from the form on the Founders of
 
 Shared notes:
 - Sender is Botterverse. Prefix `[Botterverse]` on every email.
-- The closing date is never typed in an email. `{{cpn_dateend_founder50}}` reads the end date of the FOUNDER50 coupon (UTC end date minus five hours, so the US Eastern day) and gives "30 November". It gives "a date to be confirmed" when the coupon has no end date. The same tag format works for any coupon: `{{cpn_dateend_COUPONCODE}}`.
-- The offer facts follow the Founders offer page. 50% off for life. The coupon FOUNDER50 works on every plan and on monthly and annual billing. No price figures and no income claims.
+- The closing date is never typed in an email. `{{cpn_dateend_founder40}}` reads the end date of the FOUNDER40 coupon (UTC end date minus five hours, so the US Eastern day) and gives "30 November". It gives "a date to be confirmed" when the coupon has no end date. The same tag format works for any coupon: `{{cpn_dateend_COUPONCODE}}`.
+- The offer facts follow the Founders offer page. 40% off for life. The coupon FOUNDER40 works on every plan and on monthly and annual billing. No price figures and no income claims.
 - Nobody in this sequence is a member yet.
 
 ## Loop map
@@ -32,11 +32,11 @@ Shared notes:
 
 Hi {{contact.first_name}},
 
-Thanks for joining the list. We'll email you before the Founders offer closes on {{cpn_dateend_founder50}}.
+Thanks for joining the list. We'll email you before the Founders offer closes on {{cpn_dateend_founder40}}.
 
-Here is the offer in short. Every plan is 50% off for life while the offer runs. Join as a Founder and your subscription stays at 50% off for life.
+Here is the offer in short. Every paid plan is 40% off for life while the offer runs. Join as a Founder and your subscription stays at 40% off for life.
 
-The coupon works on every plan. Enter FOUNDER50 at the checkout when you choose a plan.
+The coupon works on every paid plan. Enter FOUNDER40 at the checkout when you choose a plan.
 
 The [Founders offer](https://{{domain}}/founders/) page has the details. The [Pricing](https://{{domain}}/pricing/) page lists what each plan includes.
 
@@ -58,7 +58,7 @@ Hi {{contact.first_name}},
 
 Here is how the Founders coupon works.
 
-- FOUNDER50 works on all five plans.
+- FOUNDER40 works on all five plans.
 - It works on monthly and annual billing.
 - A Founder stays a Founder for life.
 

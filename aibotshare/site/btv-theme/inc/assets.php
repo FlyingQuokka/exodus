@@ -43,7 +43,7 @@ add_action('wp_enqueue_scripts', function () {
 
     // The home page and the pages redone in its style share the fonts and tokens in btv-base.css.
     // The home page has its own stylesheet. The other pages share btv-pages.css.
-    $restyled = ['pricing', 'faq', 'how-it-works', 'affiliates', 'support', 'feedback', 'bot-market', 'founders'];
+    $restyled = ['pricing', 'faq', 'how-it-works', 'affiliates', 'support', 'feedback', 'bot-market', 'founders', 'custom-gpt-retired', 'gemini-gems-to-skills'];
     $docs = is_post_type_archive('docs') || is_singular('docs') || is_tax(['doc_category', 'doc_tag', 'knowledge_base']);
     $legal = btv_legal_slugs();
     // A sales page is any page whose content is wrapped in .sales. It has its own stylesheet. The front page

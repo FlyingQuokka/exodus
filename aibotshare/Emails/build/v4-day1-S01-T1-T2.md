@@ -24,7 +24,7 @@ Congratulations on becoming our latest Botter. You can now build AI bots on the 
 
 **What you've received**
 
-Your plan includes a Botters Lab account, which is where you build, share and run your bots. It also includes credits every month. Credits pay for the messages your bots send, whether a visitor is chatting or you're testing.
+Your plan includes a Botters Lab account, which is where you build, share and run your bots. It also includes credits: a paid plan adds them every month and Apprentice Botter comes with 300. Credits pay for the messages your bots send, whether a visitor is chatting or you're testing.
 
 Unused included credits are reset at your next renewal or plan change. Credits you buy never expire. The [Pricing](https://{{domain}}/pricing/) page lists what each plan adds along with the limits.
 
@@ -166,7 +166,7 @@ Hi {{contact.first_name}},
 
 Your plan was bought with the Founders coupon, so you're a Founder. That stays with you for life.
 
-The coupon works on every plan and you don't need to enter it again. When you [change plan](https://lab.{{domain}}/billing), the checkout applies it for you.
+The coupon works on every paid plan and you don't need to enter it again. When you [change plan](https://lab.{{domain}}/billing), the checkout applies it for you.
 
 If you buy a new plan after your current one has ended, press Open the Customer Area on your Billing page first so you're signed in to your billing account. The checkout then applies it for you.
 

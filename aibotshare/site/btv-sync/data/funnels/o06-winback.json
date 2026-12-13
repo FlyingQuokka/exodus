@@ -10,6 +10,24 @@
  "publish": true,
  "steps": [
   {
+   "key": "O06-free",
+   "do": "condition",
+   "if": {
+    "match": "any",
+    "tags": [
+     "Free Member"
+    ]
+   },
+   "yes": [
+    {
+     "key": "O06-free-end",
+     "do": "end"
+    }
+   ],
+   "no": [],
+   "note": "A cancelled free plan gets no plan ended emails."
+  },
+  {
    "key": "O06-w2",
    "do": "wait",
    "amount": 2,

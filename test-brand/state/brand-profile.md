@@ -4,15 +4,15 @@
 
 ## Audience Concerns
 
-_(not yet filled in — set it on the dashboard under Settings → Brands)_
+_(not yet filled in)_
 
 ## Brand Voice
 
-_(not yet filled in — set it on the dashboard under Settings → Brands)_
+_(not yet filled in)_
 
 ## Core Offer
 
-_(not yet filled in — set it on the dashboard under Settings → Brands)_
+_(not yet filled in)_
 
 ## Product Facts
 
@@ -26,11 +26,11 @@ _(none on file)_
 
 ### Unaware / Problem-Aware
 
-_(not yet filled in — set it on the dashboard under Settings → Brands)_
+_(not yet filled in)_
 
 ### Solution-Aware / Product-Aware
 
-_(not yet filled in — set it on the dashboard under Settings → Brands)_
+_(not yet filled in)_
 
 <!-- exodus:auto-section-end — manual brand notes below survive `brand use` refreshes -->
 

@@ -15,7 +15,7 @@ Approachable and benefit-forward, not clinical or jargon-heavy. Leans on concret
 
 ## Core Offer
 
-_(not yet filled in — set it on the dashboard under Settings → Brands)_
+_(not yet filled in)_
 
 ## Product Facts
 

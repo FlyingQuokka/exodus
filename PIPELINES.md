@@ -15,11 +15,35 @@ In Claude Code you don't click buttons. You say **"exodus"** plus what you want 
 | exodus-template | Ad-Type Format Variations across 50 structured formats |
 | exodus-meme | Meme Ad Generator — recommend formats, one batched server-side run |
 | exodus-workflow | Run/build saved multi-node workflows, resolve inbox gate/repair parks, continue sessions, fire triggers, read banks + promote winners |
+| exodus-hooks | Read the Scout library of hook cards — composable filters, one-card detail, pattern matches, CSV export (read-only) |
+| exodus-video | Make a video ad from a script by running a saved video workflow — storyboard gate, pull every piece + manifest, cut it in whatever editor you use, upload, approve (admin-only) |
+| ugc-ads | UGC talking-to-camera ad scripts, no video ("write me a UGC script", "swipe this UGC ad") — the front door to ugc-swipe, ugc-template and ugc-write; calls the UGC bots on Genesis with your own GENESIS_API_KEY plus a provider key. A UGC video is exodus-video; ugc-preproduction runs the separate UGC video kit's sheet |
+| timeline-ad-factory | Animated timeline video ads ("Day 1... Week 2...") made on your own Kie.ai key, not on Exodus ("make me a timeline ad", "turn this winning ad into timeline ads"); a yes before each stage and a price before the video, but re-rendering a failed clip and the music spend without another yes. "exodus, make a skeleton timeline video" is exodus-video |
 | exodus-browse | View History and Surface the Right Run |
 | exodus-drive | Google Drive, Docs, Sheets via the Dashboard's OAuth |
 | exodus-winners | Mine your own Meta ad account for winners (needs the Meta Ads MCP) and import them into Exodus |
 
 ---
+
+## Method skills (Luke's thinking)
+
+Not pipelines. These run as a conversation and shape the thinking before a pipeline fires. Call one by name or describe the job.
+
+| Skill | Say things like |
+|-------|-----------------|
+| thinking-vs-build | (loads at session start) "let's think", "basic list", "just the outcomes" vs "build it", "let it rip" |
+| positioning-spiral | "who do we sell this to and what's the story", "are we positioned right" |
+| odf | "map the segments", "build personas from the comments", "aim this winner at a new segment" |
+| mechanism | "what's the mechanism", "which ingredient leads", "name the problem" |
+| find-competitors | "who's scaling in this niche", "build me a watch list" |
+| patterns-and-gaps | "what patterns do you see", "what are they doing that we aren't" |
+| anatomy-of-ads | "break this ad down", "tag these ads", "write me a brief" |
+| copy-instincts | "make this hit harder", "what's wrong with this ad", "find the big idea" |
+| bot-builder | "build me a bot that…", "turn this into a prompt", "make a node for the workflow" |
+| remember-that | "remember that", "never do that again", "lock that in" |
+| handoff | "handoff", "wrap up", "what did we do today", "handoff review" |
+
+They read `STANDARDS.md` (your taste, at the workspace root) before producing anything. `remember-that` adds to it mid-session; `handoff` proposes additions at the end and writes session files to `workflow/sessions/`.
 
 ## exodus-write (start here)
 
@@ -130,7 +154,8 @@ run options:
   --mode auto|manual|hybrid   Generation mode (default: auto)
   --render-mode images|prompts   prompts = skip render, return LLM prompts only (default: images)
   --aspect 1:1|9:16     Image aspect ratio (default: 1:1)
-  --model gpt-image-2|nano-banana-pro   Kie.ai model (default: gpt-image-2)
+  --model gpt-image-2.5|gpt-image-2.5-sunburst|gpt-image-2|nano-banana-pro|nano-banana-2-1
+                        Kie.ai model (default: gpt-image-2.5)
   --realism off|realistic   Realism enforcement (default: off)
   --quantities "slug:N,slug:N"   manual-mode per-type counts (e.g. "testimonial:3,hero:2")
   --pairings '<JSON>'   hybrid-mode host/modifier pairs: '[{"host":"testimonial","modifier":"hero"}]'
@@ -193,6 +218,67 @@ Representative commands:
   exodus session list | show | chat
   exodus bank list | show <key> | promote <key>
 Every workflow/session/bank verb takes --json — that output is the machine API.
+
+A video workflow whose Rig box points at a rig with saved format rules follows
+them — how many speakers the script may have, which checks run, how the cast is
+built. The start receipt and `workflow status` name the rulebook and its version;
+`video pull` writes the same facts into manifest.json. Every Rig box in the
+workflow has to point at the same saved rig, or the launch refuses and nothing
+is spent.
+```
+
+---
+
+## exodus-hooks
+
+**What it does:** Reads the Scout library — the brand's pool of hook cards captured from Instagram outliers. Filters compose, so one query answers "10×+, on-screen hooks, Spanish, under 14 days". Read-only; promoting a card is a dashboard act.
+
+```operator-guide
+Commands:
+  exodus hooks list [filters] [--limit n] [--json]      the filtered slice
+  exodus hooks show <ref> [--json]                      one full card
+  exodus hooks find-similar <ref> [--json]              cards sharing the hook pattern
+  exodus hooks explain-score <ref>                      the evidence behind the score
+  exodus hooks export --csv|--json [filters] [--out f]  the whole filtered corpus
+Filters (compose):
+  --min-score N · --lane relative|absolute|velocity|evergreen
+  --status unproven|corroborated|cross-validated|saturated|virgin-market
+  --lifecycle new|reviewed|promoted|tested|killed · --creator <handle>
+  --language xx · --market xx · --via paste|seed|expansion|spotter · --days N
+  --extract pending|complete|partial|failed|skipped · --has spoken|onscreen|caption
+  --pattern "text" · --limit N (default 50, max 200)
+<ref>: card id, Instagram shortcode, or post URL
+Returns: a table, --json data, or an exported CSV/JSON file
+```
+
+---
+
+## exodus-video
+
+**What it does:** Makes a video ad from a script, in pieces. You run a saved video workflow (`exodus workflow run <name> --input <field>=@script.txt`). The run stops for your cut only if its video node sets `finalWatch: true` (defaults to off — check with `exodus workflow export`, not `describe`), and video gates are approved with `exodus video approve`, not `workflow checkpoint approve`. The run writes the storyboard, draws a picture per scene, records the voice, renders a clip per scene and generates a music bed, then parks for a cut. The CLI pulls the pieces to a folder with a `manifest.json`; you cut them in whatever editor you use; the upload attaches the cut for approval. Admin-only.
+
+**Voices.** Two separate choices, both made when the run starts and both refused before the run is created if anything is wrong, so a mistake costs nothing. `--voices @voices.json` says WHICH ElevenLabs voice each speaker gets, keyed by the names the script uses (`HOST 1`) — the same file `exodus video voices <run> --from` reads at the review, so one file per brand serves both moments. `--voice-treatment` says HOW the voices are made: a name on its own for a way of working that plays a voice you picked, or a `voice-treatment.json` shaped `{"path": "...", "describe": {"HOST 1": "Dry, tired baritone."}}` for the ways where the video model speaks the CAST's lines itself in voices you WROTE. A written voice needs one description per speaker, and it cannot be changed at the storyboard review — that is what the `--voice-treatment` flag at launch is for. The two never combine: written voices plus `--voices` is refused, because those ElevenLabs voices would be paid for and never heard. A written voice covers the CAST's lines only: a narrated scene is still recorded by ElevenLabs on the member's own key, so a script with `NARRATOR:` turns still needs the key and still costs ElevenLabs money. Ways of working beyond the two shipped ones are switched on only on the test stack while they are being tried out.
+
+```operator-guide
+Start:
+  exodus workflow list / describe <name>                               find it and see what it needs
+  exodus workflow run <workflowId|name> --input <field>=@script.txt [--wait]   start it; --wait stops at the storyboard gate
+  exodus workflow run <workflowId|name> --input <field>=@script.txt --voices @voices.json   ... and give each speaker an ElevenLabs voice up front
+  exodus workflow run <workflowId|name> --input <field>=@script.txt --voice-treatment @voice-treatment.json   ... or have the video model speak voices you WROTE
+Then:
+  exodus video storyboard <runId> [--json]                             the scene cards
+  exodus video voices <runId> [--set <who>=<voiceId>] [--clear <who>] [--from <f>] [--json]  who speaks, with whose voice
+  exodus video approve <runId> [--json]                                approve the storyboard, or the uploaded cut
+  exodus video retry-frame <runId> --node <nodeId> --scene <n> [--note "<t>"] [--json]  redo one still at the pixel gate
+  exodus video broll <runId> [add --line <id> | move --scene <n> --line <id> | remove --scene <n>] [--note "<t>"] [--json]  direct a B-roll run's shots at the storyboard
+  exodus video status <runId> [--json]                                 the park and each scene's clip/voice/picture
+  exodus video pull <runId> --out <dir> [--json]                       every piece + manifest.json
+  exodus video retry-clip <runId> --scene <n> [--node <nodeId>] [--note "<t>"] [--json]  redo one clip at the final watch
+  exodus video revoice <runId> (--scene <n> | --all) [--node <nodeId>] [--json]  redo only the voice on finished clips; no new video
+  exodus video upload <runId> --file <cut.mp4> [--duration <s>] [--json]   attach the cut (MP4/MOV/WebM, 200 MB)
+Cut: your choice of tool — Exodus does not stitch or mix. One option ships with the skill:
+  node .claude/skills/exodus-video/scripts/first-cut.mjs <dir> [--skip n,m] [--no-music] [--out f]
+Returns: park lines with the exact next command (--wait ends on either video park, exit 0); pull writes files + manifest.json
 ```
 
 ---

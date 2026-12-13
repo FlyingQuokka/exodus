@@ -15,7 +15,7 @@ Grounded and specific rather than hype-driven — leans on facts (ingredient lis
 
 ## Core Offer
 
-_(not yet filled in — set it on the dashboard under Settings → Brands)_
+_(not yet filled in)_
 
 ## Product Facts
 

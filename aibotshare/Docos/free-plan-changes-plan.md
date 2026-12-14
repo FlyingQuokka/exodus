@@ -140,3 +140,11 @@ Edit the markdown sources in `Emails/build` as well as `emails.json`.
 - Terms, refund policy, Member's Guide, FAQ bot and marketing notes.
 - Ask the app agent: the purchase email says "Thanks for your purchase" and mentions changing a card.
 
+## Released to live, 14 December
+
+- Deploy repo commit `fa01386`. Database backup `~/backups/pre-freeplan-20261214.sql`.
+- The owner made the FluentCart changes. Then `tools/free-plan-feeds.php`, eight pages, the sync without `--publish`, eight help articles, `seo.json` and `llms.txt`.
+- `tools/build-docs.py` now handles a link to a heading in the same article.
+- Checked: pages return 200 with no $5, the free checkout asks for no address and no payment method. No order has been placed on live.
+- Left: the test order, the Member's Guide, the Founders share image and the FAQ bot.
+

@@ -55,6 +55,8 @@ def inline(s, here, slugs, problems):
         label, url = m.group(1), m.group(2).replace('&amp;', '&')
         if url.startswith(('http://', 'https://', 'mailto:', '/')):
             return '<a href="%s">%s</a>' % (esc(url), label)
+        if url.startswith('#'):  # a heading in the same article
+            return '<a href="%s">%s</a>' % (esc(url), label)
         target, _, frag = url.partition('#')
         full = os.path.normpath(os.path.join(os.path.dirname(here), target))
         slug = slugs.get(full)
@@ -100,7 +102,12 @@ def to_html(body, here, slugs, problems):
         if h:
             flush()
             n = len(h.group(1))
-            blocks.append('<h%d>%s</h%d>' % (n, inline(h.group(2).strip(), here, slugs, problems), n))
+            text = h.group(2).strip()
+            anchor = re.sub(r'[^a-z0-9]+', '-', text.lower()).strip('-')
+            inner = inline(text, here, slugs, problems)
+            if '](#%s)' % anchor in body:
+                inner = '<span id="%s">%s</span>' % (anchor, inner)
+            blocks.append('<h%d>%s</h%d>' % (n, inner, n))
             i += 1
         elif marker.match(line):
             flush()

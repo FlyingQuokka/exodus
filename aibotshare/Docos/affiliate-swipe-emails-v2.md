@@ -1,4 +1,4 @@
-# Affiliate swipe emails, evergreen set, draft 2 (25 November 2026)
+# Affiliate swipe emails, evergreen set, draft 2 (25 November 2026, updated 14 December 2026)
 
 Six emails for affiliates to adapt and send to their own lists. They replace the six emails in `affiliate-swipe-material-v1.md`, which followed the older rules (a disclosure line and no emotional angle) and used the old word for credits.
 
@@ -20,7 +20,7 @@ Hi [FIRST NAME],
 
 If you built a custom GPT and it has stopped working, what you built still has value. It needs a new home.
 
-From 11th December 2026 OpenAI you won't be able to create or publish new custom GPTs. The instructions you refined and the files you uploaded and the voice you gave it do not have to disappear with it.
+Custom GPTs were retired on 11th December 2026. The instructions you refined, the files you uploaded and the voice you gave it do not have to disappear with them.
 
 Botterverse is built for exactly this move. You paste your old instructions into Import a bot and upload your files. It opens as a bot you can edit. Importing uses no credits. At the end it lists anything that could not move across, so nothing is lost without you knowing.
 
@@ -48,7 +48,7 @@ Sell. Set a one-time price for access. Add a message cap with a top-up if you wa
 
 Every bot starts private, so nothing reaches anyone until you are happy with it and press Make Public.
 
-Plans from $5 a month.
+Start free, no card needed. Paid plans from $37 a month.
 
 {{affiliate_link}}
 
@@ -74,7 +74,7 @@ A bot is only as good as its instructions and files. That is the right way round
 
 If your time is being eaten by questions you have already answered, this is worth a look.
 
-Plans from $5 a month.
+Start free, no card needed. Paid plans from $37 a month.
 
 {{affiliate_link}}
 
@@ -94,13 +94,13 @@ A bot can answer from your lessons.
 
 On Botterverse you upload your lesson material as files. You write what the bot is for and how it should answer. You say what it should do when it does not know. Then you choose the model.
 
-You preview it before anyone else sees it. When you are happy you press Make Public. You can send students a link or paste one snippet into your course site. Every bot comes with analytics, so you can see how it is being used.
+You preview it before anyone else sees it. When you are happy you press Make Public. You can send students a link or paste one snippet into your course site. From the Novice plan you have analytics, so you can see how it is being used.
 
 It is your material and your instructions, so keep the files up to date. A bot is only as good as its instructions and files.
 
 You spent months building the curriculum. The knowledge inside it can work harder while you do other work.
 
-Plans from $5 a month.
+Start free, no card needed. Paid plans from $37 a month.
 
 {{affiliate_link}}
 
@@ -122,11 +122,11 @@ Bot Market is where Botterverse members buy and sell bots with each other. It is
 
 What you buy is the bot itself. It runs on your own credits. It is yours to use. Before you pay you can read the licence, which tells you exactly what you can and cannot do with the bot. The listing also shows reviews from verified purchases and details about the seller.
 
-Every plan can buy on Bot Market, so you do not need a higher plan to pick one up. You do need a Botterverse plan to browse and buy.
+Every plan can buy on Bot Market, so you do not need a higher plan to pick one up. You do need a Botterverse plan to browse and buy. The free one counts.
 
 If [BOT NAME] sounds useful for what you are working on, the listing has what you need to decide.
 
-Plans from $5 a month.
+Start free, no card needed. Paid plans from $37 a month.
 
 {{affiliate_link}}
 
@@ -142,13 +142,13 @@ Hi [FIRST NAME],
 
 What stops most people signing up for a tool like this is not the price. It is the feeling of locking in before you know it fits.
 
-Botterverse plans start at $5 a month. Choose the size that suits what you are doing now and move up when you have a reason to.
+Start free, no card needed. Paid plans from $37 a month. The free Apprentice Botter plan gives you one bot and 300 credits. Choose the size that suits what you are doing now and move up when you have a reason to.
 
-Each plan includes credits every month. Credits are what a bot's replies draw on. If you need more you can add a Botter Booster Pack.
+Each paid plan includes credits every month. Credits are what a bot's replies draw on. If you need more you can add a Botter Booster Pack.
 
-Charging for access to a bot starts on the Novice plan. Selling on Bot Market starts on the Pro plan. If you only want to build something and share it, you do not need to pay for features you are not using yet.
+Charging for access to a bot starts on the Novice plan. Selling on Bot Market starts on the Pro plan. If you only want to build a bot and share it you can stay on the free plan.
 
-Every plan also has a 30 day money-back guarantee. That gives you a month to build something real. Test it properly. Decide whether it belongs in your work before the commitment feels permanent.
+Every paid plan also has a 30 day money-back guarantee. That gives you a month to build something real. Test it properly. Decide whether it belongs in your work before the commitment feels permanent.
 
 {{affiliate_link}}
 

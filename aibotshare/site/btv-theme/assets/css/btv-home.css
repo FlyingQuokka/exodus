@@ -100,6 +100,8 @@
 .hm-price { font-family: var(--font-display); font-weight: 800; font-size: 2.6rem; margin: 0; line-height: 1; color: var(--heading); } .hm-price small { font-family: var(--font-body); font-size: .8rem; font-weight: 700; letter-spacing: 0; margin-left: .4em; }
 .hm-yearly { margin: .2rem 0 0; font-size: .82rem; color: var(--text-3); } .hm-yearly a { color: var(--text-3); }
 .hm-plan ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .3rem 1.2rem; font-size: .93rem; }
+.hm-plan li { padding-left: calc(15px + .55rem); text-indent: calc(-15px - .55rem); }
+.hm-small { max-width: 52rem; margin: 1rem auto 0; text-align: center; font-size: .86rem; color: var(--muted); }
 .hm-plan p.d { grid-column: 1 / -1; margin: 0; font-size: .95rem; color: var(--text-2); }
 .hm-plan .hm-btn { width: 100%; font-size: 1.05rem; padding: .7rem 1.3rem; white-space: nowrap; }
 .hm-flag { position: absolute; top: -15px; left: 1.6rem; background: var(--action); color: var(--on-action); font-size: .9rem; font-weight: 800; padding: .3rem .9rem; border-radius: var(--r-pill); letter-spacing: .04em; }
